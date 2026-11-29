@@ -393,7 +393,34 @@
           </div>
         </aside>
         <!-- @cci -->
-        <p class="note strength-note">The Computer Chess Index, an independent rating list with a scale of its own, has rated Luminex up to v6.6.0; v6.7.0 is not on its page of 27 November yet. <a class="link" href="https://github.com/computer-chess-index/cci/blob/main/engines/Luminex.md"><span>Luminex on the CCI</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <figure class="card cci" aria-labelledby="cci-title">
+          <figcaption class="cci-head">
+            <p class="fact-label" id="cci-title">On an independent list</p>
+            <h3 class="h-m">The Computer Chess Index rates v6.7.0</h3>
+            <p class="cci-sub">Its own games against other engines, on the E-cores of an Intel Core Ultra 7 265T, at three time controls, on a scale of its own: these figures compare with the other engines on its list, not with CCRL's. Its page of 29 November.</p>
+          </figcaption>
+          <ol class="cci-cells">
+            <li class="cci-cell">
+              <p class="cci-tc mono">Short · 8+0.08</p>
+              <p class="cci-num num"><span class="cci-elo">3285</span><span class="cci-pm">± 39</span></p>
+              <p class="cci-rank mono">#43 of 299 engines on the list</p>
+              <p class="cci-more mono">196 games · +431 over v6.6.0</p>
+            </li>
+            <li class="cci-cell">
+              <p class="cci-tc mono">Long · 60+0.6</p>
+              <p class="cci-num num"><span class="cci-elo">3499</span><span class="cci-pm">± 44</span></p>
+              <p class="cci-rank mono">#47 of 294 engines on the list</p>
+              <p class="cci-more mono">128 games · +304 over v6.6.0</p>
+            </li>
+            <li class="cci-cell">
+              <p class="cci-tc mono">Very long · 144+1.12</p>
+              <p class="cci-num num"><span class="cci-elo">3607</span><span class="cci-pm">± 44</span></p>
+              <p class="cci-rank mono">#39 of 285 engines on the list</p>
+              <p class="cci-more mono">132 games · +281 over v6.6.0</p>
+            </li>
+          </ol>
+          <p class="cci-foot"><a class="link" href="https://github.com/computer-chess-index/cci/blob/main/engines/Luminex.md"><span>Luminex on the CCI</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="https://github.com/computer-chess-index/cci/blob/main/lists/CCIRatings.csv"><span>The whole list</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </figure>
         <!-- /@cci -->
         <!-- @lichess -->
         <figure class="card lch" id="lichess" data-lichess aria-labelledby="lichess-title">
@@ -404,45 +431,47 @@
           </figcaption>
           <div class="lch-grid">
             <div class="lch-game">
-              <p class="lch-state" data-l="state"><span class="lch-dot" aria-hidden="true"></span><span data-l="state-text">Its last game, 28 November at 01:36 UTC</span></p>
-              <p class="lch-player" data-l="top"><a class="lch-name" href="https://lichess.org/@/rust-in-pieces-nnue">rust-in-pieces-nnue</a><span class="lch-title">BOT</span><span class="lch-rating num">2727</span><span class="lch-diff num is-down">−2</span><span class="lch-clock num" data-l="top-clock"></span></p>
+              <p class="lch-state" data-l="state"><span class="lch-dot" aria-hidden="true"></span><span data-l="state-text">Its last game, 29 November at 15:55 UTC</span></p>
+              <p class="lch-player" data-l="top"><a class="lch-name" href="https://lichess.org/@/LilyLingua">LilyLingua</a><span class="lch-title">BOT</span><span class="lch-rating num">2816</span><span class="lch-diff num is-down">−3</span><span class="lch-clock num" data-l="top-clock"></span></p>
               <div class="lch-frame">
-                <div class="board" data-l="board" role="img" aria-label="The last position of luminexbot against rust-in-pieces-nnue">
-                  <svg class="pc w x6 y5" data-p="wK" data-sq="g3" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
-                  <svg class="pc w x5 y7" data-p="wR" data-sq="f1" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-R"/></svg>
-                  <svg class="pc b x7 y7" data-p="bK" data-sq="h1" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
+                <div class="board" data-l="board" role="img" aria-label="The last position of luminexbot against LilyLingua">
+                  <svg class="pc b x3 y4" data-p="bB" data-sq="e5" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-B"/></svg>
+                  <svg class="pc b x1 y3" data-p="bQ" data-sq="g4" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-Q"/></svg>
+                  <svg class="pc b x3 y2" data-p="bN" data-sq="e3" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-N"/></svg>
+                  <svg class="pc w x0 y2" data-p="wK" data-sq="h3" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
+                  <svg class="pc b x4 y1" data-p="bK" data-sq="d2" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
                 </div>
               </div>
-              <p class="lch-player is-bot" data-l="bottom"><a class="lch-name" href="https://lichess.org/@/luminexbot">luminexbot</a><span class="lch-title">BOT</span><span class="lch-rating num">2951</span><span class="lch-diff num">+5</span><span class="lch-clock num" data-l="bottom-clock"></span></p>
-              <p class="lch-about" data-l="about">Rapid 10+2, rated · Sicilian Defense: Modern Variations, Main Line</p>
+              <p class="lch-player is-bot" data-l="bottom"><a class="lch-name" href="https://lichess.org/@/luminexbot">luminexbot</a><span class="lch-title">BOT</span><span class="lch-rating num">3008</span><span class="lch-diff num">+3</span><span class="lch-clock num" data-l="bottom-clock"></span></p>
+              <p class="lch-about" data-l="about">Bullet 2+1, rated · Queen&#x27;s Pawn Game: Symmetrical Variation</p>
               <p class="lch-end" data-l="end">Luminex won by checkmate</p>
-              <a class="link" data-l="watch" href="https://lichess.org/ZMgyIZ98"><span>This game on Lichess</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link" data-l="watch" href="https://lichess.org/jhYdoOsf"><span>This game on Lichess</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
             <div class="lch-side">
               <ol class="lch-perfs">
                 <li class="lch-perf" data-perf="bullet">
                   <p class="lch-tc mono">Bullet</p>
-                  <p class="lch-num num"><span class="lch-elo" data-l="rating">3002</span></p>
-                  <p class="lch-more mono"><span data-l="games">112</span> games</p>
+                  <p class="lch-num num"><span class="lch-elo" data-l="rating">3011</span></p>
+                  <p class="lch-more mono"><span data-l="games">143</span> games</p>
                 </li>
                 <li class="lch-perf" data-perf="blitz">
                   <p class="lch-tc mono">Blitz</p>
-                  <p class="lch-num num"><span class="lch-elo" data-l="rating">2910</span></p>
-                  <p class="lch-more mono"><span data-l="games">154</span> games</p>
+                  <p class="lch-num num"><span class="lch-elo" data-l="rating">2940</span></p>
+                  <p class="lch-more mono"><span data-l="games">190</span> games</p>
                 </li>
                 <li class="lch-perf" data-perf="rapid">
                   <p class="lch-tc mono">Rapid</p>
-                  <p class="lch-num num"><span class="lch-elo" data-l="rating">2956</span></p>
-                  <p class="lch-more mono"><span data-l="games">41</span> games</p>
+                  <p class="lch-num num"><span class="lch-elo" data-l="rating">2961</span></p>
+                  <p class="lch-more mono"><span data-l="games">55</span> games</p>
                 </li>
               </ol>
               <div class="lch-record">
-                <p class="lch-rec"><b><span data-l="all">325</span> games</b> against other accounts: <span data-l="win">118</span> wins, <span data-l="draw">174</span> draws, <span data-l="loss">33</span> losses</p>
-                <svg class="wdl lch-wdl" viewBox="0 0 325 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="118" height="10"/><rect class="wdl-d" x="118" width="174" height="10"/><rect class="wdl-l" x="292" width="33" height="10"/></svg>
+                <p class="lch-rec"><b><span data-l="all">426</span> games</b> against other accounts: <span data-l="win">153</span> wins, <span data-l="draw">234</span> draws, <span data-l="loss">39</span> losses</p>
+                <svg class="wdl lch-wdl" viewBox="0 0 426 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="153" height="10"/><rect class="wdl-d" x="153" width="234" height="10"/><rect class="wdl-l" x="387" width="39" height="10"/></svg>
                 <div class="lch-field" data-l="field" hidden></div>
               </div>
               <p class="lch-foot"><a class="link" href="https://lichess.org/@/luminexbot"><span>luminexbot on Lichess</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="https://lichess.org/@/luminexbot/all"><span>Every game it has played</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-              <p class="lch-read mono" data-l="read">Read from Lichess on 28 November 2026, 01:55 UTC</p>
+              <p class="lch-read mono" data-l="read">Read from Lichess on 29 November 2026, 16:00 UTC</p>
             </div>
           </div>
         </figure>

@@ -1,13 +1,44 @@
 {
  "note": "What the Computer Chess Index says about the release: its figure in \"Where it stands\" on the home page. Written by tools/bench_update.py --cci; run tools/stamp.py site afterwards.",
  "href": "https://github.com/computer-chess-index/cci/blob/main/engines/Luminex.md",
- "generated": "27 November 2026",
+ "generated": "29 November 2026",
  "version": "6.7.0",
- "published": null,
- "newest": "6.6.0",
- "machine": null,
- "machineName": null,
- "previous": null,
- "listHref": null,
- "cells": []
+ "published": "27 November 2026",
+ "newest": "6.7.0",
+ "machine": "E1",
+ "machineName": "Ultra 7 265T (1.50 GHz) - E-Core",
+ "previous": "6.6.0",
+ "listHref": "https://github.com/computer-chess-index/cci/blob/main/lists/CCIRatings.csv",
+ "cells": [
+  {
+   "tc": "STC",
+   "clock": "8+0.08",
+   "elo": 3285,
+   "range": 39,
+   "games": 196,
+   "delta": 431,
+   "rank": 43,
+   "of": 299
+  },
+  {
+   "tc": "LTC",
+   "clock": "60+0.6",
+   "elo": 3499,
+   "range": 44,
+   "games": 128,
+   "delta": 304,
+   "rank": 47,
+   "of": 294
+  },
+  {
+   "tc": "VLTC",
+   "clock": "144+1.12",
+   "elo": 3607,
+   "range": 44,
+   "games": 132,
+   "delta": 281,
+   "rank": 39,
+   "of": 285
+  }
+ ]
 }
