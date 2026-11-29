@@ -53,9 +53,17 @@
   }
 
   var MAX = 60;
+  // like a real terminal the lines fill the window from the top; once it is full it follows the newest
+  // line and the oldest fade out at the top
+  function follow() {
+    var full = body.scrollHeight > body.clientHeight + 1;
+    body.classList.toggle("is-full", full);
+    body.scrollTop = full ? body.scrollHeight : 0;
+  }
   function push(node) {
     body.appendChild(node);
     while (body.children.length > MAX) body.removeChild(body.firstChild);
+    follow();
   }
   function typeCmd(e, now) {
     // a command is typed out quickly, then sent
@@ -115,6 +123,7 @@
     var s = data.searches[i];
     if (!motion) { still(s); return; }
     body.textContent = "";
+    follow();
     script = build(s); at = 0; done = false;
     t0 = performance.now();
     if (on) raf = requestAnimationFrame(frame);

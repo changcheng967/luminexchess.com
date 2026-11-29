@@ -475,6 +475,14 @@
         p.cv.style.setProperty("--w", L.w + "px"); p.cv.style.setProperty("--h", L.h + "px");
         var at = xy(p.win, L);
         p.btn.style.setProperty("--x", at[0] + "px"); p.btn.style.setProperty("--y", at[1] + "px"); p.btn.style.setProperty("--s", L.cs + "px");
+        // in the top half of its field the game's name opens below the square, so it never covers the field above,
+        // and it shifts sideways to stay inside the field (a square near an edge would push it off a phone's screen)
+        p.btn.classList.toggle("tip-below", at[1] < L.h / 2);
+        var tipEl = p.btn.querySelector(".gf-win-tip"), fw = p.frame.clientWidth;
+        if (tipEl && fw) {
+          var tw = Math.min(tipEl.offsetWidth, fw), left = at[0] + L.cs / 2 - tw / 2;
+          p.btn.style.setProperty("--tx", Math.round(left < 0 ? -left : left + tw > fw ? fw - left - tw : 0) + "px");
+        }
       }
       var c = p.cv.getContext("2d"), pal = C.palette(box), gap = Math.max(0.5, L.cs * 0.12);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
