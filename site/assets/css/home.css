@@ -173,7 +173,7 @@
 .gf-dot { fill: var(--lumen); stroke: var(--bg-2); stroke-width: 2; }
 .gf-pool { fill: var(--ink); }
 .is-lum .gf-band { fill: rgba(var(--lumen-rgb), 0.3); }
-.gnt-note { max-width: 88ch; }
+.gnt-note { max-width: 74ch; }   /* "ch" is a zero's width: 88ch let text run 100 characters a line */
 /* below about 1000px the five columns would cut the longer names: each opponent takes a block of its own */
 @media (max-width: 980px) {
   .gnt-head { grid-template-columns: minmax(0, 1fr); }

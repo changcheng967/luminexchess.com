@@ -156,6 +156,8 @@ body {
   overflow-x: clip;
 }
 h1, h2, h3, h4, p, ol, ul, dl, dd, figure, pre, blockquote { margin: 0; }
+/* running text breaks its lines so no paragraph ends on a single short word */
+p, dd, figcaption { text-wrap: pretty; }
 ol, ul { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 img, svg, canvas { display: block; max-width: 100%; }
@@ -352,7 +354,7 @@ main { display: block; }
 .sec-tint .card { background: var(--bg); }
 .fig-head { display: grid; gap: 6px; }
 .fig-title { font: 600 1.05rem/1.3 var(--sans); }
-.fig-sub { font: 400 0.8rem/1.45 var(--mono); color: var(--muted); }
+.fig-sub { max-width: 100ch; font: 400 0.8rem/1.45 var(--mono); color: var(--muted); }   /* across a wide figure it ran 160 characters a line */
 .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 400 0.78rem/1.4 var(--mono); color: var(--muted); }
 .legend i { display: inline-block; width: 8px; height: 8px; border-radius: var(--r-cell); margin-right: 8px; vertical-align: 0; }
 
