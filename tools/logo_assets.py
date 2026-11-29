@@ -75,14 +75,14 @@ glow.save(os.path.join(IMG, "knight-glow.png"), optimize=True)
 # the card: the site's own fonts, drawn by the browser
 site = os.path.abspath(SITE).replace("\\", "/")
 html = """<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face { font-family: B; src: url("file:///%(s)s/assets/fonts/bodoni-moda.woff2"); }
-@font-face { font-family: B; src: url("file:///%(s)s/assets/fonts/bodoni-moda-italic.woff2"); font-style: italic; }
+@font-face { font-family: G; src: url("file:///%(s)s/assets/fonts/schibsted-grotesk.woff2"); font-weight: 400 900; }
 @font-face { font-family: M; src: url("file:///%(s)s/assets/fonts/fragment-mono.woff2"); }
 html, body { margin: 0; width: 1200px; height: 630px; background: radial-gradient(120%% 90%% at 78%% 40%%, #0b1a33 0%%, #050a14 62%%); color: #edf3ff; overflow: hidden; }
 .k { position: absolute; right: 40px; top: 15px; width: 600px; height: 600px; }
-.t { position: absolute; left: 72px; top: 150px; font: 400 92px/0.95 B; letter-spacing: -0.02em; }
-.t em { font-style: italic; background: linear-gradient(100deg, #6fe6f5 10%%, #a39cf5 95%%); -webkit-background-clip: text; color: transparent; filter: drop-shadow(0 0 22px rgba(111,230,245,0.4)); padding-right: 6px; }
-.b { position: absolute; left: 72px; top: 64px; display: flex; align-items: center; gap: 16px; font: 500 40px/1 B; }
+/* the opening's title as the site sets it: heavy and tight, "measured" in the logo's light */
+.t { position: absolute; left: 72px; top: 158px; font: 800 96px/0.92 G; letter-spacing: -0.048em; }   /* "plays" stops short of the knight's squares */
+.t em { font-style: normal; background: linear-gradient(100deg, #6fe6f5 10%%, #a39cf5 95%%); -webkit-background-clip: text; color: transparent; filter: drop-shadow(0 0 22px rgba(111,230,245,0.4)); padding-right: 6px; }
+.b { position: absolute; left: 72px; top: 64px; display: flex; align-items: center; gap: 16px; font: 700 40px/1 G; letter-spacing: -0.02em; }
 .b img { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(190,215,255,0.18); }
 .s { position: absolute; left: 72px; bottom: 64px; font: 400 22px/1.4 M; color: #9aa6c4; }
 </style></head><body>

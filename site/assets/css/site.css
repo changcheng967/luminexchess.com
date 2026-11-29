@@ -9,8 +9,8 @@
    Colour: the logo's. A deep navy ground, cool ink, and one light, cyan
    running into violet, that always means Luminex or a win. Amber is the
    opponent. Nothing else is coloured.
-   Type: Bodoni Moda for the words that are read once, Schibsted Grotesk for
-   the ones that are read through, Fragment Mono for anything measured.
+   Type: Schibsted Grotesk, heavy and tight for the words that are read once,
+   plain for the ones that are read through; Fragment Mono for anything measured.
    Motion: things come into the light once, numbers count, the camera pulls
    back. All of it exists only under html.motion (set in theme.js when scripts
    run and the visitor has not asked for reduced motion).
@@ -20,16 +20,6 @@
    ========================================================================== */
 
 /* ---------- 1. fonts (self-hosted, SIL Open Font License) ---------- */
-@font-face {
-  font-family: "Bodoni Moda";
-  src: url("/assets/fonts/bodoni-moda.woff2") format("woff2");
-  font-weight: 400 900; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Bodoni Moda";
-  src: url("/assets/fonts/bodoni-moda-italic.woff2") format("woff2");
-  font-weight: 400 900; font-style: italic; font-display: swap;
-}
 @font-face {
   font-family: "Schibsted Grotesk";
   src: url("/assets/fonts/schibsted-grotesk.woff2") format("woff2");
@@ -46,7 +36,6 @@
 :root {
   color-scheme: dark;
 
-  --serif: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
   --display: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Fragment Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -511,6 +500,12 @@ main { display: block; }
 .rail a[aria-current] { color: var(--ink); }
 .rail a[aria-current]::after { background: var(--lumen); box-shadow: 0 0 10px rgba(var(--lumen-rgb), 0.6); }
 .rail a:hover::after { transform: scale(1.3); }
+/* the current section's name needs about 120px of margin; below that it would sit on the page's cards,
+   so it shows only while the rail is pointed at or focused, and the lit cell alone says where you are */
+@media (max-width: 1479px) {
+  .rail a[aria-current] span { opacity: 0; transform: translateX(6px); }
+  .rail:hover a[aria-current] span, .rail a[aria-current]:focus-visible span { opacity: 1; transform: none; }
+}
 
 /* ---------- 11. coming into the light ----------
    Under html.motion an element marked data-rise waits dim and a little low, and

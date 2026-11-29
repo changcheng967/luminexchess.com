@@ -114,7 +114,7 @@
 }
 
 /* ---------- 3. tests: the record ---------- */
-.record { --cols: minmax(0, 1.35fr) minmax(170px, 1fr) 9.4rem; }      /* the last column fits +127.32 ± 27.23 */
+.record { --cols: minmax(0, 1.35fr) minmax(170px, 1fr) 10rem; }      /* the last column fits +127.32 ± 27.23 (9.4rem left it 7px short) */
 .record-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 20px; }
 .chip .num { margin-left: 4px; }
 .record-count { font-size: 0.86rem; color: var(--muted); }
@@ -267,7 +267,7 @@ body:has(.hdr:not(.is-away)) .thead { top: 56px; }      /* step below the header
 .clock-cap { display: grid; gap: 8px; margin-bottom: 16px; font-size: 0.8rem; line-height: 1.45; color: var(--faint); }
 .clock-legend { margin: 0; font-size: 0.75rem; }
 .clock-step .bars { gap: 12px; }
-.clock-step .bar { grid-template-columns: 6.6rem minmax(0, 1fr) 4.6rem; gap: 12px; font-size: 0.88rem; }
+.clock-step .bar { grid-template-columns: 6.6rem minmax(0, 1fr) 5.2rem; gap: 12px; font-size: 0.88rem; }   /* "295 → 347" needs 5rem */
 .clock-step .bar-track { grid-column: auto; grid-row: auto; }
 .clock-step .bar-value { white-space: nowrap; }
 .bar-track.is-pair { height: 16px; background: none; }

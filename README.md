@@ -85,8 +85,10 @@ discipline does).
 - **Light means something.** Glow is kept for what is lit: a win, Luminex's figures, the
   word "measured", the thing under the pointer. Pieces light the squares they attack, as
   64-bit masks the engine would hold.
-- **Type.** Bodoni Moda for words read once (headings, big figures, its italic for the lit
-  word), Schibsted Grotesk for words read through, Fragment Mono for anything measured.
+- **Type.** Schibsted Grotesk, heavy (800) and tight for words read once (headings, big
+  figures, the lit word in the logo's light), plain for words read through; Fragment Mono for
+  anything measured. The link-preview card is set the same way (`tools/logo_assets.py`). Bodoni
+  Moda, the face of the first redesign, went with the modern face of 25 November 2026.
 - **Motion** comes from scrolling and from the pointer: the camera pulls back, figures roll
   into place, the knight's squares scatter and settle. Nothing loops. Every scene has a
   still form without motion, and the custom pointer stays on the owner's wish.

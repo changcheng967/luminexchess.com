@@ -32,7 +32,8 @@
     if (!fig) return;
     var bars = $$(".sbar", fig);
     bars.forEach(function (b, i) {
-      b.style.setProperty("--i", i);
+      // the bars rise newest first: the strip opens at its newest end, so the ones in view go up at once
+      b.style.setProperty("--i", bars.length - 1 - i);
       if (parseFloat(b.getAttribute("data-text").replace("−", "-")) < 0) b.classList.add("is-neg");
     });
     // The stylesheet sizes the strip from the number of bars where a finger needs room. The newest
