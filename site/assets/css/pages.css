@@ -471,13 +471,14 @@ body:has(.hdr:not(.is-away)) .thead { top: 56px; }      /* step below the header
 /* the wall on the tests page */
 .wall-fig { display: grid; gap: 14px; margin-top: clamp(32px, 5vw, 56px); }
 .wall-canvas { display: none; width: 100%; aspect-ratio: 2.3 / 1; }
-.wall-fig.is-live .wall-canvas { display: block; }
+/* with scripts the wall's space is held from the first paint (its data arrives later and moved the text below) */
+.js .wall-fig .wall-canvas { display: block; }
 .wall-cap { display: grid; gap: 8px; }
 .wall-key { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font: 400 0.75rem/1 var(--mono); color: var(--muted); }
 .wall-key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: var(--r-cell); vertical-align: -1px; }
 .k-tune { background: var(--cell-tune); }
 .wall-read { min-height: 2.9em; font-size: 0.82rem; line-height: 1.45; color: var(--ink-2); }
-.wall-fig:not(.is-live) .wall-key { display: none; }
+html:not(.js) .wall-fig .wall-key { display: none; }
 @media (max-width: 700px) { .wall-canvas { aspect-ratio: 1 / 1.05; } }
 
 /* the network's inputs on the engine page */
@@ -718,6 +719,12 @@ body:has(.hdr:not(.is-away)) .thead { top: 56px; }      /* step below the header
 .gphero > .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: end; gap: clamp(32px, 5vw, 80px); }
 .gphero-text { display: grid; gap: clamp(16px, 2.2vw, 28px); justify-items: start; }
 .gfield { display: grid; gap: 22px; width: 100%; }
+/* until viewer.js draws the two fields, this holds their place, so the game viewer below does not jump down
+   (a layout shift of 0.34 to 0.40 below 1024px): two canvases 17 cells high by 62 wide (thirteen boards of 64
+   games, seven to a row), plus their captions and the hint. Without scripts there is no field. */
+html:not(.js) .gfield { display: none; }
+.gf-hold { width: 100%; aspect-ratio: 62 / 34; box-sizing: content-box; padding-bottom: 118px; }
+@media (max-width: 480px) { .gf-hold { padding-bottom: 180px; } }
 .gf-match { display: grid; gap: 10px; }
 .gf-frame { position: relative; width: 100%; }
 .gf-canvas { display: block; width: var(--w, 100%); height: var(--h, 140px); }
@@ -779,6 +786,12 @@ body:has(.hdr:not(.is-away)) .thead { top: 56px; }      /* step below the header
 .motion .tl { animation: tl-in 0.35s var(--ease) both; }
 @keyframes tl-in { from { opacity: 0; transform: translate3d(0, 6px, 0); } }
 .term-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+/* the terminal holds its place from the first paint, its tabs included (two rows, three on a phone), so the
+   download cards below do not move when its session arrives (a layout shift of up to 0.37); without scripts
+   there is no terminal */
+html:not(.js) .term { display: none; }
+.term-tabs:empty { min-height: 72px; }
+@media (max-width: 560px) { .term-tabs:empty { min-height: 112px; } }
 .term-tab { min-height: 32px; padding: 0 14px; border-radius: 999px; font: 500 0.74rem/1 var(--mono); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-2); transition: color 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
 .term-tab:hover { color: var(--ink); }
 .term-tab[aria-pressed="true"] { color: var(--on-lumen); background: var(--lumen); box-shadow: 0 0 20px -6px rgba(var(--lumen-rgb), 0.8); }

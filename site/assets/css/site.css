@@ -403,9 +403,13 @@ main { display: block; }
 .dl-file { margin-top: 8px; font-size: 0.75rem; line-height: 1.5; color: var(--faint); overflow-wrap: anywhere; }
 .dl-size { white-space: nowrap; color: var(--muted); }
 .dl-go { position: absolute; right: 20px; top: 20px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-s); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.15s var(--ease), color 0.15s var(--ease), box-shadow 0.15s var(--ease); }
-.dl:hover .dl-go, .dl.is-recommended .dl-go { background: var(--lumen); color: var(--on-lumen); box-shadow: 0 0 18px rgba(var(--lumen-rgb), 0.35); }
-.dl.is-recommended { box-shadow: inset 0 0 0 1.5px var(--lumen); }
-.dl.is-recommended .dl-os::after { content: "For this computer"; display: inline-block; margin-left: 10px; padding: 4px 8px; border-radius: var(--r-s); font: 400 0.72rem/1 var(--mono); vertical-align: middle; color: var(--accent); box-shadow: inset 0 0 0 1px rgba(var(--lumen-rgb), 0.5); }
+/* the visitor's own system: theme.js names it on <html> (data-os-match) before the first paint, so its card is
+   marked from the start; marking it later, from site.js, grew the card and moved the others (a layout shift
+   of up to 0.37 on phones) */
+.dl:hover .dl-go,
+:is(.dl.is-recommended, [data-os-match="windows"] .dl[data-os="windows"], [data-os-match="mac"] .dl[data-os="mac"], [data-os-match="linux"] .dl[data-os="linux"]) .dl-go { background: var(--lumen); color: var(--on-lumen); box-shadow: 0 0 18px rgba(var(--lumen-rgb), 0.35); }
+:is(.dl.is-recommended, [data-os-match="windows"] .dl[data-os="windows"], [data-os-match="mac"] .dl[data-os="mac"], [data-os-match="linux"] .dl[data-os="linux"]) { box-shadow: inset 0 0 0 1.5px var(--lumen); }
+:is(.dl.is-recommended, [data-os-match="windows"] .dl[data-os="windows"], [data-os-match="mac"] .dl[data-os="mac"], [data-os-match="linux"] .dl[data-os="linux"]) .dl-os::after { content: "For this computer"; display: inline-block; margin-left: 10px; padding: 4px 8px; border-radius: var(--r-s); font: 400 0.72rem/1 var(--mono); vertical-align: middle; color: var(--accent); box-shadow: inset 0 0 0 1px rgba(var(--lumen-rgb), 0.5); }
 
 /* ---------- 9. the board ---------- */
 .board {

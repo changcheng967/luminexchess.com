@@ -38,6 +38,16 @@
   var choice = stored();
   root.setAttribute("data-theme", choice || "night");
 
+  // the visitor's own system, named before the first paint so the download card for it is marked from the
+  // start (site.js does the same test later for scripts that need it, as Lux.os)
+  (function () {
+    var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    var s = (plat + " " + (navigator.userAgent || "")).toLowerCase();
+    var os = /android|iphone|ipad|ipod/.test(s) ? null : s.indexOf("win") !== -1 ? "windows" : s.indexOf("mac") !== -1 ? "mac"
+           : s.indexOf("linux") !== -1 || s.indexOf("x11") !== -1 ? "linux" : null;
+    if (os) root.setAttribute("data-os-match", os);
+  })();
+
   function apply(edition) {
     root.setAttribute("data-theme", edition);
     try { localStorage.setItem(KEY, edition); } catch (e) { /* private mode: this visit only */ }

@@ -419,9 +419,11 @@
      The first win of each match stands for the game shown, and is a button that opens it. */
   function heroField() {
     var box = document.querySelector("[data-gfield]");
-    if (!box || !Lux.cells) return;
+    if (!box) return;
     var C = Lux.cells, ms = games.map(function (g) { return g.match; });
-    if (ms.some(function (m) { return !m; })) return;
+    if (!C || ms.some(function (m) { return !m; })) { box.hidden = true; return; }
+    var hold = box.querySelector(".gf-hold");          // the space held for the fields until now
+    if (hold) box.removeChild(hold);
     box.hidden = false;
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", "Every game of both matches, one square a game; a win of each, the game shown below, is a button");
@@ -515,6 +517,8 @@
   }
 
   function fail() {
+    var gf = document.querySelector("[data-gfield]");
+    if (gf) gf.hidden = true;
     $("title").textContent = "The games could not be loaded.";
     $("story").textContent = "You can still download them as PGN below.";
   }

@@ -96,16 +96,19 @@
 .odo-v.is-reset .odo-r { transition: none; }
 
 /* on a wide window the hero lies over the ride's first scale: its words on the left, the board on the right.
-   The words stop 40px short of where ride.js lets the drawing begin (max(47vw, min(50vw, 700px))). */
+   The words stop 40px short of where ride.js lets the drawing begin (max(47vw, min(50vw, 700px))).
+   This holds from the first paint, not from the moment the ride's data arrives: waiting for it moved the
+   whole drawing up a screen after the page had drawn (a layout shift of 0.67 to 0.96). If the data never
+   comes, ride.js marks the section is-plain and the page falls back to the list. */
 @media (min-width: 900px) {
-  .motion .ride.is-live:not(.is-plain) .hero { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
-  .motion .ride.is-live:not(.is-plain) .hero-copy {
+  .motion .ride:not(.is-plain) .hero { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+  .motion .ride:not(.is-plain) .hero-copy {
     pointer-events: auto; container-type: inline-size;
     width: min(620px, calc(max(47vw, min(50vw, 700px)) - max(var(--gutter), (100vw - var(--wrap)) / 2) - 40px));
   }
   /* its longest line, "before it plays", is about 6.4em: the title keeps to three lines in that column */
-  .motion .ride.is-live:not(.is-plain) .hero-title { font-size: clamp(3rem, min(14.5cqi, 5.5vw), 6rem); }
-  .motion .ride.is-live:not(.is-plain) .scale-0 { display: none; }
+  .motion .ride:not(.is-plain) .hero-title { font-size: clamp(3rem, min(14.5cqi, 5.5vw), 6rem); }
+  .motion .ride:not(.is-plain) .scale-0 { display: none; }
 }
 /* on a narrow one the drawing takes the top half, the words the bottom */
 @media (max-width: 899px) {
