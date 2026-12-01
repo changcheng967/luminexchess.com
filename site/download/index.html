@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/download/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=39"></script>
+  <script src="/assets/js/theme.js?v=40"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,10 +23,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=39">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=39">
-  <script src="/assets/js/site.js?v=39" defer></script>
-  <script src="/assets/js/term.js?v=39" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=40">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=40">
+  <script src="/assets/js/site.js?v=40" defer></script>
+  <script src="/assets/js/term.js?v=40" defer></script>
 </head>
 <body class="page-download">
   <!-- @sprite -->
@@ -249,7 +249,7 @@ cmake --build build --config Release</code></pre>
             </details>
             <details>
               <summary><span>Does it support Chess960 or endgame tablebases?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-              <p>Not yet. Luminex plays standard chess only, and it does not probe Syzygy tablebases: it plays endgames with search and evaluation alone. Since v6.7.0 it declares only the options it uses, and answers any other, <code>SyzygyPath</code> included, with an <code>info string</code> line (<a href="https://github.com/changcheng967/Luminex/pull/145">#145</a>).</p>
+              <p>Chess960, not yet: Luminex plays standard chess only. Syzygy tablebases, on main. v6.7.0 plays endgames with search and evaluation alone, and answers <code>SyzygyPath</code>, like any other option it does not use, with an <code>info string</code> line (<a href="https://github.com/changcheng967/Luminex/pull/145">#145</a>). Since 30 November main reads the tables with a reader of its own (<a href="https://github.com/changcheng967/Luminex/pull/160">#160</a>), and so does the <a href="#dev">development build</a>: set <code>SyzygyPath</code> to the folder that holds them, or to several, separated by <code>;</code> on Windows and <code>:</code> elsewhere. The tables are Ronald de Man's; the format was learned from the reader in python-chess, by Niklas Fiekas, and the ranking of the root's moves and the probes in the search follow Stockfish's.</p>
             </details>
           </div>
           <div class="faq-col">

@@ -253,6 +253,8 @@ body:has(.hdr:not(.is-away)) .thead { top: 56px; }      /* step below the header
 .motion .speed-steps[data-rise] .bar:nth-child(3) .bar-fill { transition-delay: 0.16s; }
 .motion .speed-steps[data-rise] .bar:nth-child(4) .bar-fill { transition-delay: 0.24s; }
 .motion .speed-steps[data-rise] .bar:nth-child(5) .bar-fill { transition-delay: 0.32s; }
+.motion .speed-steps[data-rise] .bar:nth-child(6) .bar-fill { transition-delay: 0.40s; }
+.motion .speed-steps[data-rise] .bar:nth-child(7) .bar-fill { transition-delay: 0.48s; }
 .motion .speed-steps[data-rise].is-in .bar-fill { transform: none; }
 @media (max-width: 900px) { .speed-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .bar, .speed-steps .bar { grid-template-columns: 1fr auto; } .bar-track { grid-column: 1 / -1; grid-row: 2; } }

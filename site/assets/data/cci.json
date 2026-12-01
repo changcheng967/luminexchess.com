@@ -1,7 +1,7 @@
 {
  "note": "What the Computer Chess Index says about the release: its figure in \"Where it stands\" on the home page. Written by tools/bench_update.py --cci; run tools/stamp.py site afterwards.",
  "href": "https://github.com/computer-chess-index/cci/blob/main/engines/Luminex.md",
- "generated": "29 November 2026",
+ "generated": "30 November 2026",
  "version": "6.7.0",
  "published": "27 November 2026",
  "newest": "6.7.0",
@@ -13,32 +13,32 @@
   {
    "tc": "STC",
    "clock": "8+0.08",
-   "elo": 3285,
-   "range": 39,
-   "games": 196,
-   "delta": 431,
-   "rank": 43,
-   "of": 299
+   "elo": 3289,
+   "range": 38,
+   "games": 204,
+   "delta": 434,
+   "rank": 44,
+   "of": 302
   },
   {
    "tc": "LTC",
    "clock": "60+0.6",
-   "elo": 3499,
+   "elo": 3501,
    "range": 44,
    "games": 128,
    "delta": 304,
-   "rank": 47,
-   "of": 294
+   "rank": 48,
+   "of": 297
   },
   {
    "tc": "VLTC",
    "clock": "144+1.12",
-   "elo": 3607,
+   "elo": 3609,
    "range": 44,
    "games": 132,
-   "delta": 281,
+   "delta": 283,
    "rank": 39,
-   "of": 285
+   "of": 288
   }
  ]
 }
