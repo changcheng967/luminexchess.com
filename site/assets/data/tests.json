@@ -1,16 +1,41 @@
 {
  "note": "The SPRT record shown on luminexchess.com. Edit this file, then run: python -I tools/stamp.py site",
- "asOf": "1 December 2026",
+ "asOf": "2 December 2026",
  "leftOff": [
   59,
-  348
+  348,
+  371
  ],
- "leftOffNote": "SPRTs on the bench that the record leaves off on purpose: 59 trained on a filtered dump, and 348 set a margin below zero that broke a bound in the search (see the note under the record).",
+ "leftOffNote": "SPRTs on the bench that the record leaves off on purpose: 59 trained on a filtered dump, 348 set a margin below zero that broke a bound in the search, and 371 was stopped before it played a game (see the note under the record).",
  "axis": {
   "min": -40,
   "max": 120
  },
  "tests": [
+  {
+   "test": 369,
+   "title": "gen768u_04q: gen768u_01 trained 250,000 steps further with 1% of every batch from positions Luminex's own search reached, labelled by BT4, against gen768u_01q",
+   "href": "https://bench.luminexchess.com/test/369/",
+   "ref": "network",
+   "games": 7406,
+   "elo": -3.24,
+   "ci": 3.57,
+   "text": "−3.24 ± 3.57",
+   "status": "fail",
+   "label": "Failed; gen768u_01q stayed on main"
+  },
+  {
+   "test": 357,
+   "title": "Learn the eval correction by least squares, and prune late quiet moves by history thresholds solved from data, together",
+   "href": "https://github.com/changcheng967/Luminex/pull/173",
+   "ref": "#173, #174",
+   "games": 4426,
+   "elo": 6.2,
+   "ci": 4.64,
+   "text": "+6.20 ± 4.64",
+   "status": "pass",
+   "label": "Passed as no regression (bounds −5 to 0)"
+  },
   {
    "test": 356,
    "title": "Extend a quiet singular hash move at least two plies at non-PV nodes, an idea of Stockfish's",

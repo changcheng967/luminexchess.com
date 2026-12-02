@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/engine/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=40"></script>
+  <script src="/assets/js/theme.js?v=41"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,16 +23,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=40">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=40">
-  <script src="/assets/js/site.js?v=40" defer></script>
-  <script src="/assets/js/board.js?v=40" defer></script>
-  <script src="/assets/js/cells.js?v=40" defer></script>
-  <script src="/assets/js/inputs.js?v=40" defer></script>
-  <script src="/assets/js/engine.js?v=40" defer></script>
-  <script src="/assets/js/clock.js?v=40" defer></script>
-  <script src="/assets/js/think.js?v=40" defer></script>
-  <script src="/assets/js/tree.js?v=40" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=41">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=41">
+  <script src="/assets/js/site.js?v=41" defer></script>
+  <script src="/assets/js/board.js?v=41" defer></script>
+  <script src="/assets/js/cells.js?v=41" defer></script>
+  <script src="/assets/js/inputs.js?v=41" defer></script>
+  <script src="/assets/js/engine.js?v=41" defer></script>
+  <script src="/assets/js/clock.js?v=41" defer></script>
+  <script src="/assets/js/think.js?v=41" defer></script>
+  <script src="/assets/js/tree.js?v=41" defer></script>
 </head>
 <body class="page-engine">
   <!-- @sprite -->
@@ -202,7 +202,7 @@
             <dd>Load it in Cute Chess, Arena, Banksia, En Croissant or any other UCI interface. MultiPV, pondering, win/draw/loss output and Polyglot opening books are built in.</dd>
           </div>
         </dl>
-        <p class="note spec-origins">Where the parts come from: some of the foundations derive from <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a>, and the correction history, the history pruning rule, several search constants and the hand-crafted evaluation's feature set from <a href="https://github.com/mhouppin/stash-bot">Stash</a>, by Morgan Houppin. Both are free under the GPL v3, as Luminex is, and the <a href="https://github.com/changcheng967/Luminex/blob/main/LICENSE">LICENSE</a> credits them. Parts that derive from them are being replaced one at a time, each held to the same bench and perft or to an SPRT: so far the pins, the slider attack tables, the move list and the legal-move filter (<a href="https://github.com/changcheng967/Luminex/pull/144">#144</a>), and the UCI layer (<a href="https://github.com/changcheng967/Luminex/pull/145">#145</a>). The endgame tables main reads are Ronald de Man's <a href="https://github.com/syzygy1/tb">Syzygy</a> tables. Its reader is Luminex's own: the format was learned from the reader in <a href="https://github.com/niklasf/python-chess">python-chess</a>, by Niklas Fiekas, and no code was taken from it; the ranking of the root's moves and the probes inside the search follow Stockfish's.</p>
+        <p class="note spec-origins">Where the parts come from: some of the foundations derive from <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a>, and the correction history's tables, several search constants and the hand-crafted evaluation's feature set from <a href="https://github.com/mhouppin/stash-bot">Stash</a>, by Morgan Houppin. Both are free under the GPL v3, as Luminex is, and the <a href="https://github.com/changcheng967/Luminex/blob/main/LICENSE">LICENSE</a> credits them. Parts that derive from them are being replaced one at a time, each held to the same bench and perft or to an SPRT: so far the pins, the slider attack tables, the move list and the legal-move filter (<a href="https://github.com/changcheng967/Luminex/pull/144">#144</a>) and the UCI layer (<a href="https://github.com/changcheng967/Luminex/pull/145">#145</a>), and on main since 1 December the way the correction history learns, now least squares on the tables' sum (<a href="https://github.com/changcheng967/Luminex/pull/173">#173</a>), and the history pruning rule, now thresholds fitted to how often such moves raise alpha in Luminex's own trees (<a href="https://github.com/changcheng967/Luminex/pull/174">#174</a>): the two passed together as no regression, +6.20 ± 4.64 Elo (<a href="https://bench.luminexchess.com/test/357/">test 357</a>). The endgame tables main reads are Ronald de Man's <a href="https://github.com/syzygy1/tb">Syzygy</a> tables. Its reader is Luminex's own: the format was learned from the reader in <a href="https://github.com/niklasf/python-chess">python-chess</a>, by Niklas Fiekas, and no code was taken from it; the ranking of the root's moves and the probes inside the search follow Stockfish's.</p>
       </div>
     </section>
 
@@ -319,6 +319,7 @@
             <li class="bar"><span class="bar-label">The accumulators' stack spaced</span><svg class="bar-track" viewBox="0 0 15 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="1.8" height="12"/></svg><span class="bar-value num">1.8%</span><span class="bar-meta">No store lands on the address of a load just ahead: 1.8% more on the test workers, the same trees searched (<a href="https://github.com/changcheng967/Luminex/pull/133">#133</a>)</span></li>
             <li class="bar"><span class="bar-label">Move lists no longer zeroed</span><svg class="bar-track" viewBox="0 0 15 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="14.2" height="12"/></svg><span class="bar-value num">14.2%</span><span class="bar-meta">On main since 29 November. Each move list was zeroed before the move generator filled it, 512 entries a list; now it is not, the quiet moves late-move pruning has ruled out are no longer picked one by one, and the piece lists and piece-square sums, which nothing read, are no longer kept up. 14.2% on the test workers' EPYC 7702 processors by the test's own counts, the same trees searched: +15.75 ± 6.46 Elo (<a href="https://github.com/changcheng967/Luminex/pull/161">#161</a>, <a href="https://bench.luminexchess.com/test/342/">test 342</a>)</span></li>
             <li class="bar"><span class="bar-label">Attack tables, one correction read</span><svg class="bar-track" viewBox="0 0 15 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="4.2" height="12"/></svg><span class="bar-value num">4.2%</span><span class="bar-meta">On main since 30 November. Pawn, knight and king attacks are read from tables built when the program is compiled, the correction history is read once a node instead of twice, and the child's eval-cache entry is fetched from memory as soon as a move is made: 4.2% on the test workers by the counts of <a href="https://bench.luminexchess.com/test/345/">test 345</a>, 2.8% side by side on a Skylake machine, the same trees searched (<a href="https://github.com/changcheng967/Luminex/pull/163">#163</a>)</span></li>
+            <li class="bar"><span class="bar-label">Hash entries fetched sooner</span><svg class="bar-track" viewBox="0 0 15 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="4" height="12"/></svg><span class="bar-value num">4.0%</span><span class="bar-meta">On main since 2 December. The child's hash entry is fetched from memory when its move is picked, before it is made, and the relation rows are no longer prefetched: about forty of those a ply queued ahead of the loads they were meant to speed. 4.0% on an EPYC 7702, the test workers' processor, built as the workers build it, the same trees searched (<a href="https://github.com/changcheng967/Luminex/pull/175">#175</a>)</span></li>
           </ul>
           <p class="note">With more than one thread, the helper threads now search the main thread's own tree, so a depth comes 1.36 times sooner at four threads (<a href="https://github.com/changcheng967/Luminex/pull/114">#114</a>), worth +60.80 ± 11.74 Elo at four threads a side (<a href="https://bench.luminexchess.com/test/177/">test 177</a>).</p>
         </figure>
@@ -704,7 +705,7 @@
         </div>
       </div>
       <div class="ftr-base">
-        <p id="fn-elo"><span id="fn-elo-label">* Strength:</span> v6.7.0's rating, from a gauntlet of <!--@g:games-->8,876<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->eleven<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->27 November<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network: the search and network v6.7.0 was released with. It is not a rating-list figure.</p>
+        <p id="fn-elo"><span id="fn-elo-label">* Strength:</span> the development build's rating, from a gauntlet of <!--@g:games-->8,864<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->eleven<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->1 December<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 ± 8 by the gauntlet before. Neither is a rating-list figure.</p>
         <p>Set in Schibsted Grotesk and Fragment Mono, both under the SIL Open Font License. The pieces and diagrams are drawn for this site.</p>
         <p>© 2025–2026 Chang Cheng</p>
       </div>

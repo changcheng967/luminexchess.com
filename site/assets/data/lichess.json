@@ -2,234 +2,51 @@
  "note": "Luminex's Lichess account as the home page's card shows it before it reads Lichess live (assets/js/lichess.js). Written by tools/lichess.py; run tools/stamp.py site afterwards.",
  "href": "https://lichess.org/@/luminexbot",
  "name": "luminexbot",
- "read": "2026-12-01T01:30:13Z",
- "readText": "1 December 2026, 01:30 UTC",
+ "read": "2026-12-02T02:04:25Z",
+ "readText": "2 December 2026, 02:04 UTC",
  "created": "2026-04-25",
  "perfs": [
   {
    "key": "bullet",
    "name": "Bullet",
-   "rating": 3056,
+   "rating": 3066,
    "rd": 45,
-   "prog": 21,
-   "games": 177,
+   "prog": 12,
+   "games": 190,
    "prov": false,
-   "history": [
-    [
-     "2026-07-07",
-     2300
-    ],
-    [
-     "2026-10-29",
-     2456
-    ],
-    [
-     "2026-11-17",
-     2547
-    ],
-    [
-     "2026-11-18",
-     2582
-    ],
-    [
-     "2026-11-19",
-     2635
-    ],
-    [
-     "2026-11-20",
-     2671
-    ],
-    [
-     "2026-11-23",
-     2685
-    ],
-    [
-     "2026-11-24",
-     2960
-    ],
-    [
-     "2026-11-25",
-     2999
-    ],
-    [
-     "2026-11-26",
-     3005
-    ],
-    [
-     "2026-11-27",
-     3003
-    ],
-    [
-     "2026-11-28",
-     2990
-    ],
-    [
-     "2026-11-29",
-     3014
-    ],
-    [
-     "2026-11-30",
-     3051
-    ],
-    [
-     "2026-12-01",
-     3056
-    ]
-   ],
+   "history": [],
    "href": "https://lichess.org/@/luminexbot/perf/bullet"
   },
   {
    "key": "blitz",
    "name": "Blitz",
-   "rating": 2976,
+   "rating": 2975,
    "rd": 45,
-   "prog": 19,
-   "games": 228,
+   "prog": -4,
+   "games": 246,
    "prov": false,
-   "history": [
-    [
-     "2026-07-07",
-     2482
-    ],
-    [
-     "2026-10-28",
-     2441
-    ],
-    [
-     "2026-10-29",
-     2530
-    ],
-    [
-     "2026-11-16",
-     2638
-    ],
-    [
-     "2026-11-17",
-     2697
-    ],
-    [
-     "2026-11-18",
-     2674
-    ],
-    [
-     "2026-11-19",
-     2711
-    ],
-    [
-     "2026-11-20",
-     2724
-    ],
-    [
-     "2026-11-23",
-     2756
-    ],
-    [
-     "2026-11-24",
-     2772
-    ],
-    [
-     "2026-11-25",
-     2839
-    ],
-    [
-     "2026-11-26",
-     2894
-    ],
-    [
-     "2026-11-27",
-     2907
-    ],
-    [
-     "2026-11-28",
-     2933
-    ],
-    [
-     "2026-11-29",
-     2948
-    ],
-    [
-     "2026-11-30",
-     2968
-    ],
-    [
-     "2026-12-01",
-     2976
-    ]
-   ],
+   "history": [],
    "href": "https://lichess.org/@/luminexbot/perf/blitz"
   },
   {
    "key": "rapid",
    "name": "Rapid",
-   "rating": 2980,
-   "rd": 46,
-   "prog": 3,
-   "games": 71,
+   "rating": 2982,
+   "rd": 45,
+   "prog": 2,
+   "games": 84,
    "prov": false,
-   "history": [
-    [
-     "2026-10-29",
-     2534
-    ],
-    [
-     "2026-11-16",
-     2649
-    ],
-    [
-     "2026-11-17",
-     2781
-    ],
-    [
-     "2026-11-18",
-     2816
-    ],
-    [
-     "2026-11-20",
-     2790
-    ],
-    [
-     "2026-11-24",
-     2813
-    ],
-    [
-     "2026-11-25",
-     2910
-    ],
-    [
-     "2026-11-26",
-     2937
-    ],
-    [
-     "2026-11-27",
-     2951
-    ],
-    [
-     "2026-11-28",
-     2959
-    ],
-    [
-     "2026-11-29",
-     2977
-    ],
-    [
-     "2026-11-30",
-     2977
-    ],
-    [
-     "2026-12-01",
-     2980
-    ]
-   ],
+   "history": [],
    "href": "https://lichess.org/@/luminexbot/perf/rapid"
   }
  ],
  "count": {
-  "all": 524,
-  "win": 192,
-  "draw": 292,
+  "all": 575,
+  "win": 205,
+  "draw": 330,
   "loss": 40
  },
- "since": 1796087936455,
+ "since": 1796175756608,
  "fields": [
   "id",
   "created",
@@ -247,29 +64,29 @@
   "opening"
  ],
  "last": {
-  "id": "PxoxHuWf",
-  "fen": "6k1/1p3p1p/3p2p1/1P1Pp3/4Pn2/8/2B3q1/6NK w - - 2 1",
-  "lm": "f2g2",
-  "status": "mate",
-  "winner": "black",
+  "id": "LIKcuboO",
+  "fen": "4r3/8/bpp3p1/p1p1p1kp/P2nP2N/1P1P1P2/2P4K/4N1R1 b - - 9 1",
+  "lm": "g2h4",
+  "status": "draw",
+  "winner": "",
   "speed": "blitz",
   "clock": "3+0",
   "rated": true,
   "side": "b",
   "white": {
-   "name": "Ojdaw1",
+   "name": "incipit_bot",
    "title": "BOT",
-   "rating": 3000,
-   "diff": -264
+   "rating": 2971,
+   "diff": 0
   },
   "black": {
    "name": "luminexbot",
    "title": "BOT",
-   "rating": 2973,
-   "diff": 3
+   "rating": 2975,
+   "diff": 0
   },
-  "end": 1796088088,
-  "opening": "Italian Game: Classical Variation"
+  "end": 1796175963,
+  "opening": "Ruy Lopez: Berlin Defense, Anti-Berlin Variation"
  },
  "games": [
   ["C8KoRoYh",1783435715,"b","1+0","b","L",1,"maia9","BOT",1786,3000,-700,"mate","Indian Defense"],
@@ -795,6 +612,57 @@
   ["Tooe7bre",1796086984,"b","½+0","b","D",1,"Alehkine_cat","BOT",3099,3053,1,"draw","Italian Game: Giuoco Pianissimo, Normal"],
   ["qK7ZEPLa",1796087070,"b","1+0","b","W",1,"mikhail_ver1","BOT",2796,3054,2,"mate","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
   ["l1x86RmP",1796087500,"r","10+0","w","W",1,"mikhail_ver1","BOT",3000,2977,3,"mate","Queen's Gambit Accepted: Central Variation, Modern Defense"],
-  ["PxoxHuWf",1796087936,"z","3+0","b","W",1,"Ojdaw1","BOT",3000,2973,3,"mate","Italian Game: Classical Variation"]
+  ["PxoxHuWf",1796087936,"z","3+0","b","W",1,"Ojdaw1","BOT",3000,2973,3,"mate","Italian Game: Classical Variation"],
+  ["Xcl6hwMy",1796090790,"b","1+1","w","D",1,"justbot-v1","BOT",2856,3056,-3,"draw","Queen's Gambit Declined: Three Knights Variation"],
+  ["tdIs93X9",1796091223,"r","15+5","b","D",1,"cinder-bot","BOT",2976,2980,null,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["iJ6jyJ6c",1796094388,"r","15+3","w","D",1,"cinder-bot","BOT",2976,2980,0,"draw","Queen's Gambit Declined: Ragozin Defense"],
+  ["X2GdoKnL",1796096869,"r","10+0","w","D",1,"coda_bot","BOT",2993,2980,0,"draw","Queen's Gambit Declined"],
+  ["0OPkTY63",1796097872,"r","10+1","w","W",1,"VortexAuraFarm","BOT",2769,2980,2,"mate","Queen's Gambit Declined: Charousek Variation"],
+  ["WvsErctv",1796099379,"r","15+5","b","D",1,"cinder-bot","BOT",2973,2982,0,"draw","Queen's Gambit Declined: Ragozin Defense"],
+  ["5EKHy52b",1796103090,"b","½+0","w","D",1,"Alehkine_cat","BOT",3100,3053,1,"draw","Queen's Pawn Game: Symmetrical Variation"],
+  ["lZtsTO3j",1796103151,"z","3+2","b","D",1,"slava20267","BOT",2897,2976,null,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["u3a0wYzP",1796104254,"r","10+5","b","D",1,"QuartzTheChessBot","BOT",2960,2982,0,"draw","Ruy Lopez: Berlin Defense, Anti-Berlin Variation"],
+  ["Vutm3EPA",1796111371,"z","3+0","w","D",1,"NNUEandTheVoices","BOT",3000,2976,0,"draw","Queen's Gambit Accepted: Normal Variation"],
+  ["voPMX9IW",1796112736,"r","10+5","w","W",0,"research_sayakmondal","BOT",3000,2982,null,"mate","Queen's Gambit Declined: Marshall Defense"],
+  ["POwWf99E",1796113793,"z","5+3","w","W",1,"TuxedolphinBot","BOT",2521,2976,1,"mate","Slav Defense: Quiet Variation, Schallopp Defense"],
+  ["uh6U6g5x",1796116002,"z","3+1","w","D",1,"EloHunter_BOT","BOT",2967,2977,0,"draw","Indian Defense: Anti-Nimzo-Indian"],
+  ["ipL7h8Sr",1796117454,"z","3+2","b","D",0,"tuvn86","BOT",2965,2977,null,"draw","Queen's Gambit Declined: Barmen Variation"],
+  ["zXiu9GiZ",1796118190,"z","3+1","b","D",1,"Ferrite","BOT",2965,2977,null,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["ltxyLsHe",1796121881,"z","3+2","b","W",1,"vanguardfr","BOT",2554,2977,1,"mate","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["QC2kSe3A",1796122315,"z","5+1","w","D",1,"Ferrite","BOT",2969,2978,-1,"draw","Indian Defense: Anti-Nimzo-Indian"],
+  ["bRiDflAA",1796125214,"z","5+1","w","D",1,"Ursus_bot","BOT",2868,2977,-2,"draw","Semi-Slav Defense"],
+  ["nSxaKFdz",1796126402,"b","1+1","b","D",1,"pierreai","BOT",2906,3054,-3,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["Gxvjlcu1",1796129770,"r","15+10","w","D",1,"PieBot","BOT",2953,2982,0,"draw","Queen's Gambit Declined: Queen's Knight Variation"],
+  ["D3unAgoS",1796134414,"z","3+2","b","D",0,"Botkill-v18x","BOT",2891,2975,null,"draw","English Opening: King's English Variation"],
+  ["p2Qceh35",1796135246,"b","1+2","w","D",1,"NeuroSoCute","BOT",2998,3051,-1,"draw","Ruy Lopez: Morphy Defense"],
+  ["DpuRtIAF",1796136140,"b","1.5+1","w","W",1,"ilovecatgirl","BOT",2924,3050,4,"mate","Semi-Slav Defense: Marshall Gambit"],
+  ["GAyfMREk",1796136966,"b","1+1","b","D",1,"EloHunter_BOT","BOT",3063,3054,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["kChe2rWo",1796137620,"z","3+1","w","W",1,"NoaBot","BOT",2821,2975,4,"mate","Sicilian Defense: Taimanov Variation"],
+  ["PzIV3ure",1796138282,"z","3+2","b","D",1,"ElixirChessEngine","BOT",2822,2979,-3,"draw","Queen's Gambit Declined: Three Knights Variation"],
+  ["OSQYAoHJ",1796138818,"b","2+1","w","D",1,"TTC-BOT_2","BOT",3061,3054,0,"draw","Queen's Gambit Declined: Exchange Variation"],
+  ["byOilM82",1796139291,"b","2+1","b","D",1,"TTC-BOT_2","BOT",3061,3054,0,"draw","Queen's Gambit Declined: Three Knights Variation"],
+  ["ddecUTAe",1796140506,"z","1+3","b","W",1,"VortexAuraFarm","BOT",2726,2976,3,"mate","Zukertort Opening: Queen's Gambit Invitation"],
+  ["Ljg7yKHq",1796142071,"r","3+10","w","D",1,"Polvo_engine","BOT",2414,2982,-6,"draw","Ruy Lopez: Morphy Defense"],
+  ["cjT6ffyE",1796142347,"r","15+10","w","W",1,"ManyMachinesOnIX","BOT",2731,2976,2,"resign","French Defense: Rubinstein Variation, Blackburne Defense"],
+  ["6uIM6RNb",1796144570,"r","10+0","b","D",1,"tallikebot","BOT",2566,2978,-4,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["GSJg82Hg",1796145191,"b","1+0","b","D",1,"cdproduktion","BOT",3087,3054,1,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["Bvlzqlr0",1796145333,"b","½+0","b","W",1,"Alehkine_cat","BOT",3083,3055,6,"mate","Queen's Gambit Declined: Ragozin Defense"],
+  ["kbP7kuXO",1796146071,"b","1+1","w","D",1,"EnyoBot","BOT",3022,3061,0,"draw","Indian Defense: Anti-Nimzo-Indian"],
+  ["lLjKsBCH",1796146562,"z","5+2","w","D",1,"SmikkelBot","BOT",2772,2979,-3,"draw","Queen's Gambit Accepted: Central Variation, Greco Variation"],
+  ["Fc0vUqYf",1796147802,"r","5+5","w","D",1,"BastionEngine","BOT",2850,2974,-2,"draw","French Defense: Classical Variation, Steinitz Variation"],
+  ["Cq4xHwxm",1796149065,"r","10+5","w","W",1,"tallikebotv2","BOT",2886,2972,4,"mate","Queen's Gambit Accepted: Central Variation, McDonnell Defense"],
+  ["F7RMm2Ac",1796151279,"z","3+2","b","D",1,"ibrahimbot","BOT",2935,2976,-1,"draw","King's Indian Attack: Double Fianchetto"],
+  ["lU3WYYXJ",1796152018,"b","1+1","b","D",0,"ElixirChessEngine","BOT",2848,3061,null,"draw","Queen's Gambit Declined"],
+  ["QgWiPtAf",1796153400,"z","2+2","w","W",1,"VortexAuraFarm","BOT",2718,2975,2,"mate","Queen's Indian Defense: Fianchetto Variation, Traditional Line"],
+  ["J3FtK6Dv",1796154604,"r","10+10","b","D",1,"cinder-bot","BOT",2994,2976,0,"draw","Queen's Gambit Declined: Exchange Variation"],
+  ["hs9Hg68I",1796160054,"b","1.5+2","b","D",1,"NeuroSoCute","BOT",2991,3061,-1,"draw","Scotch Game: Scotch Gambit, Dubois Réti Defense"],
+  ["aSNLURnm",1796163963,"z","3+5","b","D",1,"incipit_bot","BOT",2966,2977,0,"draw","Ruy Lopez: Berlin Defense, Anti-Berlin Variation"],
+  ["VtCsmkdj",1796165123,"z","5+2","b","D",1,"OnechessBot","BOT",2919,2977,-1,"draw","Italian Game: Classical Variation"],
+  ["p86gKQ6R",1796166419,"z","3+2","w","D",1,"colinbot","BOT",2966,2976,0,"draw","Slav Defense: Modern Line"],
+  ["6tW20Wem",1796168461,"r","15+10","w","W",1,"PieBot","BOT",2961,2976,6,"mate","Indian Defense: Anti-Nimzo-Indian"],
+  ["A9RQuH50",1796174153,"b","½+0","w","W",1,"Alehkine_cat","BOT",3081,3060,6,"outoftime","Semi-Slav Defense: Marshall Gambit"],
+  ["2VFkzOEX",1796174340,"z","3+2","w","D",1,"colinbot","BOT",2968,2976,0,"draw","Queen's Gambit Declined: Charousek Variation"],
+  ["b31ETdH1",1796174893,"z","5+2","b","D",1,"ilovecatgirl","BOT",2885,2976,-1,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["LIKcuboO",1796175756,"z","3+0","b","D",1,"incipit_bot","BOT",2971,2975,0,"draw","Ruy Lopez: Berlin Defense, Anti-Berlin Variation"]
  ]
 }
