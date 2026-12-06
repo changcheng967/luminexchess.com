@@ -1,6 +1,6 @@
 {
  "note": "The SPRT record shown on luminexchess.com. Edit this file, then run: python -I tools/stamp.py site",
- "asOf": "2 December 2026",
+ "asOf": "6 December 2026",
  "leftOff": [
   59,
   348,
@@ -12,6 +12,126 @@
   "max": 120
  },
  "tests": [
+  {
+   "test": 418,
+   "title": "At expected all-nodes, give only the first 8 quiet moves by history their eval change",
+   "href": "https://bench.luminexchess.com/test/418/",
+   "ref": "search",
+   "games": 9792,
+   "elo": -2.48,
+   "ci": 3.59,
+   "text": "−2.48 ± 3.59",
+   "status": "fail",
+   "label": "Failed"
+  },
+  {
+   "test": 417,
+   "title": "Skip the eval-change ordering at expected all-nodes",
+   "href": "https://bench.luminexchess.com/test/417/",
+   "ref": "search",
+   "games": 7494,
+   "elo": -3.76,
+   "ci": 4.17,
+   "text": "−3.76 ± 4.17",
+   "status": "fail",
+   "label": "Failed"
+  },
+  {
+   "test": 415,
+   "title": "Order quiet moves by their eval change from depth 11, at 60+0.6",
+   "href": "https://github.com/changcheng967/Luminex/pull/181",
+   "ref": "#181",
+   "games": 13394,
+   "elo": 3.84,
+   "ci": 2.88,
+   "text": "+3.84 ± 2.88",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 414,
+   "title": "Order quiet moves by their eval change from depth 11",
+   "href": "https://github.com/changcheng967/Luminex/pull/181",
+   "ref": "#181",
+   "games": 12148,
+   "elo": 4.4,
+   "ci": 3.21,
+   "text": "+4.40 ± 3.21",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 413,
+   "title": "Order quiet moves by their eval change from depth 7",
+   "href": "https://bench.luminexchess.com/test/413/",
+   "ref": "search",
+   "games": 22424,
+   "elo": -0.37,
+   "ci": 2.4,
+   "text": "−0.37 ± 2.40",
+   "status": "fail",
+   "label": "Failed; from depth 11 it passed as test 414"
+  },
+  {
+   "test": 408,
+   "title": "Reduce late moves a ply less or more by how often this search's reduced moves beat alpha",
+   "href": "https://bench.luminexchess.com/test/408/",
+   "ref": "search",
+   "games": 4866,
+   "elo": -6.43,
+   "ci": 5.13,
+   "text": "−6.43 ± 5.13",
+   "status": "fail",
+   "label": "Failed"
+  },
+  {
+   "test": 407,
+   "title": "Keep quiescence search's results and static evals in a small table of each thread's own",
+   "href": "https://bench.luminexchess.com/test/407/",
+   "ref": "search",
+   "games": 1824,
+   "elo": -20.02,
+   "ci": 8.32,
+   "text": "−20.02 ± 8.32",
+   "status": "fail",
+   "label": "Failed"
+  },
+  {
+   "test": 406,
+   "title": "Search a non-singular hash move up to three plies shallower, and spare quiet checks history and futility pruning at depth 2 and below",
+   "href": "https://github.com/changcheng967/Luminex/pull/180",
+   "ref": "#180",
+   "games": 7512,
+   "elo": 3.05,
+   "ci": 4.14,
+   "text": "+3.05 ± 4.14",
+   "status": "stop",
+   "label": "Stopped, unresolved; closed"
+  },
+  {
+   "test": 405,
+   "title": "Reduce the second killer, the counter-move and a threatened piece's quiet escape a ply less",
+   "href": "https://bench.luminexchess.com/test/405/",
+   "ref": "search",
+   "games": 2560,
+   "elo": 2.17,
+   "ci": 7.08,
+   "text": "+2.17 ± 7.08",
+   "status": "stop",
+   "label": "Stopped, unresolved"
+  },
+  {
+   "test": 391,
+   "title": "gen768u_07oq: gen768u_01 trained 500,000 steps further with queen blocks, a side's feature table switching while the other side has a queen, against gen768u_01q",
+   "href": "https://bench.luminexchess.com/test/391/",
+   "ref": "network",
+   "games": 10366,
+   "elo": -2.01,
+   "ci": 3.07,
+   "text": "−2.01 ± 3.07",
+   "status": "fail",
+   "label": "Failed; gen768u_01q stayed on main"
+  },
   {
    "test": 369,
    "title": "gen768u_04q: gen768u_01 trained 250,000 steps further with 1% of every batch from positions Luminex's own search reached, labelled by BT4, against gen768u_01q",
