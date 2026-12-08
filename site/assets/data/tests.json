@@ -1,6 +1,6 @@
 {
  "note": "The SPRT record shown on luminexchess.com. Edit this file, then run: python -I tools/stamp.py site",
- "asOf": "6 December 2026",
+ "asOf": "8 December 2026",
  "leftOff": [
   59,
   348,
@@ -12,6 +12,150 @@
   "max": 120
  },
  "tests": [
+  {
+   "test": 456,
+   "title": "Scale the network's output by 1.1, on top of #186's changes",
+   "href": "https://bench.luminexchess.com/test/456/",
+   "ref": "search",
+   "games": 8946,
+   "elo": -1.55,
+   "ci": 3.72,
+   "text": "−1.55 ± 3.72",
+   "status": "stop",
+   "label": "Stopped, unresolved"
+  },
+  {
+   "test": 454,
+   "title": "Damp the stand pat, drop three terms, deepen singular nodes",
+   "href": "https://github.com/changcheng967/Luminex/pull/186",
+   "ref": "#186",
+   "games": 2514,
+   "elo": 16.32,
+   "ci": 7.07,
+   "text": "+16.32 ± 7.07",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 453,
+   "title": "The six winners of factorial 448 switched on together, before they were written as code",
+   "href": "https://github.com/changcheng967/Luminex/pull/186",
+   "ref": "#186",
+   "games": 1714,
+   "elo": 21.92,
+   "ci": 8.14,
+   "text": "+21.92 ± 8.14",
+   "status": "pass",
+   "label": "Passed; written as code, it passed again as test 454"
+  },
+  {
+   "test": 452,
+   "title": "Fix the audit's search, UCI and board findings, without the network-loader commit",
+   "href": "https://github.com/changcheng967/Luminex/pull/185",
+   "ref": "#185",
+   "games": 6436,
+   "elo": -6.69,
+   "ci": 4.16,
+   "text": "−6.69 ± 4.16",
+   "status": "fail",
+   "label": "Failed the no-regression bounds (−5 to 0)"
+  },
+  {
+   "test": 447,
+   "title": "Three search changes at the constants SPSA 441 solved, one of them a cut-confidence reduction of Luminex's own",
+   "href": "https://bench.luminexchess.com/test/447/",
+   "ref": "search",
+   "games": 17344,
+   "elo": 3.47,
+   "ci": 2.7,
+   "text": "+3.47 ± 2.70",
+   "status": "pass",
+   "label": "Passed; not on main"
+  },
+  {
+   "test": 439,
+   "title": "gen768u_09q, trained with a term for ranking sibling moves, at its own solved output scale, against gen768u_01q",
+   "href": "https://bench.luminexchess.com/test/439/",
+   "ref": "network",
+   "games": 4924,
+   "elo": -6.42,
+   "ci": 5.22,
+   "text": "−6.42 ± 5.22",
+   "status": "fail",
+   "label": "Failed; gen768u_01q stayed on main"
+  },
+  {
+   "test": 435,
+   "title": "Fix the robustness and protocol findings of the audit of 6 December, the network loader's included",
+   "href": "https://github.com/changcheng967/Luminex/pull/185",
+   "ref": "#185",
+   "games": 67462,
+   "elo": -1.74,
+   "ci": 1.28,
+   "text": "−1.74 ± 1.28",
+   "status": "fail",
+   "label": "Failed the no-regression bounds (−5 to 0)"
+  },
+  {
+   "test": 424,
+   "title": "Prune a late quiet move when the network's eval of the position it leads to, plus a margin, stays at or below alpha",
+   "href": "https://bench.luminexchess.com/test/424/",
+   "ref": "search",
+   "games": 8524,
+   "elo": -3.22,
+   "ci": 3.89,
+   "text": "−3.22 ± 3.89",
+   "status": "fail",
+   "label": "Failed"
+  },
+  {
+   "test": 422,
+   "title": "Reduce quiet moves more or less by how the network rates the positions they lead to",
+   "href": "https://bench.luminexchess.com/test/422/",
+   "ref": "search",
+   "games": 35100,
+   "elo": 0.24,
+   "ci": 1.91,
+   "text": "+0.24 ± 1.91",
+   "status": "fail",
+   "label": "Failed"
+  },
+  {
+   "test": 421,
+   "title": "At depths 7 to 10, rank quiet moves by the eval change their hash entries already hold",
+   "href": "https://github.com/changcheng967/Luminex/pull/183",
+   "ref": "#183",
+   "games": 11284,
+   "elo": 4.71,
+   "ci": 3.35,
+   "text": "+4.71 ± 3.35",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 420,
+   "title": "At depths 9 and 10, rank quiet moves by the eval change their hash entries already hold",
+   "href": "https://bench.luminexchess.com/test/420/",
+   "ref": "search",
+   "games": 10880,
+   "elo": 1.18,
+   "ci": 3.42,
+   "text": "+1.18 ± 3.42",
+   "status": "stop",
+   "label": "Stopped, unresolved; depths 7 to 10 passed as test 421"
+  },
+  {
+   "test": 419,
+   "title": "Read the eval-change ordering's child evals from the hash table, where every node now stores its own",
+   "href": "https://github.com/changcheng967/Luminex/pull/183",
+   "ref": "#183",
+   "games": 12048,
+   "elo": 1.7,
+   "ci": 3.0,
+   "text": "+1.70 ± 3.00",
+   "status": "pass",
+   "label": "Passed as no regression (bounds −5 to 0)"
+  },
   {
    "test": 418,
    "title": "At expected all-nodes, give only the first 8 quiet moves by history their eval change",

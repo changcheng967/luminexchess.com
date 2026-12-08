@@ -12,7 +12,7 @@ What it reads
     https://bench.luminexchess.com/index/N       every workload: kind, games, Elo, LLR
     https://bench.luminexchess.com/users/        the bench's own count of games played
     https://bench.luminexchess.com/gauntlet/N/   with --gauntlet: the rating and the table of opponents
-    CCI's engines/Luminex.md on GitHub           the list's ratings of the release (also read for the
+    CCI's engines/Luminex.json on GitHub         the list's ratings of the release (also read for the
                                                  report, which says when cci.json is behind the page)
 
 What it reports
@@ -68,8 +68,9 @@ import sys
 import urllib.request
 
 BENCH = "https://bench.luminexchess.com"
-CCI_PAGE = "https://github.com/computer-chess-index/cci/blob/main/engines/Luminex.md"
-CCI_RAW = "https://raw.githubusercontent.com/computer-chess-index/cci/main/engines/Luminex.md"
+# Since 7 December 2026 CCI keeps each engine as JSON (engines/Luminex.json) and shows it at its GitHub Pages site
+CCI_PAGE = "https://computer-chess-index.github.io/cci/Luminex.html"
+CCI_RAW = "https://raw.githubusercontent.com/computer-chess-index/cci/main/engines/Luminex.json"
 CCI_LIST = "https://github.com/computer-chess-index/cci/blob/main/lists/CCIRatings.csv"
 CCI_LIST_RAW = "https://raw.githubusercontent.com/computer-chess-index/cci/main/lists/CCIRatings.csv"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
@@ -297,52 +298,39 @@ def cci_list_places(listing, version, cells):
 
 
 def read_cci(page, version, listing=""):
-    """What CCI's page for Luminex says about one version, as cci.json keeps it.
+    """What CCI's file for Luminex says about one version, as cci.json keeps it.
 
-    The page's last table has a row for every version, time control and machine: the rating, its
-    range and the number of games. A version and a time control are written once and hold for the
-    rows under them. Of the machines that have played the version, the one with the most time
-    controls is taken (the page's first, if several have as many).
+    engines/Luminex.json (a Markdown page until 7 December 2026) has a row in DetailedEvaluationResults
+    for every version, time control and machine: the rating, its range and the number of games. Of the
+    machines that have played the version, the one with the most time controls is taken (the first in
+    Ratings, if several have as many). Each figure's change over the version before is that machine's
+    table of versions (Ratings, newest first) read one row down.
     """
-    generated = re.search(r"Generated:\s*(\d{4}-\d\d-\d\d)", page).group(1)
-    machines = dict(re.findall(r"^## Elo Ratings (\w+) <sub>\((.*)\)</sub>\s*$", page, flags=re.M))
-    published = {}
-    for v, day in re.findall(r"^\| ([\d.]+) \| (\d{4}-\d\d-\d\d) \|", page, flags=re.M):
-        published.setdefault(v, day)
-    rows, order, ver, tc = {}, [], None, None
-    for line in page[page.index("## Detailed Evaluation Results"):].split("\n"):
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) < 6 or not re.fullmatch(r"-?\d+", cells[3]):
-            continue
-        ver, tc = cells[0] or ver, cells[1] or tc
-        name, clock = re.match(r"(\w+)\s*<sub>\((.*?)\)</sub>", tc).groups()
-        if ver not in rows:
-            order.append(ver)
-        rows.setdefault(ver, []).append({"machine": cells[2], "tc": name, "clock": cci_clock(clock),
-                                         "elo": int(cells[3]), "range": int(cells[4]), "games": int(cells[5])})
-    by = {}
-    for r in rows.get(version, []):
-        by.setdefault(r["machine"], []).append(r)
+    data = json.loads(page)
+    generated = data["Engine"]["Generated"][:10]
+    machines = {m: r.get("CPU") for m, r in data.get("Ratings", {}).items()}
     listed = list(machines)
+    order, by = [], {}
+    for r in data["DetailedEvaluationResults"]:
+        if r["Version"] not in order:
+            order.append(r["Version"])
+        if r["Version"] != version:
+            continue
+        name, clock = re.match(r"(\w+)\s*<sub>\((.*?)\)</sub>", r["TimeControl"]).groups()
+        by.setdefault(r["Variant"], []).append({"machine": r["Variant"], "tc": name, "clock": cci_clock(clock),
+                                                "elo": int(r["Elo"]), "range": int(r["Range"]), "games": int(r["Matches"])})
     machine = max(by, key=lambda k: (len(by[k]), -listed.index(k) if k in listed else -len(listed))) if by else None
     cells = sorted(by.get(machine, []), key=lambda r: float(r["clock"].split("+")[0]))
-    # the machine's own table of versions: each figure's change over the version before, as the page gives it
+    entries = data["Ratings"].get(machine, {}).get("Entries", []) if machine else []
+    published = {e["Version"]: e.get("Published") for e in entries if e.get("Published")}
     deltas, previous = {}, None
-    if machine:
-        sec = re.search(r"^## Elo Ratings %s <sub>.*?$(.*?)(?=^## |\Z)" % re.escape(machine), page, flags=re.M | re.S)
-        if sec:
-            lines = [l for l in sec.group(1).split("\n") if l.startswith("|")]
-            head = [h.strip() for h in lines[0].strip().strip("|").split("|")] if lines else []
-            tcs = [re.match(r"(\w+)", h).group(1) for h in head[2:5]] if len(head) >= 5 else []
-            versions = [l.strip().strip("|").split("|") for l in lines[2:]]
-            for i, row in enumerate(versions):
-                if row[0].strip() == version:
-                    for tc, cell in zip(tcs, row[2:5]):
-                        d = re.search(r"\(([+-]?\d+)\)", cell)
-                        if d:
-                            deltas[tc] = int(d.group(1))
-                    if i + 1 < len(versions) and re.fullmatch(r"[\d.]+", versions[i + 1][0].strip()):
-                        previous = versions[i + 1][0].strip()
+    for i, e in enumerate(entries):
+        if e["Version"] == version and i + 1 < len(entries):
+            before = entries[i + 1]
+            for r in cells:
+                if isinstance(e.get(r["tc"]), int) and isinstance(before.get(r["tc"]), int):
+                    deltas[r["tc"]] = e[r["tc"]] - before[r["tc"]]
+            previous = before["Version"] if deltas else None
     places = cci_list_places(listing, version, cells) if listing else {}
     for r in cells:
         if r["tc"] in deltas and previous:
@@ -356,7 +344,7 @@ def read_cci(page, version, listing=""):
         "published": long_date(published[version]) if version in published else None,
         "newest": order[0] if order else None,              # the newest version the list has played
         "machine": machine, "machineName": machines.get(machine),
-        "previous": previous if deltas else None, "listHref": CCI_LIST if places else None,
+        "previous": previous if deltas else None, "listHref": CCI_LIST if listing else None,
         "cells": [{k: r[k] for k in ("tc", "clock", "elo", "range", "games", "delta", "rank", "of") if k in r} for r in cells],
     }
 
@@ -390,9 +378,13 @@ def main():
 
     def cci_now(version):
         """CCI's page as cci.json would keep it, or None if the page did not come back."""
-        page = (open(os.path.join(a.src, "cci.md"), encoding="utf-8", errors="replace").read() if a.src and os.path.exists(os.path.join(a.src, "cci.md"))
+        page = (open(os.path.join(a.src, "cci.json"), encoding="utf-8", errors="replace").read() if a.src and os.path.exists(os.path.join(a.src, "cci.json"))
                 else ("" if a.src else fetch(CCI_RAW, a.via)))
-        if "## Detailed Evaluation Results" not in page or "Generated:" not in page:
+        try:
+            parsed = json.loads(page)
+        except ValueError:
+            return None
+        if not isinstance(parsed, dict) or "DetailedEvaluationResults" not in parsed or "Generated" not in parsed.get("Engine", {}):
             return None
         listing = (open(os.path.join(a.src, "cci.csv"), encoding="utf-8", errors="replace").read() if a.src and os.path.exists(os.path.join(a.src, "cci.csv"))
                    else ("" if a.src else fetch(CCI_LIST_RAW, a.via)))
@@ -563,7 +555,9 @@ def main():
         with open(cci_path, encoding="utf-8") as fh:
             kept = json.load(fh)
         now = cci_now(release_version())
-        if now and any(now.get(k) != kept.get(k) for k in ("version", "generated", "machine", "cells", "newest")):
+        if not now:
+            print("\nCCI's page for Luminex did not come back, or it changed shape: cci.json was not checked.")
+        elif any(now.get(k) != kept.get(k) for k in ("version", "generated", "machine", "cells", "newest")):
             print("\nCCI's page has moved on from cci.json (python -I tools/bench_update.py --cci):")
             print("  the site:  " + cci_line(kept))
             print("  the list:  " + cci_line(now))
