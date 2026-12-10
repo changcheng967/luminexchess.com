@@ -209,7 +209,8 @@ def read_gauntlet(gid, page, date):
         elo, elo_err = pm(r[8])
         implied, implied_err = pm(r[9])
         lost += int(r[11]) + int(r[12])
-        opponents.append({"name": r[0], "test": tests[k] if k < len(tests) else None,
+        # the bench calls its Stockfish 19 build "ob_19"; the site names the release
+        opponents.append({"name": {"Stockfish ob_19": "Stockfish 19"}.get(r[0], r[0]), "test": tests[k] if k < len(tests) else None,
                           "rating": int(r[1]), "games": int(r[2].split("/")[0]), "w": int(r[3]), "l": int(r[4]), "d": int(r[5]),
                           "score": float(r[7].rstrip("%")), "elo": elo, "eloError": elo_err,
                           "implied": whole(implied), "impliedError": whole(implied_err), "expected": float(r[10].rstrip("%"))})

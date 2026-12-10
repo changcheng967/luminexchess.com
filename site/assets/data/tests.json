@@ -1,6 +1,6 @@
 {
  "note": "The SPRT record shown on luminexchess.com. Edit this file, then run: python -I tools/stamp.py site",
- "asOf": "8 December 2026",
+ "asOf": "10 December 2026",
  "leftOff": [
   59,
   348,
@@ -12,6 +12,90 @@
   "max": 120
  },
  "tests": [
+  {
+   "test": 478,
+   "title": "Step the RFP margin and hash store slack again, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/190",
+   "ref": "#190",
+   "games": 24814,
+   "elo": 0.2,
+   "ci": 2.14,
+   "text": "+0.20 ± 2.14",
+   "status": "pass",
+   "label": "Passed as no regression (bounds −5 to 0)"
+  },
+  {
+   "test": 476,
+   "title": "Step the RFP margin and hash store slack again",
+   "href": "https://github.com/changcheng967/Luminex/pull/190",
+   "ref": "#190",
+   "games": 33526,
+   "elo": 2.4,
+   "ci": 1.93,
+   "text": "+2.40 ± 1.93",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 475,
+   "title": "Step seven search constants toward their optimum, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/189",
+   "ref": "#189",
+   "games": 4868,
+   "elo": 6.07,
+   "ci": 4.84,
+   "text": "+6.07 ± 4.84",
+   "status": "pass",
+   "label": "Passed as no regression (bounds −5 to 0)"
+  },
+  {
+   "test": 473,
+   "title": "Step seven search constants toward their optimum",
+   "href": "https://github.com/changcheng967/Luminex/pull/189",
+   "ref": "#189",
+   "games": 15254,
+   "elo": 3.76,
+   "ci": 2.88,
+   "text": "+3.76 ± 2.88",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 472,
+   "title": "Drop the killers' ordering bonus",
+   "href": "https://github.com/changcheng967/Luminex/pull/188",
+   "ref": "#188",
+   "games": 11118,
+   "elo": 2.06,
+   "ci": 3.35,
+   "text": "+2.06 ± 3.35",
+   "status": "pass",
+   "label": "Passed as no regression (bounds −5 to 0)"
+  },
+  {
+   "test": 458,
+   "title": "Drop the killers' ordering bonus, as a gain",
+   "href": "https://github.com/changcheng967/Luminex/pull/188",
+   "ref": "#188",
+   "games": 17694,
+   "elo": 0.84,
+   "ci": 2.65,
+   "text": "+0.84 ± 2.65",
+   "status": "stop",
+   "label": "Stopped, unresolved; passed as no regression as test 472"
+  },
+  {
+   "test": 457,
+   "title": "Drop the killers' ordering bonus, with #186's six changes on in both builds",
+   "href": "https://bench.luminexchess.com/test/457/",
+   "ref": "search",
+   "games": 1876,
+   "elo": 2.96,
+   "ci": 8.03,
+   "text": "+2.96 ± 8.03",
+   "status": "stop",
+   "label": "Stopped, unresolved; the same search went on as test 458"
+  },
   {
    "test": 456,
    "title": "Scale the network's output by 1.1, on top of #186's changes",

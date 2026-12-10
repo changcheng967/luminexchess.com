@@ -111,11 +111,11 @@
         <h1 id="tests-title" class="h-xl">Measured, not guessed</h1>
         <p class="lede">Luminex runs its own OpenBench instance. A candidate change plays the current engine until a sequential probability ratio test can tell a gain from noise.</p>
         <dl class="totals totals-hero totals-3">
-          <div><dt>SPRTs run</dt><dd class="num"><span data-odo>143</span></dd></div>
-          <div><dt>Passed</dt><dd class="num is-lit"><span data-odo>81</span></dd></div>
-          <div><dt>OpenBench games</dt><dd class="num"><span data-odo>3,008,536</span></dd></div>
+          <div><dt>SPRTs run</dt><dd class="num"><span data-odo>150</span></dd></div>
+          <div><dt>Passed</dt><dd class="num is-lit"><span data-odo>86</span></dd></div>
+          <div><dt>OpenBench games</dt><dd class="num"><span data-odo>3,334,070</span></dd></div>
         </dl>
-        <p class="statline">OpenBench's list holds 325 runs, one of them not finished: 143 SPRTs, 150 fixed-length matches, 9 gauntlets, 20 SPSA tuning runs and 3 runs that play the engine against itself for training data. The SPRTs played 1,489,036 of the games, the tuning runs 777,664, the matches 351,820, the gauntlets 72,782 and the training-data runs 310,042; another 6,936 were played in runs since deleted from the list.</p>
+        <p class="statline">OpenBench's list holds 347 runs, 3 of them not finished: 152 SPRTs, 158 fixed-length matches, 10 gauntlets, 24 SPSA tuning runs and 3 runs that play the engine against itself for training data. The SPRTs played 1,621,320 of the games, the tuning runs 956,224, the matches 356,980, the gauntlets 82,476 and the training-data runs 310,042; another 6,936 were played in runs since deleted from the list.</p>
         <figure class="wall-fig" data-wall data-src="/assets/data/wall.json">
           <canvas class="wall-canvas" aria-hidden="true"></canvas>
           <figcaption class="wall-cap">
@@ -133,18 +133,18 @@
         <header class="sec-head">
           <p class="kicker"><span class="kicker-n">1.</span> The record</p>
           <h2 id="record-title" class="h-l">Every test so far</h2>
-          <p class="lede">Elo against the engine each change would replace, with 95% confidence intervals, newest first, as of 8 December 2026</p>
+          <p class="lede">Elo against the engine each change would replace, with 95% confidence intervals, newest first, as of 10 December 2026</p>
         </header>
 
         <div class="record" data-record>
           <div class="record-bar">
             <div class="filters" role="group" aria-label="Show tests by outcome">
               <!-- @tests-filters -->
-              <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="num">141</span></button>
-              <button type="button" class="chip" data-filter="pass" aria-pressed="false">Passed <span class="num">81</span></button>
+              <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="num">148</span></button>
+              <button type="button" class="chip" data-filter="pass" aria-pressed="false">Passed <span class="num">86</span></button>
               <button type="button" class="chip" data-filter="fail" aria-pressed="false">Failed <span class="num">39</span></button>
               <button type="button" class="chip" data-filter="merged" aria-pressed="false">Merged anyway <span class="num">6</span></button>
-              <button type="button" class="chip" data-filter="stop" aria-pressed="false">Stopped <span class="num">15</span></button>
+              <button type="button" class="chip" data-filter="stop" aria-pressed="false">Stopped <span class="num">17</span></button>
               <!-- /@tests-filters -->
             </div>
             <p class="record-count" data-record-count aria-live="polite"></p>
@@ -156,6 +156,139 @@
           </div>
           <ol class="trows" data-rows>
             <!-- @tests-rows -->
+            <li class="trow is-pass" id="t478" data-status="pass">
+              <div class="trow-label">
+                <a class="trow-title" href="https://github.com/changcheng967/Luminex/pull/190">Step the RFP margin and hash store slack again, at 40+0.4</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/478/">Test 478</a> · #190 · 24,814 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="80.88" x2="89.97" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M85.43 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">+0.20 ± 2.14</p>
+              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed as no regression (bounds −5 to 0)</span></p>
+            </li>
+            <li class="trow is-pass" id="t476" data-status="pass">
+              <div class="trow-label">
+                <a class="trow-title" href="https://github.com/changcheng967/Luminex/pull/190">Step the RFP margin and hash store slack again</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/476/">Test 476</a> · #190 · 33,526 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="86" x2="94.2" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M90.1 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">+2.40 ± 1.93</p>
+              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed</span></p>
+            </li>
+            <li class="trow is-pass" id="t475" data-status="pass">
+              <div class="trow-label">
+                <a class="trow-title" href="https://github.com/changcheng967/Luminex/pull/189">Step seven search constants toward their optimum, at 40+0.4</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/475/">Test 475</a> · #189 · 4,868 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="87.61" x2="108.18" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M97.9 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">+6.07 ± 4.84</p>
+              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed as no regression (bounds −5 to 0)</span></p>
+            </li>
+            <li class="trow is-pass" id="t473" data-status="pass">
+              <div class="trow-label">
+                <a class="trow-title" href="https://github.com/changcheng967/Luminex/pull/189">Step seven search constants toward their optimum</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/473/">Test 473</a> · #189 · 15,254 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="86.87" x2="99.11" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M92.99 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">+3.76 ± 2.88</p>
+              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed</span></p>
+            </li>
+            <li class="trow is-pass" id="t472" data-status="pass">
+              <div class="trow-label">
+                <a class="trow-title" href="https://github.com/changcheng967/Luminex/pull/188">Drop the killers&#x27; ordering bonus</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/472/">Test 472</a> · #188 · 11,118 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="82.26" x2="96.5" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M89.38 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">+2.06 ± 3.35</p>
+              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed as no regression (bounds −5 to 0)</span></p>
+            </li>
+            <li class="trow is-stop" id="t458" data-status="stop">
+              <div class="trow-label">
+                <a class="trow-title" href="https://github.com/changcheng967/Luminex/pull/188">Drop the killers&#x27; ordering bonus, as a gain</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/458/">Test 458</a> · #188 · 17,694 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="81.15" x2="92.42" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M86.78 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">+0.84 ± 2.65</p>
+              <p class="trow-status st-stop"><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg><span>Stopped, unresolved; passed as no regression as test 472</span></p>
+            </li>
+            <li class="trow is-stop" id="t457" data-status="stop">
+              <div class="trow-label">
+                <a class="trow-title" href="https://bench.luminexchess.com/test/457/">Drop the killers&#x27; ordering bonus, with #186&#x27;s six changes on in both builds</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/457/">Test 457</a> · search · 1,876 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="74.23" x2="108.35" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M91.29 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">+2.96 ± 8.03</p>
+              <p class="trow-status st-stop"><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg><span>Stopped, unresolved; the same search went on as test 458</span></p>
+            </li>
             <li class="trow is-stop" id="t456" data-status="stop">
               <div class="trow-label">
                 <a class="trow-title" href="https://bench.luminexchess.com/test/456/">Scale the network&#x27;s output by 1.1, on top of #186&#x27;s changes</a>
@@ -2842,7 +2975,7 @@
         <div class="record-notes prose">
           <p class="note"><b>Merged without a passing test.</b> Six changes: #5 repaired correctness bugs at a measured cost; #10, #11 and the retuned constants in #57 landed inside the error margin; #69 was stopped undecided at +1.29 ± 2.38 after 24,230 games and went in as a no-regression change; #132, six search fixes, was stopped undecided at +2.09 ± 2.14 after 23,648 games and merged on the owner's decision. Every other change that failed was closed or dropped. The Syzygy reader (#160), and the guard that stops two pruning rules at a table loss as at a mate (#169), change nothing unless <code>SyzygyPath</code> is set, so no SPRT tested them; #160's own games, with the tables against without them on one machine, are in its pull request. #184 fixed four known issues of v6.7.0 in cases an SPRT's games rarely or never reach (a search stopped before depth 1, MultiPV, book castling, a <code>UseNNUE</code> switch) and merged without one.</p>
           <p class="note"><b>Not in the record.</b> Test 59, a network trained on a filtered dump that had learned that material is worth almost nothing (6 wins and 79 losses when it was stopped). Nor test 348, which set the child futility margin to −50, a value the option then allowed but the rule's bound cannot take: it lost 291 of 300 games and drew the other 9, and the option now stops at zero (#165). Nor test 371, stopped before it played a game. The fixed-length matches, which are not SPRTs: v6.7.0 against v6.6.0 (<a href="https://bench.luminexchess.com/test/321/">test 321</a>) is on <a href="/#strength">the home page</a>, as v6.6.0 against v6.5.1 (<a href="https://bench.luminexchess.com/test/131/">test 131</a>) and main of 20 November against v6.6.0 (<a href="https://bench.luminexchess.com/test/178/">test 178</a>) were before it, and main with #157, #158 and #159 against main before them at 60+0.6 (<a href="https://bench.luminexchess.com/test/340/">test 340</a>) is in <a href="/#history">its chronicle</a>; gen768t_04q against gen768t_03q (<a href="https://bench.luminexchess.com/test/201/">test 201</a>) and gen768u_01q against gen768t_05q (<a href="https://bench.luminexchess.com/test/320/">test 320</a>), both at 60+0.6, are on <a href="/engine/#next-network">the engine page</a>, and the speed of #163 on the test workers (<a href="https://bench.luminexchess.com/test/345/">test 345</a>) in <a href="/engine/#speed">its speed section</a>; and the rest were release checks and measurements: from test 216 on, most measure a change to the search against the same commit at its defaults, and a few something else, such as Hash 64 against 16 (<a href="https://bench.luminexchess.com/test/311/">test 311</a>) or twice the thinking time (<a href="https://bench.luminexchess.com/test/314/">test 314</a>). Test 64, a match of a fixed 3,006 games, is listed all the same. The SEE rewrite, at +127.32, runs off the chart.</p>
-          <p class="note"><b>Tuning and gauntlets.</b> Four SPSA runs of 80,000 games each retuned search constants; the last of them, for gen768r_04q (<a href="https://bench.luminexchess.com/tune/83/">tune 83</a>), moved no margin beyond noise and was not adopted (<a href="https://bench.luminexchess.com/test/84/">test 84</a>). Three since have tuned how wide the search is on V5's networks, each replacing the one before; the last, <a href="https://bench.luminexchess.com/tune/196/">tune 196</a> on gen768t_03q, finished its 80,000 games. <a href="https://bench.luminexchess.com/tune/290/">Tune 290</a> then retuned the pruning margins, their depth caps and the cut-node reduction together, 80,000 games on gen768t_05q; the change built on its values stopped undecided at +0.84 ± 1.61 after 45,226 games (<a href="https://bench.luminexchess.com/test/291/">test 291</a>) and was closed. Tunes 300 and 302 ran as knockout factorials instead: the first switched seventeen of the search's heuristics off in combinations to price each one, and found ProbCut costing Elo as it stood; the second priced seventeen other shapes for the search at once. Three of those shapes then had SPRTs of their own: a quiescence check of each ProbCut capture passed as <a href="https://bench.luminexchess.com/test/308/">test 308</a>, a third ply of singular extension as <a href="https://bench.luminexchess.com/test/309/">test 309</a>, and reverse futility pruning to depth 12 failed as <a href="https://bench.luminexchess.com/test/310/">test 310</a>. A third round, <a href="https://bench.luminexchess.com/tune/333/">tune 333</a>, priced six more and was stopped after 3,584 games; the one it favoured, a continuation history four plies back for ordering quiet moves, which is Stockfish's idea, stopped unresolved at +0.28 ± 4.13 after 6,260 games (<a href="https://bench.luminexchess.com/test/334/">test 334</a>). A fourth, <a href="https://bench.luminexchess.com/tune/412/">tune 412</a>, priced 21 switches at once; the one it favoured, ranking quiet moves by how much each changes the evaluation, failed from depth 7 (<a href="https://bench.luminexchess.com/test/413/">test 413</a>) and passed from depth 11 (<a href="https://bench.luminexchess.com/test/414/">test 414</a>). Then <a href="https://bench.luminexchess.com/tune/437/">factorial 437</a> priced three changes, <a href="https://bench.luminexchess.com/tune/441/">SPSA 441</a> solved their constants, and the three passed together as <a href="https://bench.luminexchess.com/test/447/">test 447</a>; <a href="https://bench.luminexchess.com/tune/448/">factorial 448</a> priced more, and its six winners passed together as <a href="https://bench.luminexchess.com/test/453/">test 453</a> and, written as code, as <a href="https://bench.luminexchess.com/test/454/">test 454</a> (#186). <a href="https://bench.luminexchess.com/tune/455/">SPSA 455</a> is still playing. Gauntlets rate a build against other engines instead of testing a change: the newest gave <!--@g:rating-->3684 ± 8<!--/@g:rating--> on the CCRL Blitz scale to main of <!--@g:day-->1 December<!--/@g:day--> with gen768u_01q (<a href="/#gauntlet">the gauntlet</a>), and the one before it 3662 ± 8 to v6.7.0's search and network (<a href="https://bench.luminexchess.com/gauntlet/8/">gauntlet 8</a>).</p>
+          <p class="note"><b>Tuning and gauntlets.</b> Four SPSA runs of 80,000 games each retuned search constants; the last of them, for gen768r_04q (<a href="https://bench.luminexchess.com/tune/83/">tune 83</a>), moved no margin beyond noise and was not adopted (<a href="https://bench.luminexchess.com/test/84/">test 84</a>). Three since have tuned how wide the search is on V5's networks, each replacing the one before; the last, <a href="https://bench.luminexchess.com/tune/196/">tune 196</a> on gen768t_03q, finished its 80,000 games. <a href="https://bench.luminexchess.com/tune/290/">Tune 290</a> then retuned the pruning margins, their depth caps and the cut-node reduction together, 80,000 games on gen768t_05q; the change built on its values stopped undecided at +0.84 ± 1.61 after 45,226 games (<a href="https://bench.luminexchess.com/test/291/">test 291</a>) and was closed. Tunes 300 and 302 ran as knockout factorials instead: the first switched seventeen of the search's heuristics off in combinations to price each one, and found ProbCut costing Elo as it stood; the second priced seventeen other shapes for the search at once. Three of those shapes then had SPRTs of their own: a quiescence check of each ProbCut capture passed as <a href="https://bench.luminexchess.com/test/308/">test 308</a>, a third ply of singular extension as <a href="https://bench.luminexchess.com/test/309/">test 309</a>, and reverse futility pruning to depth 12 failed as <a href="https://bench.luminexchess.com/test/310/">test 310</a>. A third round, <a href="https://bench.luminexchess.com/tune/333/">tune 333</a>, priced six more and was stopped after 3,584 games; the one it favoured, a continuation history four plies back for ordering quiet moves, which is Stockfish's idea, stopped unresolved at +0.28 ± 4.13 after 6,260 games (<a href="https://bench.luminexchess.com/test/334/">test 334</a>). A fourth, <a href="https://bench.luminexchess.com/tune/412/">tune 412</a>, priced 21 switches at once; the one it favoured, ranking quiet moves by how much each changes the evaluation, failed from depth 7 (<a href="https://bench.luminexchess.com/test/413/">test 413</a>) and passed from depth 11 (<a href="https://bench.luminexchess.com/test/414/">test 414</a>). Then <a href="https://bench.luminexchess.com/tune/437/">factorial 437</a> priced three changes, <a href="https://bench.luminexchess.com/tune/441/">SPSA 441</a> solved their constants, and the three passed together as <a href="https://bench.luminexchess.com/test/447/">test 447</a>; <a href="https://bench.luminexchess.com/tune/448/">factorial 448</a> priced more, and its six winners passed together as <a href="https://bench.luminexchess.com/test/453/">test 453</a> and, written as code, as <a href="https://bench.luminexchess.com/test/454/">test 454</a> (#186). <a href="https://bench.luminexchess.com/tune/455/">Factorial 455</a> found the killers' ordering bonus costing Elo, and its deletion passed as no regression (<a href="https://bench.luminexchess.com/test/472/">test 472</a>, #188); <a href="https://bench.luminexchess.com/tune/470/">factorials 470</a> and <a href="https://bench.luminexchess.com/tune/474/">474</a> priced every search constant a step up and a step down, and the clear steps passed as <a href="https://bench.luminexchess.com/test/473/">test 473</a> and <a href="https://bench.luminexchess.com/test/476/">test 476</a> (#189, #190). Gauntlets rate a build against other engines instead of testing a change: the newest, the first with Stockfish 19 among its opponents, gave <!--@g:rating-->3695 ± 7<!--/@g:rating--> on the CCRL Blitz scale to main of <!--@g:day-->8 December<!--/@g:day--> with gen768u_01q (<a href="/#gauntlet">the gauntlet</a>), and gauntlet 8 gave 3662 ± 8 to v6.7.0's search and network (<a href="https://bench.luminexchess.com/gauntlet/8/">gauntlet 8</a>).</p>
           <p class="note"><b>Openings and bounds.</b> Every SPRT from test 405 on, created on 3 December, starts from UHO_Lichess_4852_v1, a book of unbalanced openings; test 391 was the last on 2moves_v1. More of their games end decided, so they reach a verdict in fewer games, and their Elo is not directly comparable with the earlier tests'. The bounds an SPRT tests, such as [0, 5] or −5 to 0, are in normalized Elo, as OpenBench's pentanomial test reads them, not in the Elo shown beside each result.</p>
           <p class="note"><b>The count of games</b> is OpenBench's own count of every game played, the tuning runs, the gauntlets and the games played to make training data included.</p>
           <p>
@@ -2888,7 +3021,7 @@
         </div>
       </div>
       <div class="ftr-base">
-        <p id="fn-elo"><span id="fn-elo-label">* Strength:</span> the development build's rating, from a gauntlet of <!--@g:games-->8,864<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->eleven<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->1 December<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 ± 8 by the gauntlet before. Neither is a rating-list figure.</p>
+        <p id="fn-elo"><span id="fn-elo-label">* Strength:</span> the development build's rating, from a gauntlet of <!--@g:games-->9,694<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->8 December<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 ± 8 by gauntlet 8. Neither is a rating-list figure.</p>
         <p>Set in Schibsted Grotesk and Fragment Mono, both under the SIL Open Font License. The pieces and diagrams are drawn for this site.</p>
         <p>© 2025–2026 Chang Cheng</p>
       </div>
