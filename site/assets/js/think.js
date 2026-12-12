@@ -32,7 +32,7 @@
     if (l.mate !== undefined) return l.mate > 0 ? "mate in " + l.mate : "mated in " + (-l.mate);
     if (Math.abs(l.cp) >= 15000) return l.cp > 0 ? "a known win" : "a known loss";
     var p = l.cp / 100;
-    return (p > 0 ? "+" : p < 0 ? "−" : "") + Math.abs(p).toFixed(2);
+    return (p > 0 ? "+" : p < 0 ? "-" : "") + Math.abs(p).toFixed(2);
   }
   // how far the score leans to the side to move, 0..1, for the gauge
   function lean(l) {
@@ -86,7 +86,7 @@
     return "info depth " + l.depth + (l.seldepth ? " seldepth " + l.seldepth : "") + " score " + (l.mate !== undefined ? "mate " + l.mate : "cp " + l.cp) +
       " nodes " + l.nodes + " nps " + l.nps + " pv " + l.pv.join(" ");
   }
-  // show iteration k; with `pinned` the replay's clock jumps to it
+  // show iteration k, and with `pinned` the replay's clock jumps to it
   function show(k, pinned) {
     if (k < 0 || k >= iters.length) return;
     var l = iters[k];
@@ -107,7 +107,7 @@
       if (el.best) el.best.textContent = l.san[0];
       if (el.line) el.line.textContent = l.san.join(" ");
       if (el.held) el.held.textContent = l.held === 0 ? (k === 0 ? "the first guess" : "just changed") : "held " + l.held + (l.held === 1 ? " iteration" : " iterations");
-      if (el.rule) el.rule.textContent = "× " + STAB[Math.min(l.held, 6)];
+      if (el.rule) el.rule.textContent = "x" + STAB[Math.min(l.held, 6)];
       if (gauge) gauge.style.setProperty("--v", lean(l).toFixed(3));
       if (uciEl) {
         var from = Math.max(0, k - 2);

@@ -1,7 +1,7 @@
 /* luminexchess.com: runs in <head>, before the first paint.
    - marks the document as scripted ("js") and, unless the visitor asked for
-     reduced motion, as animated ("motion"); the stylesheet keys every hidden
-     starting state on those classes, so the page is complete without them;
+     reduced motion, as animated ("motion"). The stylesheet keys every hidden
+     starting state on those classes, so the page is complete without them.
    - applies a stored light or dark choice so it never flashes the other one.
    Without a stored choice the site opens dark: light is the visitor's choice. */
 (function () {

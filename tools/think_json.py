@@ -1,7 +1,7 @@
 """Turn record.py's raw lines into the site's think.json.
 
 usage: python -I make_think.py POSITIONS_JSON RAW_JSON GAMES_JSON OUT_JSON
-Each info line keeps the engine's numbers; its time is nodes / nps (the lines carry no time field), which
+Each info line keeps the engine's numbers. Its time is nodes / nps (the lines carry no time field), which
 puts the last line at the search's own end. The line of play is turned into moves as a reader writes them.
 """
 import json
@@ -18,11 +18,11 @@ G = json.load(open(games_path, encoding="utf-8"))
 STORY = {
     "28...Bh5": ("28...Bh5 v PlentyChess b-v8.0.0",
                  "The bishop to h5 leads from depth 7 to 9, then gives way to ...a4, scored +1.1 to +1.7. At depth 17, after "
-                 "615,662 nodes, it comes back and the score jumps from +1.51 to +4.24; it holds to depth 31. In the game "
+                 "615,662 nodes, it comes back and the score jumps from +1.51 to +4.24, and it holds to depth 31. In the game "
                  "against PlentyChess b-v8.0.0 it played the same move, at +4.53."),
     "31...Rxe4": ("31...Rxe4 v PlentyChess b-v8.0.0",
                   "From depth 2 to 9 the queen goes to f6 or e6, scored +0.23 to +1.17. At depth 10, after 31,171 nodes, the "
-                  "engine sees the rook for the bishop on e4, and its score jumps from +0.92 to +4.17; the move holds to depth 33. "
+                  "engine sees the rook for the bishop on e4, and its score jumps from +0.92 to +4.17. The move holds to depth 33. "
                   "In the game it gave the rook the same way."),
     "47...Qxh3+": ("47...Qxh3+ v Obsidian v16.0",
                    "The queen takes on h3 from the first iteration, scored level through depth 3. At depth 4, after 309 nodes, "
@@ -116,6 +116,6 @@ for pos, res in zip(P, R["results"]):
     print(tab, "|", len(lines), "lines | best", searches[-1]["bestSan"], "| end", lines[-1]["time"], "ms |", searches[-1]["title"])
 
 json.dump({"engine": "Luminex 6.7.0",
-           "about": "v6.7.0's release build for Linux, with gen768u_01q inside; one thread of an Intel Xeon Platinum 8269CY, "
+           "about": "v6.7.0's release build for Linux, with gen768u_01q inside, on one thread of an Intel Xeon Platinum 8269CY, "
                     "Hash 64 MB, go movetime 10000",
            "searches": searches}, open(out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

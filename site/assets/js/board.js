@@ -1,5 +1,5 @@
 /* luminexchess.com: the board. Draws a position from the piece-placement field
-   of a FEN and slides pieces between positions; it knows no chess rules, so
+   of a FEN and slides pieces between positions. It knows no chess rules, so
    every caller hands it complete positions. Pieces are <svg><use> elements
    placed by two custom properties, --x and --y, in squares from the top left. */
 (function () {
@@ -116,7 +116,7 @@
     this.root.classList.remove("is-instant");
   };
 
-  // Move the pieces to `fen`. A piece that stays the same type slides; the
+  // Move the pieces to `fen`. A piece that stays the same type slides, and the
   // rest fade in or out. With animate false the caller should wrap in instant().
   Board.prototype.set = function (fen, animate) {
     var next = parse(fen), live = this.live, root = this.root, self = this;
@@ -179,7 +179,7 @@
     return self;
   };
 
-  // highlight a move's two squares; `check` marks the king of the side now to move
+  // highlight a move's two squares, and `check` marks the king of the side now to move
   Board.prototype.mark = function (uci, check, whiteMoved) {
     if (!uci) { this.hlFrom.hidden = this.hlTo.hidden = this.hlCheck.hidden = true; return; }
     var a = squareOf(uci.slice(0, 2)), b = squareOf(uci.slice(2, 4));
@@ -207,7 +207,7 @@
 
   /* ---------- light on the board: lines between squares and arrows along a line of play ----------
      One SVG layer over the squares and under the pieces, in squares (viewBox 0 0 8 8). Squares are
-     counted from a8 = 0, as Lux.chess.parseFen gives them. light() replaces what the layer shows; a
+     counted from a8 = 0, as Lux.chess.parseFen gives them. light() replaces what the layer shows, and a
      line or arrow whose key was not shown before comes in from nothing. */
   Board.prototype.layer = function () {
     if (this.ov) return this.ov;

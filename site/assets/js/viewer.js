@@ -45,7 +45,7 @@
     if (!hintEl) return;
     hintEl.textContent = code
       ? (code.charAt(0) === "w" ? "White " : "Black ") + Lux.chess.NAMES[code.charAt(1)] + " on " + Lux.chess.squareName(sq) + " attacks " +
-        list.length + (list.length === 1 ? " square · " : " squares · ") + Lux.chess.mask(list)
+        list.length + (list.length === 1 ? " square, held as " : " squares, held as ") + Lux.chess.mask(list)
       : hintText;
   }
   function squareUnder(e) {
@@ -102,7 +102,7 @@
       var m = p.mate * s;
       if (m === 0) return { text: "#", meta: "checkmate", cp: 3000 };
       var n = Math.ceil(Math.abs(m) / 2);   // mate scores are stored in plies
-      return { text: (m > 0 ? "+M" : "−M") + n, meta: m > 0 ? "mates in " + n : "mated in " + n, cp: m > 0 ? 3000 : -3000 };
+      return { text: (m > 0 ? "+M" : "-M") + n, meta: m > 0 ? "mates in " + n : "mated in " + n, cp: m > 0 ? 3000 : -3000 };
     }
     // from 15000 the engine is not counting pawns: it has found an ending it knows is won (VALUE_KNOWN_WIN)
     if (Math.abs(p.cp) >= 15000) {
@@ -110,7 +110,7 @@
       return { text: won ? "won" : "lost", meta: (won ? "a known win" : "a known loss") + ", depth " + p.depth, cp: won ? 3000 : -3000 };
     }
     var v = (p.cp * s) / 100;
-    return { text: (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2), meta: "depth " + p.depth, cp: p.cp * s };
+    return { text: (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v).toFixed(2), meta: "depth " + p.depth, cp: p.cp * s };
   }
   // any score from Luminex's side, squashed to [-1, 1] for the graph
   function lumValue(g, p) {
@@ -130,7 +130,7 @@
   }
   function showEval(prefix, p) {
     var score = $(prefix + "-score"), meta = $(prefix + "-meta");
-    if (!p) { score.textContent = "–"; meta.textContent = "its own score"; return null; }
+    if (!p) { score.textContent = "-"; meta.textContent = "its own score"; return null; }
     var s = formatScore(game, p);
     score.textContent = s.text;
     meta.textContent = "its own score, " + s.meta;
@@ -152,7 +152,7 @@
     if (at < 0) { box.hidden = true; return; }
     var text = game.moments[String(at)], cut = text.indexOf(": ");
     var label = $("moment-label");
-    label.textContent = at === ply ? "Key moment · " : "Earlier · ";
+    label.textContent = at === ply ? "Key moment at " : "Earlier, at ";
     label.appendChild(el("span", "moment-move", moveLabel(game, at)));   // SAN keeps its case
     $("moment").textContent = cut > 0 ? text.slice(cut + 2) : text;
     box.classList.toggle("is-past", at !== ply);
@@ -282,7 +282,7 @@
       if (white || !li) {
         li = el("li", "mv-row");
         li.appendChild(el("span", "mv-n", moveNumber(game, k) + "."));
-        if (!white) li.appendChild(el("span", "mv-skip", "…"));
+        if (!white) li.appendChild(el("span", "mv-skip", "..."));
         movesEl.appendChild(li);
       }
       var b = el("button", "mv", p.san);
@@ -313,7 +313,7 @@
     $("black").textContent = game.black;
     $("white").className = lumWhite ? "p-lum" : "p-stash";
     $("black").className = lumWhite ? "p-stash" : "p-lum";
-    $("result").textContent = game.result.replace("-", "–");
+    $("result").textContent = game.result;
     $("title").textContent = game.title;
     $("story").textContent = game.story;
     $("opening").textContent = "Opening: " + game.opening + ".";
@@ -426,7 +426,7 @@
     if (hold) box.removeChild(hold);
     box.hidden = false;
     box.setAttribute("role", "group");
-    box.setAttribute("aria-label", "Every game of both matches, one square a game; a win of each, the game shown below, is a button");
+    box.setAttribute("aria-label", "Every game of both matches, one square a game. A win of each, the game shown below, is a button");
     var parts = games.map(function (g, i) {
       var m = g.match, opp = g.white === "Luminex" ? g.black : g.white;
       var wrap = el("div", "gf-match"), frame = el("div", "gf-frame"), cv = el("canvas", "gf-canvas");
@@ -447,15 +447,15 @@
       frame.appendChild(btn);
       var cap = el("p", "gf-cap");
       cap.appendChild(el("b", "", opp));
-      cap.appendChild(el("span", "", m.games.toLocaleString("en-US") + " games · " + m.wins + (m.wins === 1 ? " win · " : " wins · ") +
-                                     m.draws + " draws · " + m.losses + " losses"));
+      cap.appendChild(el("span", "", m.games.toLocaleString("en-US") + " games: " + m.wins + (m.wins === 1 ? " win, " : " wins, ") +
+                                     m.draws + " draws, " + m.losses + " losses"));
       wrap.appendChild(frame); wrap.appendChild(cap);
       box.appendChild(wrap);
       return { cv: cv, btn: btn, cells: cells, win: win, frame: frame };
     });
     var hint = el("p", "try gf-try");
     hint.setAttribute("aria-hidden", "true");
-    [["try-n", "01 · To try"], ["", "Find the two ringed lights"], ["", "·"], ["", "each one opens its game"]]
+    [["try-n", "01"], ["try-n", "To try"], ["", "Find the two ringed lights. Each one opens its game"]]
       .forEach(function (h) { hint.appendChild(el("span", h[0], h[1])); });
     box.appendChild(hint);
 

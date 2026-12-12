@@ -10,7 +10,7 @@
    running into violet, that always means Luminex or a win. Amber is the
    opponent. Nothing else is coloured.
    Type: Schibsted Grotesk, heavy and tight for the words that are read once,
-   plain for the ones that are read through; Fragment Mono for anything measured.
+   plain for the ones that are read through, and Fragment Mono for anything measured.
    Motion: things come into the light once, numbers count, the camera pulls
    back. All of it exists only under html.motion (set in theme.js when scripts
    run and the visitor has not asked for reduced motion).
@@ -371,7 +371,7 @@ main { display: block; }
 
 .fn-ref { display: inline-block; min-width: 24px; min-height: 24px; line-height: 24px; text-align: center; color: var(--accent); }
 
-/* a key in a legend is a cell; a match's result is one bar: wins lit, draws dim, losses dark */
+/* a key in a legend is a cell, and a match's result is one bar: wins lit, draws dim, losses dark */
 .legend span, .strip-legend span { display: inline-flex; align-items: center; gap: 8px; }
 .strip-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 400 0.78rem/1.4 var(--mono); color: var(--muted); }
 .legend i, .strip-legend i { width: 10px; height: 10px; margin: 0; border-radius: var(--r-cell); }
@@ -406,7 +406,7 @@ main { display: block; }
 .dl-size { white-space: nowrap; color: var(--muted); }
 .dl-go { position: absolute; right: 20px; top: 20px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-s); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.15s var(--ease), color 0.15s var(--ease), box-shadow 0.15s var(--ease); }
 /* the visitor's own system: theme.js names it on <html> (data-os-match) before the first paint, so its card is
-   marked from the start; marking it later, from site.js, grew the card and moved the others (a layout shift
+   marked from the start. Marking it later, from site.js, grew the card and moved the others (a layout shift
    of up to 0.37 on phones) */
 .dl:hover .dl-go,
 :is(.dl.is-recommended, [data-os-match="windows"] .dl[data-os="windows"], [data-os-match="mac"] .dl[data-os="mac"], [data-os-match="linux"] .dl[data-os="linux"]) .dl-go { background: var(--lumen); color: var(--on-lumen); box-shadow: 0 0 18px rgba(var(--lumen-rgb), 0.35); }
@@ -467,7 +467,7 @@ main { display: block; }
 .odo-r > span { display: block; height: 1.12em; }
 
 /* ---------- 10. the pointer and the rail ---------- */
-/* The pointer is a cell of light with a square reticle that follows it; over a
+/* The pointer is a cell of light with a square reticle that follows it. Over a
    board the reticle becomes the outline of the square underneath. */
 .cur { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; opacity: 0; transition: opacity 0.25s var(--ease); }
 .cur.is-on { opacity: 1; }
@@ -506,7 +506,7 @@ main { display: block; }
 .rail a[aria-current] { color: var(--ink); }
 .rail a[aria-current]::after { background: var(--lumen); box-shadow: 0 0 10px rgba(var(--lumen-rgb), 0.6); }
 .rail a:hover::after { transform: scale(1.3); }
-/* the current section's name needs about 120px of margin; below that it would sit on the page's cards,
+/* the current section's name needs about 120px of margin. Below that it would sit on the page's cards,
    so it shows only while the rail is pointed at or focused, and the lit cell alone says where you are */
 @media (max-width: 1479px) {
   .rail a[aria-current] span { opacity: 0; transform: translateX(6px); }
@@ -515,7 +515,7 @@ main { display: block; }
 
 /* ---------- 11. coming into the light ----------
    Under html.motion an element marked data-rise waits dim and a little low, and
-   comes up once when it is first seen; children of data-rise-group follow each
+   comes up once when it is first seen, and children of data-rise-group follow each
    other. A heading marked data-focus comes into focus instead. */
 .motion [data-rise] { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity 0.7s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--d, 0) * 70ms); }
 .motion [data-rise].is-in { opacity: 1; transform: none; }
@@ -541,7 +541,7 @@ main { display: block; }
 }
 
 /* ---------- the whole site in motion (site.js, alive) ---------- */
-/* pages cross-fade into each other (cross-document view transitions; the theme switch keeps its own) */
+/* pages cross-fade into each other (cross-document view transitions, while the theme switch keeps its own) */
 @view-transition { navigation: auto; }
 :root:not(.is-theming)::view-transition-old(root) { animation: vt-out 0.32s var(--ease) both; }
 :root:not(.is-theming)::view-transition-new(root) { animation: vt-in 0.6s var(--ease) both; }
@@ -565,7 +565,7 @@ main { display: block; }
 /* fewer words at first sight (site.js, fold) */
 .fold-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 26px; margin-left: 8px; padding: 0 12px; border-radius: 999px; font: 500 0.72rem/1.6 var(--mono); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(var(--lumen-rgb), 0.35); vertical-align: 1px; transition: background-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
 .fold-btn::after { content: "+"; }
-.is-open > .fold-btn::after { content: "−"; }
+.is-open > .fold-btn::after { content: "-"; }
 .fold-btn:hover { background: rgba(var(--lumen-rgb), 0.12); box-shadow: inset 0 0 0 1px rgba(var(--lumen-rgb), 0.7); }
 .motion .fold-rest:not([hidden]) { animation: fold-in 0.5s var(--ease) both; }
 @keyframes fold-in { from { opacity: 0; filter: blur(4px); } }

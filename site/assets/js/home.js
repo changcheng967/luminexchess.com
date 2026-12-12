@@ -1,5 +1,5 @@
 /* luminexchess.com: the home page's scenes below the ride (ride.js draws the ride).
-   - the strip of tests;
+   - the strip of tests.
    - the chronicle, whose chart follows the timeline.
    Every scene has a still form, used without scripts or with reduced motion. */
 (function () {
@@ -34,7 +34,7 @@
     bars.forEach(function (b, i) {
       // the bars rise newest first: the strip opens at its newest end, so the ones in view go up at once
       b.style.setProperty("--i", bars.length - 1 - i);
-      if (parseFloat(b.getAttribute("data-text").replace("−", "-")) < 0) b.classList.add("is-neg");
+      if (parseFloat(b.getAttribute("data-text")) < 0) b.classList.add("is-neg");
     });
     // The stylesheet sizes the strip from the number of bars where a finger needs room. The newest
     // tests are at the right end, so a strip wider than its frame starts scrolled there.
@@ -78,7 +78,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeAxis);
     if (window.ResizeObserver) new ResizeObserver(function () { placeAxis(); }).observe(fig);
 
-    // one tooltip, shared by every bar; the same details are in each bar's label
+    // one tooltip, shared by every bar, and the same details are in each bar's label
     var tip = el("div", "tip");
     tip.setAttribute("aria-hidden", "true");
     var tipValue = el("b"), tipTitle = el("span"), tipMeta = el("span");
@@ -88,7 +88,7 @@
       var fr = fig.getBoundingClientRect(), br = $(".sbar-hit", bar).getBoundingClientRect();
       tipValue.textContent = bar.getAttribute("data-text") + " Elo";
       tipTitle.textContent = bar.getAttribute("data-title");
-      tipMeta.textContent = "Test " + bar.getAttribute("data-test") + " · " + bar.getAttribute("data-games") + " games · " + bar.getAttribute("data-label");
+      tipMeta.textContent = "Test " + bar.getAttribute("data-test") + ", " + bar.getAttribute("data-games") + " games. " + bar.getAttribute("data-label");
       var x = clamp(br.left + br.width / 2 - fr.left, 150, fr.width - 150);
       tip.style.setProperty("--tx", x.toFixed(1) + "px");
       tip.style.setProperty("--ty", (br.top - fr.top - 8).toFixed(1) + "px");
@@ -113,8 +113,8 @@
     try { pts = JSON.parse(fig.getAttribute("data-points") || "[]"); } catch (e) { return; }
     var goal = +fig.getAttribute("data-goal") || 0;
     if (!plot || pts.length < 2) return;
-    // an estimate from the ladder is written with ≈; a rating measured with an interval ("pm") is written plain, its ± beside it
-    function shown(p) { return p.pm ? String(p.elo) : "≈" + p.elo; }
+    // an estimate from the ladder is written with "about", and a rating measured with an interval ("pm") is written plain, with its +- beside it
+    function shown(p) { return p.pm ? String(p.elo) : "about " + p.elo; }
 
     // The chart is drawn at the size it is shown, so its labels are never scaled down.
     var W, H, Lm = 42, Rm = 22, T = 28, B = 52, PAD, draw, groups, labels, labelY;
@@ -165,7 +165,7 @@
       labels = []; labelY = [];
       groups = pts.map(function (p, i) {
         var gEl = svgEl("g", {}, "c-pt" + (p.v === "main" ? " is-main" : ""));
-        var sq = p.v === "main" ? 9 : 12;     // a square of the board; a development build's is smaller than a release's
+        var sq = p.v === "main" ? 9 : 12;     // a square of the board, smaller for a development build than for a release
         gEl.appendChild(svgEl("rect", { x: x(i) - sq / 2, y: y(p.elo) - sq / 2, width: sq, height: sq, rx: 2 }));
         var ly = y(p.elo) - 15;
         if (goal && y(goal) > ly - 14 && y(goal) < ly + 4) ly = y(p.elo) + 25;      // it would sit on the goal line: below its point instead
@@ -224,7 +224,7 @@
     numEl.setAttribute("data-odo-manual", "");
     numEl.classList.add("is-live");
     var items = $$(".tl", timeline), current = -2;
-    // the chart shows the rating at the event in focus; -1 means no estimate yet
+    // the chart shows the rating at the event in focus, and -1 means no estimate yet
     function setPoint(a) {
       if (a === current) return;
       current = a;
@@ -234,14 +234,14 @@
       groups.forEach(function (gEl, k) { gEl.classList.toggle("is-on", k <= i); gEl.classList.toggle("is-now", k === i); });
       declutter(a < 0 ? -1 : i);
       if (a < 0) {
-        odo.set("—");
+        odo.set("-");
         if (pmEl) pmEl.textContent = "";
         atEl.textContent = "The chart begins in August 2026";
         textEl.textContent = "";
       } else {
-        odo.set(shown(pts[i]));
-        if (pmEl) pmEl.textContent = pts[i].pm ? "± " + pts[i].pm : "";
-        atEl.textContent = pts[i].v + " · " + pts[i].d;
+        odo.set(String(pts[i].elo));      // the big figure stays a number, and the line under it says when it is an estimate
+        if (pmEl) pmEl.textContent = pts[i].pm ? "+- " + pts[i].pm : "";
+        atEl.textContent = pts[i].v + ", " + pts[i].d + (pts[i].pm ? "" : ", an estimate");
         textEl.textContent = pts[i].t;
       }
       fig.classList.toggle("is-goal", a > last);
@@ -300,7 +300,7 @@
      Strength: the ladder
      Every opponent stands at its CCRL Blitz rating. From each, a thread of light
      runs down to the rating its own games give Luminex, and the threads meet where
-     the fit puts Luminex. Drawn from the table's own rows; the table stays one
+     the fit puts Luminex. Drawn from the table's own rows, and the table stays one
      press away, and is what a screen reader reads.
      ===================================================================== */
   (function ladder() {
@@ -312,11 +312,11 @@
     $$(".gnt-row", list).forEach(function (r) {
       var nm = $(".gnt-name", r), rt = $(".gnt-rating", r);
       if (!nm || !rt) return;
-      var m = /(\d{3,4})(?:\s*±\s*(\d+))?/.exec(rt.textContent);
+      var m = /(\d{3,4})(?:\s*\+-\s*(\d+))?/.exec(rt.textContent);
       if (!m) return;
       if (r.classList.contains("is-lum")) { fit = { v: +m[1], pm: +(m[2] || 0) }; return; }
-      var a = $("a", nm), im = /(\d{3,4})\s*±\s*(\d+)/.exec(($(".gnt-implied", r) || nm).textContent),
-          g = /\+([\d,]+)\s*=([\d,]+)\s*−([\d,]+)/.exec(($(".gnt-games", r) || nm).textContent);
+      var a = $("a", nm), im = /(\d{3,4})\s*\+-\s*(\d+)/.exec(($(".gnt-implied", r) || nm).textContent),
+          g = /\+([\d,]+)\s*=([\d,]+)\s*-([\d,]+)/.exec(($(".gnt-games", r) || nm).textContent);
       if (!a || !im || !g) return;
       var t = /\/test\/(\d+)/.exec(a.getAttribute("href") || "");
       opp.push({ name: a.textContent.trim(), href: a.href, test: t ? +t[1] : opp.length + 1, r: +m[1], imp: +im[1], err: +im[2],
@@ -345,7 +345,7 @@
     [["k-orb", "An engine, at its CCRL Blitz rating"], ["k-thread", "The rating its games give Luminex"], ["k-beam", "Luminex: the rating that fits all " + opp.length]]
       .forEach(function (k) { var s = el("span"), i = el("i", k[0]); s.appendChild(i); s.appendChild(document.createTextNode(k[1])); keyRow.appendChild(s); });
     var hint = el("p", "try");
-    [["try-n", "01 · To try"], ["", "Point at an engine"], ["", "·"], ["", "its thread lights, and its games appear beside"]]
+    [["try-n", "01"], ["try-n", "To try"], ["", "Point at an engine, and its thread lights and its games appear beside"]]
       .forEach(function (h) { hint.appendChild(el("span", h[0], h[1])); });
     var side = el("div", "ldr-side");
     side.appendChild(card); side.appendChild(hint);
@@ -385,22 +385,22 @@
       void card.offsetWidth;                          // restart the readout's fade
       card.classList.add("is-swap");
       if (i < 0) {
-        cK.textContent = "Gauntlet " + gauntletNo + " · the fit";
+        cK.textContent = "The fit of gauntlet " + gauntletNo;
         cName.textContent = "Luminex"; cName.removeAttribute("href");
-        cRate.textContent = fit.v + " ± " + fit.pm;
-        cWdl.textContent = "+" + fmt(total.w) + " =" + fmt(total.d) + " −" + fmt(total.l) + " · " + fmt(total.w + total.d + total.l) + " games";
+        cRate.textContent = fit.v + " +- " + fit.pm;
+        cWdl.textContent = "+" + fmt(total.w) + " =" + fmt(total.d) + " -" + fmt(total.l) + " in " + fmt(total.w + total.d + total.l) + " games";
         cSays.textContent = "Where the " + opp.length + " threads meet: the rating at which the points expected against all " + opp.length + " equal the points scored.";
         field(total.w, total.d, total.l, 9000 + gauntletNo);
         return;
       }
       var o = opp[i];
-      cK.textContent = "Opponent · CCRL Blitz";
+      cK.textContent = "Opponent (CCRL Blitz)";
       cName.textContent = o.name; cName.setAttribute("href", o.href);
       cRate.textContent = String(o.r);
-      cWdl.textContent = "+" + fmt(o.w) + " =" + fmt(o.d) + " −" + fmt(o.l) + " · " + fmt(o.w + o.d + o.l) + " games · " + o.score;
+      cWdl.textContent = "+" + fmt(o.w) + " =" + fmt(o.d) + " -" + fmt(o.l) + " in " + fmt(o.w + o.d + o.l) + " games, a score of " + o.score;
       cSays.textContent = "";
       cSays.appendChild(document.createTextNode("Its games alone put Luminex at "));
-      cSays.appendChild(el("b", "num", o.imp + " ± " + o.err));
+      cSays.appendChild(el("b", "num", o.imp + " +- " + o.err));
       field(o.w, o.d, o.l, o.test);
     }
 
@@ -422,7 +422,7 @@
       X = function (v) { return Lm + (v - lo) / (hi - lo) * (W - Lm - Rm); };
 
       // Labels first: each sits on the lowest level where it clears the others, as near its engine as the
-      // edges allow. Luminex takes the first level; the rest go left to right, which uses the fewest levels.
+      // edges allow. Luminex takes the first level, and the rest go left to right, which uses the fewest levels.
       var probe = document.createElement("canvas").getContext("2d"), cs = getComputedStyle(fig);
       var fontN = "600 12.5px " + cs.getPropertyValue("--sans"), fontR = "400 11px " + cs.getPropertyValue("--mono");
       function width(text, font) { probe.font = font; return probe.measureText(text).width; }
@@ -435,7 +435,7 @@
           if (free) { row.push([x0, x0 + w]); return { x: x0, k: k }; }
         }
       }
-      var lp = place(X(fit.v), width("Luminex", fontN) + 6 + width(fit.v + " ± " + fit.pm, fontR));
+      var lp = place(X(fit.v), width("Luminex", fontN) + 6 + width(fit.v + " +- " + fit.pm, fontR));
       opp.map(function (o, i) { return i; }).sort(function (a, b) { return opp[a].r - opp[b].r; }).forEach(function (i) {
         labels[i] = place(X(opp[i].r), width(opp[i].name, fontN) + 6 + width(String(opp[i].r), fontR));
       });
@@ -468,7 +468,7 @@
       lumG.appendChild(svgEl("line", { x1: X(fit.v), x2: X(fit.v), y1: ly + 5, y2: yO - 8 }, "ldr-lead ldr-lab"));
       var lt = svgEl("text", { x: lp.x, y: ly }, "ldr-lab");
       var lt1 = svgEl("tspan", {}, "ldr-ln ldr-lum-ln"); lt1.textContent = "Luminex";
-      var lt2 = svgEl("tspan", { dx: 6 }, "ldr-lr ldr-lum-lr"); lt2.textContent = fit.v + " ± " + fit.pm;
+      var lt2 = svgEl("tspan", { dx: 6 }, "ldr-lr ldr-lum-lr"); lt2.textContent = fit.v + " +- " + fit.pm;
       lt.appendChild(lt1); lt.appendChild(lt2); lumG.appendChild(lt);
       lumG.appendChild(svgEl("rect", { x: X(fit.v) - 6, y: yO - 6, width: 12, height: 12, rx: 2 }, "ldr-lum-orb ldr-orb-l"));
 
@@ -522,13 +522,13 @@
       if (!X) return;
       var r = stage.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, best = -1, dist = 1e9;
       opp.forEach(function (o, i) {
-        // near the track, the engine whose place is nearest; lower down, the thread whose row is nearest
+        // near the track the engine whose place is nearest, and lower down the thread whose row is nearest
         var dd = py < (yO + rowY[i]) / 2 + 30 ? Math.abs(px - X(o.r)) : Math.abs(py - rowY[i]) * 3 + Math.abs(px - X(o.imp)) * 0.2;
         if (dd < dist) { dist = dd; best = i; }
       });
       pick(dist < 60 ? best : -1);
     }
-    // a pointer that hovers picks as it moves; a finger picks where it taps, and the pick stays
+    // a pointer that hovers picks as it moves, and a finger picks where it taps, where the pick stays
     stage.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") pickAt(e); });
     stage.addEventListener("pointerdown", pickAt);
     stage.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") pick(-1); });
@@ -550,7 +550,7 @@
      Method: the four steps, running
      The newest tests go through the four steps one after another: the change's
      title, the three builds, the games counted to their total while the interval
-     closes in on the result, then the verdict. Every number is the strip's own; the
+     closes in on the result, then the verdict. Every number is the strip's own. The
      interval narrows as one over the square root of the games, as an interval does,
      and only its final width is a measured one.
      ===================================================================== */
@@ -563,11 +563,12 @@
     function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
     var bars = $$(".sbar", strip);
     var runs = bars.map(function (b) {
-      var m = /([+−-]?\d+(?:\.\d+)?)\s*±\s*(\d+(?:\.\d+)?)/.exec(b.getAttribute("data-text") || "");
-      var label = b.getAttribute("data-label") || "", cut = label.search(/[;,]/);
+      var m = /([+-]?\d+(?:\.\d+)?)\s*\+-\s*(\d+(?:\.\d+)?)/.exec(b.getAttribute("data-text") || "");
+      // the verdict is the label's words up to its first comma or full stop: "Passed", "Stopped", ...
+      var label = b.getAttribute("data-label") || "", cut = label.search(/[,.]\s/);
       return {
         n: b.getAttribute("data-test"), title: b.getAttribute("data-title") || "", text: b.getAttribute("data-text") || "",
-        e: m ? parseFloat(m[1].replace("−", "-")) : 0, ci: m ? parseFloat(m[2]) : 0, games: num(b.getAttribute("data-games")),
+        e: m ? parseFloat(m[1]) : 0, ci: m ? parseFloat(m[2]) : 0, games: num(b.getAttribute("data-games")),
         word: cut > 0 ? label.slice(0, cut) : label, rest: cut > 0 ? label.slice(cut + 1).trim() : "",
         kind: b.classList.contains("is-pass") ? "pass" : b.classList.contains("is-fail") ? "fail" : b.classList.contains("is-merged") ? "merged" : "stop",
         bar: b
@@ -592,7 +593,7 @@
     pipe.classList.add("is-live");
     var hint = el("p", "try pipe-try");
     hint.setAttribute("aria-hidden", "true");
-    [["try-n", "03 · To try"], ["", "Point at a bar in the strip below"], ["", "·"], ["", "the four steps run that test"]]
+    [["try-n", "03"], ["try-n", "To try"], ["", "Point at a bar in the strip below, and the four steps run that test"]]
       .forEach(function (h) { hint.appendChild(el("span", h[0], h[1])); });
     pipe.parentNode.insertBefore(hint, pipe.nextSibling);
 
@@ -605,7 +606,7 @@
       prNo.textContent = "Test " + run.n;
       var R = nice(Math.abs(run.e) + run.ci + 1);
       run.R = R;
-      mLo.textContent = "−" + R; mHi.textContent = "+" + R;
+      mLo.textContent = "-" + R; mHi.textContent = "+" + R;
       meter.style.setProperty("--z", "50%");
       meter.style.setProperty("--d", (50 + run.e / R * 50).toFixed(2) + "%");
       pipe.setAttribute("data-kind", run.kind);
@@ -624,7 +625,7 @@
       L1.classList.toggle("is-typing", f1 < 1 && step === 0);
       // 2: the builds, one after another
       chips.forEach(function (c, i) { c.classList.toggle("is-lit", t > T[1] + 260 + i * 340); });
-      // 3: the games counted; the interval closes in as their square root grows
+      // 3: the games counted, and the interval closes in as their square root grows
       var f3 = clamp((t - T[2]) / (T[3] - T[2] - 500), 0, 1), ease = 1 - Math.pow(1 - f3, 2.2);
       var g = Math.max(1, Math.round(run.games * ease));
       gEl.textContent = t < T[2] ? "" : fmt(g) + " games";

@@ -8,15 +8,15 @@ card "In public, on Lichess" reads the account from Lichess's public API while a
 it (assets/js/lichess.js). This file is the copy the card stands on before that, without scripts,
 or when Lichess does not answer:
 
-    - the ratings Lichess gives it at each time control it has played, each with its history;
+    - the ratings Lichess gives it at each time control it has played, each with its history
     - every game it has played against another account, oldest first, as Lichess counts them on
-      its profile (games against Lichess's own computer are left out, as the profile leaves them);
-    - the last game's final position and how it ended.
+      its profile (games against Lichess's own computer are left out, as the profile leaves them)
+    - the last game's final position and how it ended
 
 Then run tools/stamp.py site, which writes the card's still form from it.
 
-Lichess asks API clients to make one request at a time and to wait a full minute after a 429;
-this tool does both. The game export streams about 20 games a second to a client without a token,
+Lichess asks API clients to make one request at a time and to wait a full minute after a 429,
+and this tool does both. The game export streams about 20 games a second to a client without a token,
 so a few hundred games take a few seconds.
 """
 import argparse
@@ -125,12 +125,12 @@ def build(user, hist, games):
     profile = {k: count.get(k) for k in ("all", "win", "draw", "loss")}
     if counted != profile:
         raise SystemExit("the game list (%s) and the profile's counts (%s) differ: a game ended between the two "
-                         "reads; run again" % (counted, profile))
+                         "reads, so run again" % (counted, profile))
 
     last = played[-1] if played else None
     out = {
         "note": "Luminex's Lichess account as the home page's card shows it before it reads Lichess live "
-                "(assets/js/lichess.js). Written by tools/lichess.py; run tools/stamp.py site afterwards.",
+                "(assets/js/lichess.js). Written by tools/lichess.py. Run tools/stamp.py site afterwards.",
         "href": "%s/@/%s" % (API, BOT),
         "name": user.get("username", BOT),
         "read": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -161,13 +161,13 @@ def build(user, hist, games):
 def summary(d):
     perfs = ", ".join("%s %d (%d games)" % (p["name"], p["rating"], p["games"]) for p in d["perfs"])
     c = d["count"]
-    return "%s: %s; %d games: %d wins, %d draws, %d losses; read %s" % (
+    return "%s: %s. %d games: %d wins, %d draws, %d losses. Read %s" % (
         d["name"], perfs, c["all"], c["win"], c["draw"], c["loss"], d["readText"])
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--check", action="store_true", help="read Lichess and compare with lichess.json; write nothing")
+    ap.add_argument("--check", action="store_true", help="read Lichess and compare with lichess.json, writing nothing")
     a = ap.parse_args()
     d = build(*read())
     print(summary(d))

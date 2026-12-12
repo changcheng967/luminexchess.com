@@ -53,7 +53,7 @@
   }
 
   var MAX = 60;
-  // like a real terminal the lines fill the window from the top; once it is full it follows the newest
+  // like a real terminal the lines fill the window from the top, and once it is full it follows the newest
   // line and the oldest fade out at the top
   function follow() {
     var full = body.scrollHeight > body.clientHeight + 1;
@@ -70,7 +70,7 @@
     var row = e.row;
     if (!row) {
       row = e.row = el("div", "tl tl-cmd is-typing");
-      row.appendChild(el("span", "tp", "› "));
+      row.appendChild(el("span", "tp", "> "));
       e.txt = el("span", "", "");
       row.appendChild(e.txt);
       push(row);
@@ -108,7 +108,7 @@
     // without motion: the whole session at once
     body.textContent = "";
     build(s).forEach(function (e) {
-      if (e.cmd != null) { var r = el("div", "tl tl-cmd"); r.appendChild(el("span", "tp", "› ")); r.appendChild(el("span", "", e.cmd)); push(r); }
+      if (e.cmd != null) { var r = el("div", "tl tl-cmd"); r.appendChild(el("span", "tp", "> ")); r.appendChild(el("span", "", e.cmd)); push(r); }
       else push(e.node());
     });
     setClock(s.end);

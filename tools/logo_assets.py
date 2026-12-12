@@ -59,7 +59,7 @@ with open(os.path.join(IMG, "mark.svg"), "w", encoding="utf-8", newline="\n") as
     fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,%s"/></svg>\n' % b64)
 
 # the light alone: a minimum filter takes the thin bright strokes out, a blur leaves the background's
-# gradient; what rises above it is the logo, un-blended from that background ("unscreened")
+# gradient, and what rises above it is the logo, un-blended from that background ("unscreened")
 crop = tile.resize((320, 320), Image.LANCZOS)
 bg = crop.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(14))
 px, bp = crop.load(), bg.load()

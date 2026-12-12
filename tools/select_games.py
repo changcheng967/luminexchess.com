@@ -26,7 +26,7 @@ EVAL_RE = re.compile(r"^([+-]?)(M?)(\d+(?:\.\d+)?)/(\d+)")
 
 
 def parse_eval(comment):
-    """'+0.65/15' -> (65, None, 15); '+M13/24' -> (None, 13, 24); signs are the mover's view."""
+    """Read a move comment: '+0.65/15' gives (65, None, 15) and '+M13/24' gives (None, 13, 24), signs from the mover's view."""
     m = EVAL_RE.match(comment.strip())
     if not m:
         return None

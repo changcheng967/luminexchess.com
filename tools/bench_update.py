@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bring the site's numbers up to date from OpenBench, and from the Computer Chess Index.
 
-    python -I tools/bench_update.py                 read the bench and report; nothing is written
+    python -I tools/bench_update.py                 read the bench and report, writing nothing
     python -I tools/bench_update.py --write         also write the counters and dates into the pages
     python -I tools/bench_update.py --gauntlet 2    write site/assets/data/gauntlet.json from gauntlet 2's page
     python -I tools/bench_update.py --cci           write site/assets/data/cci.json from CCI's page for Luminex
@@ -17,19 +17,19 @@ What it reads
 
 What it reports
     - the totals the pages show: SPRTs run, passed, and games (the bench's own count, which
-      includes games of workloads that were deleted later; the list's sum does not);
+      includes games of workloads that were deleted later, where the list's sum does not)
     - finished SPRTs that are missing from site/assets/data/tests.json, each as an entry ready
-      to paste (the title is yours to write: one plain line saying what the change was);
-    - rows of tests.json whose games no longer match the bench;
+      to paste (the title is yours to write: one plain line saying what the change was)
+    - rows of tests.json whose games no longer match the bench
     - rows whose Elo, interval or games differ from the test's own page. Every row's page is read
       for this (one remote call), because the site quotes each Elo as its page shows it, with two
       decimals, and the bench's intervals have changed with its code before. --no-pages skips it.
 
 What --write changes
-    - the count of games in the home page's ride (its last scale) and the three totals on the home and tests pages;
-    - the sentence under the tests page's totals (how many of each kind, and the games by kind);
+    - the count of games in the home page's ride (its last scale) and the three totals on the home and tests pages
+    - the sentence under the tests page's totals (how many of each kind, and the games by kind)
     - the "as of" date in tests.json, on the home page's chart and on the tests page (the UTC
-      date, like every other date on the site: GitHub's, the bench's, the development builds');
+      date, like every other date on the site: GitHub's, the bench's, the development builds')
     - the Elo, interval, games and text of every row that differs from its test page.
     Titles, labels and the notes under the record stay hand-written.
 
@@ -50,12 +50,12 @@ What --cci [VERSION] changes
       number of games at each of the list's time controls, on the machine that has played the
       most of them, with the date the list's page was generated. tools/stamp.py writes the note
       under "Where it stands" from it, and calls the figures early readings while any range is
-      wider than ± 50. The list adds games every day, so the figures move: run it again.
+      wider than EARLY in tools/stamp.py. The list adds games every day, so the figures move: run it again.
 
 After any of these, run `python -I tools/stamp.py site`.
 
 By default the bench is fetched through `ssh -n oracle curl ...`, because not every network can
-reach the domain; pass --via "" to fetch from this machine.
+reach the domain. Pass --via "" to fetch from this machine.
 """
 import argparse
 import datetime
@@ -77,7 +77,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 N = "{:,}".format
 KINDS = ("sprt", "fixed", "gauntlet", "tune", "datagen")
 # fields of gauntlet.json that are written by hand and kept when the same gauntlet is read again:
-#   title    the figure's heading, e.g. "v6.7.0, against eleven engines" (default: "The development build of <day>, against … engines")
+#   title    the figure's heading, e.g. "v6.7.0, against eleven engines" (default: "The development build of <day>, against <count> engines")
 #   release  the release whose search and network the gauntlet rated, e.g. "v6.7.0": the figure's text says so
 #   since    a sentence shown after the figure's text: what the engine has become since the gauntlet
 #   noteEnd  a sentence added to the note under the rows
@@ -132,13 +132,12 @@ def workloads(pages):
 
 
 def signed(v, digits=2):
-    s = ("%+." + str(digits) + "f") % v
-    return s.replace("-", "−")          # a real minus sign, as in tests.json
+    return ("%+." + str(digits) + "f") % v
 
 
 def shown(elo, ci):
     """An Elo result as its test page shows it: two decimals, with the 95% interval."""
-    return "%s ± %.2f" % (signed(elo), ci)
+    return "%s +- %.2f" % (signed(elo), ci)
 
 
 def page_result(page):
@@ -177,13 +176,13 @@ def rows_of(page, anchor):
 
 
 def pm(cell):
-    """'3463 ± 23' -> (3463.0, 23.0)"""
+    """A rating and its error from a cell of the bench's table, which prints them around a plus-minus sign."""
     a, b = re.match(r"\s*(-?[\d.]+)\s*±\s*([\d.]+)", cell).groups()
     return float(a), float(b)
 
 
 def whole(v):
-    """A number without a needless decimal part: 10.0 -> 10, '0.10' -> 0.1."""
+    """A number without a needless decimal part, so 10.0 becomes 10 and '0.10' becomes 0.1."""
     v = float(v)
     return int(v) if v == int(v) else v
 
@@ -209,14 +208,14 @@ def read_gauntlet(gid, page, date):
         elo, elo_err = pm(r[8])
         implied, implied_err = pm(r[9])
         lost += int(r[11]) + int(r[12])
-        # the bench calls its Stockfish 19 build "ob_19"; the site names the release
+        # the bench calls its Stockfish 19 build "ob_19", and the site names the release
         opponents.append({"name": {"Stockfish ob_19": "Stockfish 19"}.get(r[0], r[0]), "test": tests[k] if k < len(tests) else None,
                           "rating": int(r[1]), "games": int(r[2].split("/")[0]), "w": int(r[3]), "l": int(r[4]), "d": int(r[5]),
                           "score": float(r[7].rstrip("%")), "elo": elo, "eloError": elo_err,
                           "implied": whole(implied), "impliedError": whole(implied_err), "expected": float(r[10].rstrip("%"))})
     main = next(x for x in lists if x["list"] == head[1])
     return {
-        "note": "The gauntlet on the home page. Written by tools/bench_update.py --gauntlet %d; run tools/stamp.py site afterwards." % gid,
+        "note": "The gauntlet on the home page. Written by tools/bench_update.py --gauntlet %d. Run tools/stamp.py site afterwards." % gid,
         "id": gid, "href": "%s/gauntlet/%d/" % (BENCH, gid), "date": date,
         "sha": sha, "network": re.sub(r"^luminex_|_i8\.nnue$", "", net), "tc": "%s+%s" % (whole(tc.group(1)), whole(tc.group(2))),
         "each": each, "games": int(g.group(1)), "w": int(g.group(2)), "l": int(g.group(3)), "d": int(g.group(4)),
@@ -232,7 +231,7 @@ def still_quoting(previous):
 
     The figure and the footer are left out: tools/stamp.py rewrites both.
     """
-    needles = ["%s ± %s" % (previous.get("rating"), previous.get("error")), N(previous.get("games", 0))]
+    needles = ["%s +- %s" % (previous.get("rating"), previous.get("error")), N(previous.get("games", 0))]
     files = []
     for folder, _, names in os.walk(ROOT):
         files += [os.path.join(folder, n) for n in names if n.endswith(".html")]
@@ -258,12 +257,12 @@ def still_quoting(previous):
 # ---------------------------------------------------------------- the Computer Chess Index
 
 def long_date(iso):
-    """'2026-11-15' -> '15 November 2026', as the site writes a date."""
+    """'2026-11-15' as the site writes a date: '15 November 2026'."""
     return datetime.date.fromisoformat(iso).strftime("%d %B %Y").lstrip("0")
 
 
 def cci_clock(text):
-    """A time control as the site writes one: '8.0+0.08s' -> '8+0.08', '2m24s+1.12s' -> '144+1.12'."""
+    """A time control as the site writes one, so '8.0+0.08s' becomes '8+0.08' and '2m24s+1.12s' becomes '144+1.12'."""
     base, inc = text.strip().split("+")
     m = re.fullmatch(r"(?:(\d+)m)?(?:([\d.]+)s?)?", base)
     return "%s+%s" % (whole(int(m.group(1) or 0) * 60 + float(m.group(2) or 0)), whole(inc.rstrip("s")))
@@ -340,7 +339,7 @@ def read_cci(page, version, listing=""):
             r["rank"], r["of"] = places[r["tc"]]
     return {
         "note": "What the Computer Chess Index says about the release: its figure in \"Where it stands\" on the home page. "
-                "Written by tools/bench_update.py --cci; run tools/stamp.py site afterwards.",
+                "Written by tools/bench_update.py --cci. Run tools/stamp.py site afterwards.",
         "href": CCI_PAGE, "generated": long_date(generated), "version": version,
         "published": long_date(published[version]) if version in published else None,
         "newest": order[0] if order else None,              # the newest version the list has played
@@ -355,7 +354,7 @@ def cci_line(c):
         return "CCI, page of %s: v%s is not on it (the newest it has played: %s)" % (c["generated"], c["version"], c["newest"] or "none")
     return "CCI, page of %s: v%s on %s (%s): %s" % (
         c["generated"], c["version"], c["machine"], c["machineName"],
-        "; ".join("%s %s %d ± %d from %s game%s" % (x["tc"], x["clock"], x["elo"], x["range"], N(x["games"]), "" if x["games"] == 1 else "s")
+        ", ".join("%s %s %d +- %d from %s game%s" % (x["tc"], x["clock"], x["elo"], x["range"], N(x["games"]), "" if x["games"] == 1 else "s")
                   for x in c["cells"]))
 
 
@@ -430,7 +429,7 @@ def main():
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(data, fh, ensure_ascii=False, indent=1)
             fh.write("\n")
-        print("gauntlet %d: %s ± %s on %s, %s games against %d opponents (%s, %s); written to assets/data/gauntlet.json"
+        print("gauntlet %d: %s +- %s on %s, %s games against %d opponents (%s, %s), written to assets/data/gauntlet.json"
               % (a.gauntlet, data["rating"], data["error"], data["list"], N(data["games"]), len(data["opponents"]), data["sha"][:8], data["network"]))
         print("tools/stamp.py redraws the figure and fills every <!--@g:...--> value in the pages and the footer.")
         print("By hand on the home page: the chronicle chart's last point (data-points, its headline and its hidden")
@@ -438,7 +437,7 @@ def main():
         if previous:
             quoting = still_quoting(previous)
             if quoting:
-                print("\nlines that still quote gauntlet %s (%s ± %s, %s games); history may stay, anything else is stale:"
+                print("\nlines that still quote gauntlet %s (%s +- %s, %s games). History may stay, but anything else is stale:"
                       % (previous.get("id"), previous.get("rating"), previous.get("error"), N(previous.get("games", 0))))
                 for line in quoting:
                     print("  " + line)
@@ -474,7 +473,7 @@ def main():
     if not a.src:
         m2 = re.search(r"Username\s+Games\s+Tests.*?([\d,]{5,})\s+\d+", text_of(users_after))
         if m2 and int(m2.group(1).replace(",", "")) != played:
-            print("note: games were being played while the pages were read; run again for a still count")
+            print("note: games were being played while the pages were read, so run again for a still count")
 
     kinds = {k: [] for k in KINDS}
     for w in ws.values():
@@ -486,11 +485,11 @@ def main():
     passed = [w for w in done if w["status"] == "pass"]
     running = [w for w in ws.values() if w["section"] != "Finished"]
 
-    print("workloads on the list: %d  (%d SPRTs, %d fixed-length matches, %d gauntlets, %d tuning runs, %d data-generation runs; %d not finished)"
+    print("workloads on the list: %d  (%d SPRTs, %d fixed-length matches, %d gauntlets, %d tuning runs, %d data-generation runs, %d not finished)"
           % (len(ws), len(kinds["sprt"]), len(kinds["fixed"]), len(kinds["gauntlet"]), len(kinds["tune"]), len(kinds["datagen"]), len(running)))
     print("SPRTs finished: %d  (passed %d, failed %d, stopped %d)"
           % (len(done), len(passed), sum(w["status"] == "fail" for w in done), sum(w["status"] == "stop" for w in done)))
-    print("games: %s by the bench's own count; %s on the list (SPRTs %s, tunes %s, matches %s, gauntlets %s, data generation %s); %s in runs since deleted"
+    print("games: %s by the bench's own count, %s on the list (SPRTs %s, tunes %s, matches %s, gauntlets %s, data generation %s) and %s in runs since deleted"
           % (N(played), N(listed), N(games["sprt"]), N(games["tune"]), N(games["fixed"]), N(games["gauntlet"]), N(games["datagen"]), N(gone)))
     if gone < 0:
         sys.exit("The list holds more games than the bench has counted: read the pages again.")
@@ -511,7 +510,7 @@ def main():
                 if mo:
                     w["elo"], w["ci"] = float(mo.group(1)), float(mo.group(2))
             label = {"pass": "Passed", "fail": "Failed", "stop": "Stopped, unresolved"}[w["status"]]
-            text = shown(w["elo"], w["ci"]) if w["elo"] is not None else "TODO: Elo ± interval from the test's page"
+            text = shown(w["elo"], w["ci"]) if w["elo"] is not None else "TODO: Elo +- interval from the test's page"
             print(json.dumps({"test": w["id"], "title": "TODO: what the change was, in one plain line", "href": BENCH + "/test/%d/" % w["id"],
                               "ref": "TODO", "games": w["games"], "elo": w["elo"], "ci": w["ci"],
                               "text": text, "status": w["status"], "label": label}, ensure_ascii=False) + ",")
@@ -539,7 +538,7 @@ def main():
             elif abs(got[0] - t["elo"]) > 0.004 or abs(got[1] - t["ci"]) > 0.004 or got[2] != t["games"] or t.get("text") != shown(got[0], got[1]):
                 off.append((t, got))
         if off:
-            print("\nrows of tests.json that differ from their test page%s:" % (" (corrected below)" if a.write else "; --write corrects them"))
+            print("\nrows of tests.json that differ from their test page%s:" % (" (corrected below)" if a.write else ", and --write corrects them"))
             for t, got in off:
                 print("  test %d: tests.json %s, %s games; the page %s" % (
                     t["test"], t.get("text"), N(t["games"]), "has no result" if not got else "%s, %s games" % (shown(got[0], got[1]), N(got[2]))))
@@ -550,7 +549,7 @@ def main():
         on_site = json.load(open(gpath, encoding="utf-8")).get("id") if os.path.exists(gpath) else None
         newest = max(w["id"] for w in kinds["gauntlet"] if w["section"] == "Finished") if any(w["section"] == "Finished" for w in kinds["gauntlet"]) else None
         if newest and newest != on_site:
-            print("\nthe newest finished gauntlet is %d; the site shows %s (python -I tools/bench_update.py --gauntlet %d)" % (newest, on_site or "none", newest))
+            print("\nthe newest finished gauntlet is %d, and the site shows %s (python -I tools/bench_update.py --gauntlet %d)" % (newest, on_site or "none", newest))
     # the Computer Chess Index adds games every day: say when its page has moved on from cci.json
     if os.path.exists(cci_path):
         with open(cci_path, encoding="utf-8") as fh:
@@ -602,7 +601,7 @@ def main():
                            "runs that play the engine against itself for training data"))
         played_by.append("the training-data runs %s" % N(games["datagen"]))
     still = "" if not running else (", one of them not finished" if len(running) == 1 else ", %d of them not finished" % len(running))
-    rest = "" if not gone else "; another %s were played in runs since deleted from the list" % N(gone)
+    rest = "" if not gone else ". Another %s were played in runs since deleted from the list" % N(gone)
     line = ("OpenBench's list holds %d runs%s: %s and %s. %s and %s%s."
             % (len(ws), still, ", ".join(parts[:-1]), parts[-1], ", ".join(played_by[:-1]), played_by[-1], rest))
     tests = sub(tests, r'(<p class="statline"[^>]*>)[^<]*(</p>)', lambda mo: mo.group(1) + line + mo.group(2), 1, "tests")

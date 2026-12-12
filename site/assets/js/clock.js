@@ -112,7 +112,7 @@
   }
   function clear(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
 
-  // the plan for every move of the model game; the chosen move lit
+  // the plan for every move of the model game, with the chosen move lit
   function drawCurve(g, m) {
     clear(curve);
     var W = 600, H = 170, L = 44, R = 10, T = 12, B = 26;
@@ -189,7 +189,7 @@
     if (out.plan) out.plan.textContent = secs(p.ideal);
     if (out.stop) out.stop.textContent = secs(stop);
     if (out.hard) out.hard.textContent = secs(p.max);
-    if (out.rule) out.rule.textContent = inc > 0 ? "the solved schedule: the clock above ten increments, over max(10, 42 − 1.2 × move) moves, plus 0.9 of the increment"
+    if (out.rule) out.rule.textContent = inc > 0 ? "the solved schedule: the clock above ten increments, over a horizon that starts at 42 moves and shrinks by 1.2 with each move, never below 10, plus 0.9 of the increment"
                                                  : "no increment: the clock above a 1 s reserve, over the moves still expected, each weighted by what time is worth there";
     heldBtns.forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-held") === held ? "true" : "false"); });
     presetBtns.forEach(function (b) {
@@ -197,7 +197,7 @@
       b.setAttribute("aria-pressed", +tc[0] * 1000 === base && Math.round(+tc[1] * 1000) === inc ? "true" : "false");
     });
     if (noteEl) noteEl.textContent = "At " + tcName(base, inc) + ", move " + m + " starts with " + secs(p.clock) + " on the clock. The engine plans " + secs(p.ideal) +
-      "; with the best move " + (held === 0 ? "just changed" : "held for " + (held === 6 ? "six iterations or more" : held + (held === 1 ? " iteration" : " iterations"))) +
+      ". With the best move " + (held === 0 ? "just changed" : "held for " + (held === 6 ? "six iterations or more" : held + (held === 1 ? " iteration" : " iterations"))) +
       (decided ? " and the game decided" : "") + (stop >= p.max ? ", it may use all of it, up to the hard limit of " + secs(p.max) + "."
       : ", it starts no iteration after " + secs(stop) + ", and never thinks past " + secs(p.max) + ".");
     drawCurve(g, m);

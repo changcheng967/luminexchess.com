@@ -2,9 +2,9 @@
 
    The tree is drawn, not recorded: no engine stores every node it visits. What drives it is real:
    the first search in think.json (v6.7.0 on 28...Bh5 against PlentyChess b-v8.0.0). Each of its
-   iterations adds a level, at the pace the engine reached it; the root's bright branch is the
+   iterations adds a level, at the pace the engine reached it. The root's bright branch is the
    engine's best move of the moment, so the light jumps when the engine changes its mind (at
-   depth 17 the bishop to h5 comes back for good); the counter under the tree is the engine's own.
+   depth 17 the bishop to h5 comes back for good). The counter under the tree is the engine's own.
    Without motion the finished tree is drawn once. */
 (function () {
   "use strict";
@@ -142,12 +142,12 @@
     // the root: the position on the board
     ctx.fillStyle = col.ink;
     ctx.fillRect(nodes[0].x - 5, nodes[0].y - 5, 10, 10);
-    if (readEl && l) readEl.textContent = "depth " + l.depth + " · " + l.nodes.toLocaleString("en-US") + " nodes · best " + l.san[0] + " " + score(l);
+    if (readEl && l) readEl.textContent = "depth " + l.depth + ", " + l.nodes.toLocaleString("en-US") + " nodes, best " + l.san[0] + " " + score(l);
     if (!built && p >= 1) built = true;
   }
   function score(l) {
     if (l.mate !== undefined) return "mate " + l.mate;
-    return (l.cp > 0 ? "+" : l.cp < 0 ? "−" : "") + Math.abs(l.cp / 100).toFixed(2);
+    return (l.cp > 0 ? "+" : l.cp < 0 ? "-" : "") + Math.abs(l.cp / 100).toFixed(2);
   }
   function loop(now) {
     raf = 0;

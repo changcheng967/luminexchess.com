@@ -1,4 +1,4 @@
-/* luminexchess.com: the test record. The rows are complete in the page; this
+/* luminexchess.com: the test record. The rows are complete in the page, and this
    adds the outcome filter and opening a row named in the address (/tests/#t63). */
 (function () {
   "use strict";
@@ -33,7 +33,7 @@
   });
 
   /* ---------- the river: every test as a bar, oldest on the left ----------
-     Built from the rows themselves. It stays at the top while the record scrolls under it; the bar of the
+     Built from the rows themselves. It stays at the top while the record scrolls under it. The bar of the
      row being read is lit, a bar pointed at says which test it is, and a bar pressed takes you to its row. */
   var river = (function () {
     if (!rows.length || !window.SVGElement) return null;
@@ -45,9 +45,9 @@
       return e;
     }
     var tests = rows.map(function (row) {
-      var v = (($(".trow-value", row) || {}).textContent || "").trim(), m = /([+−-]?\d+(?:\.\d+)?)/.exec(v);
+      var v = (($(".trow-value", row) || {}).textContent || "").trim(), m = /([+-]?\d+(?:\.\d+)?)/.exec(v);
       var meta = (($(".trow-meta", row) || {}).textContent || "").trim();
-      return { row: row, id: row.id, status: row.getAttribute("data-status"), e: m ? parseFloat(m[1].replace("−", "-")) : 0,
+      return { row: row, id: row.id, status: row.getAttribute("data-status"), e: m ? parseFloat(m[1]) : 0,
                text: v, title: (($(".trow-title", row) || {}).textContent || "").trim(), n: (/Test (\d+)/.exec(meta) || [])[1] || "" };
     }).reverse();
     var box = Lux.el("div", "river"), plot = Lux.el("div", "river-plot"), read = Lux.el("p", "river-read");
@@ -132,7 +132,7 @@
     if (!row || !row.classList.contains("trow")) return;
     if (row.hidden) apply("all");
     row.classList.add("is-target");
-    Lux.land(row);   // where the browser puts an anchor; on arrival it is kept there while the page settles
+    Lux.land(row);   // where the browser puts an anchor, and on arrival it is kept there while the page settles
     setTimeout(function () { row.classList.remove("is-target"); }, 3200);
   }
   window.addEventListener("hashchange", openTarget);

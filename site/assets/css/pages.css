@@ -114,7 +114,7 @@
 }
 
 /* ---------- 3. tests: the record ---------- */
-.record { --cols: minmax(0, 1.35fr) minmax(170px, 1fr) 10rem; }      /* the last column fits +127.32 ± 27.23 (9.4rem left it 7px short) */
+.record { --cols: minmax(0, 1.35fr) minmax(170px, 1fr) 10.6rem; }    /* the last column fits +127.32 +- 27.23, 168px at 1440px wide */
 .record-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 20px; }
 .chip .num { margin-left: 4px; }
 .record-count { font-size: 0.86rem; color: var(--muted); }
@@ -272,7 +272,7 @@ body:has(.hdr:not(.is-away)) .thead { top: 56px; }      /* step below the header
 .clock-cap { display: grid; gap: 8px; margin-bottom: 16px; font-size: 0.8rem; line-height: 1.45; color: var(--faint); }
 .clock-legend { margin: 0; font-size: 0.75rem; }
 .clock-step .bars { gap: 12px; }
-.clock-step .bar { grid-template-columns: 6.6rem minmax(0, 1fr) 5.2rem; gap: 12px; font-size: 0.88rem; }   /* "295 → 347" needs 5rem */
+.clock-step .bar { grid-template-columns: 6.6rem minmax(0, 1fr) 5.6rem; gap: 12px; font-size: 0.88rem; }   /* "295 to 347" needs 87px */
 .clock-step .bar-track { grid-column: auto; grid-row: auto; }
 .clock-step .bar-value { white-space: nowrap; }
 .bar-track.is-pair { height: 16px; background: none; }
@@ -498,7 +498,7 @@ html:not(.js) .wall-fig .wall-key { display: none; }
 .inputs-axes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 10px; font-size: 0.72rem; color: var(--faint); }
 .inputs-read { min-height: 3em; max-width: 92ch; font: 400 0.86rem/1.5 var(--mono); color: var(--ink-2); }
 .inputs:not(.is-live) .inputs-grid { display: none; }
-/* V5's relations, as threads of light between the pieces; the tail the position reads */
+/* V5's relations, as threads of light between the pieces, and the tail the position reads */
 .rel { stroke-width: 0.075; stroke-linecap: round; opacity: 0.9; }
 .rel-w { stroke: var(--lumen); filter: drop-shadow(0 0 2px rgba(var(--lumen-rgb), 0.85)); }
 .rel-b { stroke: var(--opp); filter: drop-shadow(0 0 2px rgba(var(--opp-rgb), 0.8)); }
@@ -657,7 +657,7 @@ html:not(.js) .wall-fig .wall-key { display: none; }
   .hero-tree.is-live { opacity: 0.45; }
 }
 
-/* the six parts, each doing what it is (decorative; still without motion) */
+/* the six parts, each doing what it is (decorative, and still without motion) */
 .spec-row > .spec-g { grid-column: 2; display: block; width: 100%; max-width: 230px; height: auto; margin-bottom: 10px; overflow: visible; }
 .gn-wires path { fill: none; stroke: var(--line-2); stroke-width: 1; }
 .gn-c rect { fill: var(--lumen); }
@@ -792,7 +792,7 @@ html:not(.js) .gfield { display: none; }
 @keyframes tl-in { from { opacity: 0; transform: translate3d(0, 6px, 0); } }
 .term-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 /* the terminal holds its place from the first paint, its tabs included (two rows, three on a phone), so the
-   download cards below do not move when its session arrives (a layout shift of up to 0.37); without scripts
+   download cards below do not move when its session arrives (a layout shift of up to 0.37). Without scripts
    there is no terminal */
 html:not(.js) .term { display: none; }
 .term-tabs:empty { min-height: 72px; }

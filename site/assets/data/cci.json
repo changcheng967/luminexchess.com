@@ -1,5 +1,5 @@
 {
- "note": "What the Computer Chess Index says about the release: its figure in \"Where it stands\" on the home page. Written by tools/bench_update.py --cci; run tools/stamp.py site afterwards.",
+ "note": "What the Computer Chess Index says about the release: its figure in \"Where it stands\" on the home page. Written by tools/bench_update.py --cci. Run tools/stamp.py site afterwards.",
  "href": "https://computer-chess-index.github.io/cci/Luminex.html",
  "generated": "10 December 2026",
  "version": "6.7.0",

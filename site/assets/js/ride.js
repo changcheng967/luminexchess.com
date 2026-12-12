@@ -1,10 +1,10 @@
 /* luminexchess.com: the ride. One canvas that pulls back, as the page scrolls,
    from a single position to every game the bench has played:
 
-     0  one position      a board from a real game; a piece under the pointer
+     0  one position      a board from a real game, where a piece under the pointer
                           lights the squares it attacks
      1  one game          every position of that game, as frames of a film
-     2  one match         the games of its match; the game is one of the lit cells
+     2  one match         the games of its match, where the game is one of the lit cells
      3  one gauntlet      its matches, the games that rate the release
      4  every game        the wall: one cell for every game on the bench
 
@@ -87,7 +87,7 @@
   var parseFen = Lux.chess.parseFen, attacks = Lux.chess.attacks, mask = Lux.chess.mask, squareName = Lux.chess.squareName;
   function moveLabel(k) {
     var p = game.plies[k], white = game.whiteFirst ? k % 2 === 0 : k % 2 === 1;
-    return (game.startMove + Math.floor((k + (game.whiteFirst ? 0 : 1)) / 2)) + (white ? "." : "…") + p.san;
+    return (game.startMove + Math.floor((k + (game.whiteFirst ? 0 : 1)) / 2)) + (white ? "." : "...") + p.san;
   }
   // an engine's own score for its own side, as the cards on the games page write it
   function ownScore(p) {
@@ -97,7 +97,7 @@
     if (p.cp === null || p.cp === undefined) return "";
     if (Math.abs(p.cp) >= 15000) return p.cp * sgn > 0 ? "a known win" : "a known loss";
     var v = p.cp * sgn / 100;
-    return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+    return (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v).toFixed(2);
   }
   // Luminex's view of the game at ply k, squashed to 0..1 for the bar under a frame
   function lumShare(k) {
@@ -208,7 +208,7 @@
     var s = 1 / FILM;
     return { x: gold.x + (k % FILM) * s, y: gold.y + Math.floor(k / FILM) * s, w: s, h: s };
   }
-  function boardInFrame(fr) {         // the board keeps the top of its frame; its label sits underneath
+  function boardInFrame(fr) {         // the board keeps the top of its frame, and its label sits underneath
     var size = fr.w * 0.8;
     return { x: fr.x + (fr.w - size) / 2, y: fr.y + fr.w * 0.05, w: size, h: size };
   }
@@ -380,7 +380,7 @@
     c.globalAlpha = 1;
   }
   function drawWall(c, s, px, py, alpha) {
-    // (wallBox centre) sits at (px, py); one wall cell is s pixels
+    // (wallBox centre) sits at (px, py), and one wall cell is s pixels
     var gx = wallBox.x + wallBox.w / 2, gy = wallBox.y + wallBox.h / 2;
     var X = px - gx * s, Y = py - gy * s;
     c.globalAlpha = alpha;
@@ -473,12 +473,12 @@
   function idle() {
     var st = Math.round(u);
     if (Math.abs(u - st) > 0.3) return "";
-    var touch = Lux.finePointer ? "point at" : "touch";
-    if (st === 0 && game) return moveLabel(PLY) + " · Luminex " + ownScore(lastBy("l", PLY)) + ", depth " + lastBy("l", PLY).depth + " · " + touch + " a piece";
-    if (st === 1) return "Each frame is a position · the bar under it is Luminex's own score";
-    if (st === 2) return "Lit: a win · dim: a draw · dark: a loss";
-    if (st === 3) return "Strongest opponent first · " + touch + " a field for its score";
-    if (st === 4) return Lux.finePointer ? "Point at the wall to read a run" : "Lit: wins · violet: tuning and training data · touch for a run";
+    var touch = Lux.finePointer ? "Point at" : "Touch";
+    if (st === 0 && game) return moveLabel(PLY) + ": Luminex " + ownScore(lastBy("l", PLY)) + ", depth " + lastBy("l", PLY).depth + ". " + touch + " a piece";
+    if (st === 1) return "Each frame is a position, and the bar under it is Luminex's own score";
+    if (st === 2) return "A lit cell is a win, a dim one a draw, a dark one a loss";
+    if (st === 3) return "Strongest opponent first. " + touch + " a field for its score";
+    if (st === 4) return Lux.finePointer ? "Point at the wall to read a run" : "Wins are lit, tuning and training data violet. Touch for a run";
     return "";
   }
   function lastBy(who, k) { for (var i = k; i >= 0; i--) if (game.plies[i].by === who) return game.plies[i]; return game.plies[0]; }
@@ -522,16 +522,16 @@
         if (hover.code) {
           var list = lit.list, side = hover.code.charAt(0) === "w" ? "White" : "Black";
           text = side + " " + NAMES[hover.code.charAt(1)] + " on " + squareName(hover.sq) + " attacks " + list.length +
-                 (list.length === 1 ? " square · " : " squares · ") + mask(list);
-        } else text = squareName(hover.sq) + " · an empty square";
+                 (list.length === 1 ? " square, held as " : " squares, held as ") + mask(list);
+        } else text = squareName(hover.sq) + ", an empty square";
       } else if (hover.kind === "frame") {
         var p = game.plies[hover.k], who = p.by === "l" ? "Luminex" : (game.white === "Luminex" ? game.black : game.white);
-        text = moveLabel(hover.k) + " · " + who + " " + ownScore(p) + (p.depth ? ", depth " + p.depth : "");
+        text = moveLabel(hover.k) + ": " + who + " " + ownScore(p) + (p.depth ? ", depth " + p.depth : "");
       } else if (hover.kind === "cell") {
         text = hover.value === C.WIN ? "The win: " + game.title : hover.value === C.DRAW ? "A draw" : "A loss";
       } else if (hover.kind === "field") {
         var fd = hover.field;
-        text = fd.name + " (" + fd.rating + ") · " + fd.w + (fd.w === 1 ? " win, " : " wins, ") + fd.d + " draws, " + fd.l + " losses";
+        text = fd.name + " (" + fd.rating + "): " + fd.w + (fd.w === 1 ? " win, " : " wins, ") + fd.d + " draws, " + fd.l + " losses";
       } else if (hover.kind === "run") {
         text = runLine(hover.run);
       }

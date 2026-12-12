@@ -1,5 +1,5 @@
 /* luminexchess.com: the wall on the tests page. Every game the bench has played,
-   one cell each, in boards of 64; point at a run to read it, select it to go to
+   one cell each, in boards of 64. Point at a run to read it, select it to go to
    its row in the record (or to its page on the bench). The record below is the
    same information as text. */
 (function () {

@@ -101,7 +101,7 @@
   var inView = false, running = false, busy = false, watching = false;
   var timer = 0, ctrl = null, tickTimer = 0, readAt = 0;
 
-  // the still form draws the board from Black's side when luminexbot had Black: then a piece's row is its rank - 1
+  // the still form draws the board from Black's side when luminexbot had Black: then a piece's row is its rank minus 1
   function isFlipped(b) {
     var p = $(".pc", b);
     if (!p) return false;
@@ -123,7 +123,7 @@
     if (p.title) row.appendChild(el("span", "lch-title", p.title));
     if (p.rating != null) row.appendChild(el("span", "lch-rating num", String(p.rating)));
     if (finished && p.diff) {
-      var d = el("span", "lch-diff num" + (p.diff < 0 ? " is-down" : ""), (p.diff > 0 ? "+" : "−") + Math.abs(p.diff));
+      var d = el("span", "lch-diff num" + (p.diff < 0 ? " is-down" : ""), (p.diff > 0 ? "+" : "-") + Math.abs(p.diff));
       row.appendChild(d);
     }
     if (!clock) { clock = el("span", "lch-clock num"); clock.setAttribute("data-l", which + "-clock"); }
@@ -161,7 +161,7 @@
       boardEl.setAttribute("aria-label", (g.over ? "The last position of luminexbot against " : "The game in progress: luminexbot against ") + them.name);
     }
     var about = (SPEED[LETTER[g.speed]] || g.speed || "") + (g.clock ? " " + g.clock : "") + ", " + (g.rated ? "rated" : "casual");
-    if (g.opening) about += " · " + g.opening;
+    if (g.opening) about += ", " + g.opening;
     setText("about", about);
     setText("end", g.over ? outcome(g.status, g.winner, me, them.name) : "");
     setWatch(g.id, !g.over);
@@ -337,19 +337,19 @@
     frame.appendChild(cv); frame.appendChild(now); frame.appendChild(pick); frame.appendChild(tip);
     var hint = el("p", "try lch-try");
     hint.setAttribute("aria-hidden", "true");
-    [["try-n", "02 · To try"], ["", "Point at a square"], ["", "·"], ["", "each one is a game, and opens it on Lichess"]]
+    [["try-n", "02"], ["try-n", "To try"], ["", "Point at a square. Each one is a game, and opens it on Lichess"]]
       .forEach(function (h) { hint.appendChild(el("span", h[0], h[1])); });
     box.appendChild(frame); box.appendChild(hint); box.appendChild(help); box.appendChild(say);
     F = { box: box, frame: frame, cv: cv, pick: pick, now: now, tip: tip, say: say, L: null, active: -1, shown: 0, grown: !Lux.motion, live: false, touch: false };
 
-    // the pick is one real link that moves to the square pointed at; it is also the field's one tab stop
+    // the pick is one real link that moves to the square pointed at, and it is also the field's one tab stop
     frame.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse") return;
       var k = cellAt(e);
       if (k >= 0) select(k, false); else if (document.activeElement !== pick) hideTip();
     });
     frame.addEventListener("pointerleave", function () { if (document.activeElement !== pick) hideTip(); });
-    // a first tap shows a game; a tap on it again opens it. The link reaches past its square, so a tap
+    // a first tap shows a game, and a tap on it again opens it. The link reaches past its square, so a tap
     // that lands on it over a neighbouring square only moves it there
     var moved = false;
     frame.addEventListener("pointerdown", function (e) {
@@ -458,7 +458,7 @@
     F.tip.classList.toggle("is-left", q.x > L.w * 0.62);
     F.tip.classList.toggle("is-right", q.x < L.w * 0.25);
   }
-  // point the link at a game; select() also shows what it was
+  // point the link at a game, and select() also shows what it was
   function aim(k) {
     var r = games[k];
     if (!r) return null;
@@ -469,7 +469,7 @@
     F.pick.setAttribute("aria-label", label + ". Open the game on Lichess");
     F.tip.textContent = "";
     F.tip.appendChild(el("b", "lch-tip-h res-" + r[RES], shortOutcome(r[RES], who(r))));
-    F.tip.appendChild(el("span", "lch-tip-m", describe(r).join(" · ")));
+    F.tip.appendChild(el("span", "lch-tip-m", describe(r).join(", ")));
     if (r[OPEN]) F.tip.appendChild(el("span", "lch-tip-o", r[OPEN]));
     F.tip.appendChild(el("span", "lch-tip-d", when));
     place(k);
@@ -526,10 +526,10 @@
     ticking(false);
     if (F && F.live) { F.live = false; paint(); }
     if (!game || !game.over || (last && game.id !== last.id)) showLast();
-    var since = last ? "its last game ended " + ago(last.end) : "";
+    var since = last ? "Its last game ended " + ago(last.end) : "";
     if (!s) state("idle", last ? "Its last game, ended " + ago(last.end) : "");
-    else if (s.online) state("idle", "Online, waiting for a challenge" + (since ? " · " + since : ""));
-    else state("off", "Offline" + (since ? " · " + since : ""));
+    else if (s.online) state("idle", "Online, waiting for a challenge" + (since ? ". " + since : ""));
+    else state("off", "Offline" + (since ? ". " + since : ""));
   }
 
   /* ---------- the game in progress ---------- */
@@ -552,7 +552,7 @@
       board.mark(m.lm || null, false);
       shownAt = Date.now();
       var move = +(m.fen.split(" ")[5] || 1);
-      state("live", "Live · move " + move + " · a few seconds behind");
+      state("live", "Live, move " + move + ", a few seconds behind");
       clocks();
     }
     function onLine(m) {
@@ -592,7 +592,7 @@
   function finish(g) {
     ticking(false);
     show(g);
-    state("idle", "The game has ended · " + outcome(g.status, g.winner, g.me, (g.me === "w" ? g.black : g.white).name));
+    state("idle", "The game has ended. " + outcome(g.status, g.winner, g.me, (g.me === "w" ? g.black : g.white).name));
     if (F) { F.live = false; paint(); }
     watching = false;
     // its result reaches the game list and the ratings a moment later
@@ -611,7 +611,7 @@
     return json("/api/user/" + BOT).then(function (u) {
       applyUser(u);
       readNote(true);
-      // the games since the copy; if Lichess will not list them now, the next round asks again
+      // the games since the copy. If Lichess will not list them now, the next round asks again
       return ask("/api/games/user/" + BOT + "?since=" + sinceMs + "&max=300&moves=false&opening=true&lastFen=true&clocks=false&evals=false", "application/x-ndjson")
         .then(function (res) {
           var got = [];

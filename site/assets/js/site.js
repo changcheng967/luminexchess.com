@@ -1,5 +1,5 @@
 /* luminexchess.com: shared behaviour for every page. The pages are complete
-   without this file; it adds the scroll scenes' machinery, the header, the release
+   without this file. It adds the scroll scenes' machinery, the header, the release
    lookup and small comforts. Page scripts build on window.Lux. */
 (function () {
   "use strict";
@@ -25,10 +25,10 @@
      animation. Each frame the progress is written to the element as --p and
      handed to onUpdate. Modes:
        "pin"    a tall element with a sticky child: 0 when its top reaches the
-                top of the viewport, 1 when its bottom reaches the bottom;
+                top of the viewport, 1 when its bottom reaches the bottom
        "enter"  0 when its top is near the bottom of the viewport, 1 when it
-                has risen to about a third of the way down;
-       "view"   0 as it enters at the bottom, 1 as it leaves at the top;
+                has risen to about a third of the way down
+       "view"   0 as it enters at the bottom, 1 as it leaves at the top
        or a function (rect, viewportHeight) returning 0..1.
      smooth (0..1) eases the value toward its target each frame. */
   var scenes = [], queued = false, sceneIO = null;
@@ -112,7 +112,7 @@
 
   /* ---------- arriving at an anchor ----------
      A link from another page to an anchor (/#gauntlet) is followed while the page is still being
-     put together. The browser scrolls to the target; then whatever takes its full size later (the
+     put together. The browser scrolls to the target, then whatever takes its full size later (the
      opening's scroll track, a late font) pushes the target away again, by thousands of pixels on
      the home page. So on a fresh arrival the target is put back after every change of the page's
      height, until the page has settled or the visitor moves it themselves. Gliding between anchors
@@ -140,7 +140,7 @@
     }
     // a scroll that is neither ours nor one of the browser's small corrections is the visitor's (a dragged
     // scrollbar). The browser also scrolls by itself when something above the target changes size (scroll
-    // anchoring), but then the target stays where it was on the screen; a dragged scrollbar moves it.
+    // anchoring), but then the target stays where it was on the screen. A dragged scrollbar moves it.
     function moved() {
       if (Math.abs(window.scrollY - lastY) <= 48) return;
       if (target && Math.abs(target.getBoundingClientRect().top - lastTop) <= 48) { lastY = window.scrollY; return; }
@@ -172,14 +172,14 @@
     }
 
     /* scroll to a target the page script has just made visible (a row of the record that a filter
-       had hidden); on arrival it is then the one that is kept in place */
+       had hidden). On arrival it is then the one that is kept in place */
     Lux.land = function (node) {
       if (over) { node.scrollIntoView(); return; }
       target = node;
       put();
     };
     /* a scene that changes the page's height once its data has arrived asks the arrival to wait
-       for it; it calls the function it gets back when that is done, or will never happen */
+       for it. It calls the function it gets back when that is done, or will never happen */
     Lux.wait = function () {
       var open = !over;
       if (open) waits++;
@@ -282,7 +282,7 @@
       var ch = text.charAt(c);
       if (ch >= "0" && ch <= "9") {
         // each window is as wide as the digit it ends on, so the number keeps
-        // its natural spacing; the ribbon of 0-9 rolls behind it
+        // its natural spacing, and the ribbon of 0 to 9 rolls behind it
         var d = el("span", "odo-d"), z = el("span", "odo-z", ch), r = el("span", "odo-r");
         for (var k = 0; k < 10; k++) r.appendChild(el("span", null, String(k)));
         r.style.setProperty("--i", n++);
@@ -308,7 +308,7 @@
     this.digits.forEach(function (d) { d.r.style.setProperty("--v", 0); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { self.vis.classList.remove("is-reset"); self.roll(); }); });
   };
-  // show another value; digits roll when the new text has the same shape, and
+  // show another value. Digits roll when the new text has the same shape, and
   // roll up from zero when it has a new one. The copy a screen reader hears follows it.
   Odo.prototype.set = function (text) {
     this.sr.textContent = text;
@@ -499,7 +499,7 @@
 
     if ($("[data-dev]")) {
       // The download page asks once for the newest few releases: the first that is not a
-      // pre-release is the numbered one, the first named luminex-dev-… is the development build.
+      // pre-release is the numbered one, and the first whose name starts with luminex-dev- is the development build.
       load(API + "?per_page=6", "lux-releases-v2", 600000, function (list) {
         if (!Array.isArray(list)) return null;
         var both = { stable: null, dev: null };
@@ -538,7 +538,7 @@
 
     function paint() {
       raf = 0;
-      // the dot is the pointer itself; the ring eases after it, or onto a square
+      // the dot is the pointer itself, and the ring eases after it, or onto a square
       var gx = snapped ? tx : x, gy = snapped ? ty : y;
       rx += (gx - rx) * 0.24; ry += (gy - ry) * 0.24; rs += (s - rs) * 0.2;
       dot.style.setProperty("--x", x.toFixed(1) + "px");
@@ -627,8 +627,8 @@
   })();
 
   /* ---------- the whole site in motion ----------
-     Headings rise word by word as their section comes into the light; a card holds a light that
-     follows the pointer; a button leans toward it; a line of light at the top tracks the reading.
+     Headings rise word by word as their section comes into the light. A card holds a light that
+     follows the pointer, a button leans toward it, and a line of light at the top tracks the reading.
      Nothing here hides content without motion: every starting state is keyed on html.motion. */
   (function alive() {
     if (!motion) return;
@@ -701,7 +701,7 @@
     });
 
     // numbers roll up to their value the first time they are seen (a page script that drives one itself
-    // marks it data-odo-manual); only plain numbers, never a node with parts of its own
+    // marks it data-odo-manual). Only plain numbers, never a node with parts of its own
     $$("[data-odo], .cci-elo").forEach(function (n) {
       if (n.children.length || n.hasAttribute("data-odo-manual") || n._odo || !/\d/.test(n.textContent)) return;
       var o = Lux.odo(n);
@@ -740,7 +740,7 @@
   })();
 
   /* ---------- fewer words at first sight ----------
-     A long note, caption or card text opens with its first sentence; the rest unfolds when asked.
+     A long note, caption or card text opens with its first sentence, and the rest unfolds when asked.
      Nothing is cut: the whole text is in the page, and without scripts it is all shown. */
   (function fold() {
     var sel = ".note, .fig-sub, .prose > p, .tl-body > p, .gnt-text > p, .lineage-cap, .cs-more, .clock-step > p, " +
@@ -749,7 +749,7 @@
     $$(sel).forEach(function (p) {
       var text = p.textContent;
       if (text.length < 240 || p.closest("[data-no-fold]")) return;
-      var m = /[.:;!?]\s+(?=[A-Z0-9“(+−])/g, cut = -1, r;
+      var m = /[.:;!?]\s+(?=[A-Z0-9"(+-])/g, cut = -1, r;
       while ((r = m.exec(text))) { if (r.index > 50) { cut = r.index + 1; break; } }
       if (cut < 0 || text.length - cut < 80) return;
       // the cut must fall in a text node of the paragraph itself, not inside a link or a span

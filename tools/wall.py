@@ -11,14 +11,14 @@ site/assets/data/tests.json when the record lists it, an opponent's name from
 site/assets/data/gauntlet.json.
 
 What a cell's colour can mean, by the kind of run ("k"):
-    s   an SPRT: the change under test against the engine without it; a win is the change's
+    s   an SPRT: the change under test against the engine without it, where a win is the change's
     m   a fixed-length match against the engine named, or against Luminex itself
     g   one opponent's match of a gauntlet: a win is Luminex's
-    t   a tuning run (SPSA): two settings of the same engine against each other; the site
-        does not colour these by result
-    d   a data-generation run: the engine against itself, making positions to train on;
+    t   a tuning run (SPSA): two settings of the same engine against each other, which the site
+        does not colour by result
+    d   a data-generation run: the engine against itself, making positions to train on,
         not coloured by result either
-and its state ("s"): p passed, f failed, r still running, x deleted since, - finished
+and its state ("s"): p passed, f failed, r still running, x deleted since, and "-" finished
 (a match, a tuning run or a data-generation run has no verdict).
 
 Only the counts are data. Within a run the site scatters the results with a seeded

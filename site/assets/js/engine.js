@@ -1,7 +1,7 @@
 /* luminexchess.com: the engine page.
    - the search, one idea at a time: the tree stays in place while the six
-     steps scroll past, and it shows what has been explained so far;
-   - the network: one detail panel for the selected layer;
+     steps scroll past, and it shows what has been explained so far.
+   - the network: one detail panel for the selected layer.
    - the speed bars grow when they come on screen.
    - the network's generations: what each adds arrives card by card.
    Without scripts the tree is complete and every text is in the page. */
@@ -20,7 +20,7 @@
     function set(n) {
       if (n === current) return;
       current = n;
-      for (var i = 1; i <= steps.length; i++) {      // s1..sN: ideas shown so far; now-N: the one in focus
+      for (var i = 1; i <= steps.length; i++) {      // s1..sN are the ideas shown so far, now-N the one in focus
         fig.classList.toggle("s" + i, i <= n);
         fig.classList.toggle("now-" + i, i === n);
       }
@@ -97,7 +97,7 @@
     });
     var runs = [];
     $$(".phases:not(.steps) tbody tr").forEach(function (tr) {
-      var name = $("th", tr).textContent.trim(), steps = $("td[data-th=Steps]", tr).textContent.split("→");
+      var name = $("th", tr).textContent.trim(), steps = $("td[data-th=Steps]", tr).textContent.split(" to ");
       if (/quantization/.test(name) || steps.length < 2) return;
       var id = name.split(",")[0];
       runs.push({ name: id, a: num(steps[0]), b: num(steps[1]), shown: $("td[data-th='Positions shown']", tr).textContent.trim(),
@@ -117,7 +117,7 @@
     }
     // the staircase: each network's SPRT against the one before, added up from gen768s_03q
     var total = 0, top = 0;
-    runs.forEach(function (r) { r.gain = parseFloat(r.elo.replace("−", "-")) || 0; total += r.gain; r.sum = total; top = Math.max(top, total); });
+    runs.forEach(function (r) { r.gain = parseFloat(r.elo) || 0; total += r.gain; r.sum = total; top = Math.max(top, total); });
     function y(e) { return base - 22 - (base - 56) * e / top; }
     var stair = "M" + x(0) + " " + y(0);
     runs.forEach(function (r) { stair += "L" + x(r.b).toFixed(1) + " " + y(r.sum - r.gain).toFixed(1) + "L" + x(r.b).toFixed(1) + " " + y(r.sum).toFixed(1); });
@@ -141,8 +141,8 @@
       var r = runs[i];
       $$(".lg-run", svg).forEach(function (g, k) { g.classList.toggle("is-on", k === i); });
       runs.forEach(function (o, k) { o.row.classList.toggle("is-lit", k === i); });
-      if (read) read.textContent = r.name + ": steps " + N(r.a) + " → " + N(r.b) + ", " + r.shown + " positions shown, " + r.passesText +
-        " passes over " + r.from.replace(/^.*: /, "").replace(/ positions$/, "") + " positions" + (r.elo ? "; its network " + r.elo + " Elo against the one before" : "") + ".";
+      if (read) read.textContent = r.name + ": steps " + N(r.a) + " to " + N(r.b) + ", " + r.shown + " positions shown, " + r.passesText +
+        " passes over " + r.from.replace(/^.*: /, "").replace(/ positions$/, "") + " positions" + (r.elo ? ", and its network scored " + r.elo + " Elo against the one before" : "") + ".";
     }
     $$(".lg-run", svg).forEach(function (g, i) {
       g.addEventListener("pointerenter", function () { say(i); });

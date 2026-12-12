@@ -2,7 +2,7 @@
    (assets/img/knight-glow.png, the logo taken off its background): every few
    pixels of it become one square, so it is made of the same cells as every
    other figure here. The first time it is seen, its squares fly in from the
-   upper left, the way the logo's mane streams; the pointer scatters them and
+   upper left, the way the logo's mane streams. The pointer scatters them and
    they settle back. Without motion it is the still logo. */
 (function () {
   "use strict";

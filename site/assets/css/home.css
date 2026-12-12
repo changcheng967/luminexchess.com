@@ -143,7 +143,7 @@
 .gnt-text p { max-width: 66ch; font-size: 0.98rem; color: var(--muted); }
 .gnt-text .link { font-size: 0.92rem; }
 .gnt-legend { margin: 0; }
-.gnt-cols, .gnt-row { display: grid; grid-template-columns: minmax(200px, 1.5fr) minmax(0, 1.2fr) 3.6rem minmax(170px, 1fr) 5.4rem; gap: 16px; align-items: center; padding-inline: 16px; }
+.gnt-cols, .gnt-row { display: grid; grid-template-columns: minmax(200px, 1.5fr) minmax(0, 1.2fr) 3.6rem minmax(170px, 1fr) 6rem; gap: 16px; align-items: center; padding-inline: 16px; }
 .gnt-cols { align-items: end; margin-bottom: -8px; font: 400 0.75rem/1.33 var(--mono); color: var(--faint); }
 .gnt-cols span:nth-child(3), .gnt-cols span:last-child, .gnt-score, .gnt-implied { text-align: right; }
 .gnt-axis { display: block; width: 100%; height: auto; overflow: visible; }
@@ -293,7 +293,7 @@
 .lch-field { display: grid; gap: 12px; }
 .lch-ff { position: relative; width: var(--w, 100%); height: var(--h, 120px); max-width: 100%; }
 .lch-fcv { display: block; width: var(--w, 100%); height: var(--h, 120px); }
-/* the link is at least 28 px square around its square, so a finger can take it; the ring is the square's own size */
+/* the link is at least 28 px square around its square, so a finger can take it, and the ring is the square's own size */
 .lch-pick { position: absolute; left: calc(var(--x, 0px) + var(--s, 10px) / 2); top: calc(var(--y, 0px) + var(--s, 10px) / 2); width: max(28px, var(--s, 10px)); height: max(28px, var(--s, 10px)); border-radius: 4px; opacity: 0; transform: translate(-50%, -50%); transition: opacity 0.15s var(--ease); }
 .lch-pick::before { content: ""; position: absolute; left: 50%; top: 50%; width: var(--s, 10px); height: var(--s, 10px); border-radius: 2px; box-shadow: 0 0 0 2px var(--lumen-2), 0 0 14px rgba(var(--lumen-rgb), 0.7); transform: translate(-50%, -50%); }
 .lch-pick.is-on, .lch-pick:focus-visible { opacity: 1; }
@@ -621,7 +621,7 @@ a.ldr-name[href]:hover { color: var(--accent); }
 .motion .strip[data-rise] .sbar-ci { opacity: 0; transition: opacity 0.6s var(--ease); transition-delay: calc(var(--i, 0) * 14ms + 1000ms); }
 .motion .strip[data-rise].is-in .sbar-ci { opacity: 1; }
 
-/* ---------- inside: the three cards move (CSS; the speed card's count is home.js) ---------- */
+/* ---------- inside: the three cards move (CSS, with the speed card's count in home.js) ---------- */
 .motion .ill-net .net-links path { stroke: rgba(var(--lumen-rgb), 0.42); stroke-dasharray: 3 9; animation: net-flow 1.4s linear infinite; }
 .motion .ill-net .net-links path:nth-child(2) { animation-delay: -0.45s; }
 .motion .ill-net .net-links path:nth-child(3) { animation-delay: -0.9s; }
@@ -638,7 +638,7 @@ a.ldr-name[href]:hover { color: var(--accent); }
 @keyframes net-pulse { 50% { fill: var(--lumen); filter: drop-shadow(0 0 4px rgba(var(--lumen-rgb), 0.9)); } }
 .motion .ill-net .net-out { animation: net-out 2.8s var(--ease-io) infinite; }
 @keyframes net-out { 50% { filter: drop-shadow(0 0 10px rgba(var(--lumen-rgb), 1)); } }
-/* the search: the best line first, then the others, reduced and pruned; again */
+/* the search: the best line first, then the others, reduced and pruned, and again */
 .motion .ill-tree .tree-edges .e { stroke-dasharray: 160; stroke-dashoffset: 160; animation: tree-draw 7s var(--ease) infinite; }
 .motion .ill-tree .tree-edges .e2 { animation-delay: 0.35s; }
 .motion .ill-tree .tree-edges .e3 { animation-delay: 0.7s; }

@@ -52,8 +52,8 @@
     return { bucket: bucket, flip: flip, ksq: ksq, list: list, set: list.reduce(function (o, f) { o[f.idx] = f; return o; }, {}) };
   }
   // V5's relations in White's half (docs/NNUE.md, V5-GEN768T, groups 2 and 3): a piece attacking a
-  // piece of either colour, rays stopping at the first piece; never a king as the one attacked, never
-  // White's own king as the attacker; a pawn on a pawn is a pawn pair; a mutual attack is one input
+  // piece of either colour, rays stopping at the first piece. Never a king as the one attacked, never
+  // White's own king as the attacker. A pawn on a pawn is a pawn pair, and a mutual attack is one input
   function relations(fen) {
     var pos = CH.parseFen(fen), seen = {}, list = [];
     for (var s = 0; s < 64; s++) {
@@ -71,7 +71,7 @@
     }
     return list;
   }
-  // the tail the position uses: (men - 1) * 8 / 32, men counted with the kings
+  // the tail the position uses: `(men - 1) * 8 / 32`, men counted with the kings
   function tailOf(fen) {
     var men = CH.parseFen(fen).filter(Boolean).length;
     return { men: men, b: ((men - 1) * 8 / 32) | 0 };
@@ -166,7 +166,7 @@
   /* ---------- words ---------- */
   function moveLabel(k) {
     var white = game.whiteFirst ? k % 2 === 0 : k % 2 === 1;
-    return (game.startMove + Math.floor((k + (game.whiteFirst ? 0 : 1)) / 2)) + (white ? "." : "…") + game.plies[k].san;
+    return (game.startMove + Math.floor((k + (game.whiteFirst ? 0 : 1)) / 2)) + (white ? "." : "...") + game.plies[k].san;
   }
   function N(v) { return v.toLocaleString("en-US"); }
   function describe(prev, cur, k) {
@@ -176,7 +176,7 @@
     if (cur.bucket !== prev.bucket || cur.flip !== prev.flip) {
       return moveLabel(k) + ": White's king moves to another block. Every input changes, so White's half of the first layer is computed again from all " + cur.list.length + " pieces.";
     }
-    return moveLabel(k) + ": " + (on + off) + " inputs change (" + on + " on, " + off + " off). The first layer adds " + on + (on === 1 ? " row" : " rows") + " of weights and subtracts " + off + "; nothing else is recomputed.";
+    return moveLabel(k) + ": " + (on + off) + " inputs change (" + on + " on, " + off + " off). The first layer adds " + on + (on === 1 ? " row" : " rows") + " of weights and subtracts " + off + ". Nothing else is recomputed.";
   }
   function kingName(f) { return CH.FILES.charAt(f.ksq & 7) + ((f.ksq >> 3) + 1); }
   // what a move did to the relations
@@ -204,8 +204,8 @@
     if (!f || !t) return;
     var pairs = list.filter(function (r) { return r.pair; }).length;
     tailEls.forEach(function (li, i) { li.classList.toggle("is-on", i === t.b); });
-    if (statsEl) statsEl.textContent = N(f.list.length) + " of 24,576 piece-square inputs · " + N(list.length) + " of 55,960 relations (" +
-      plural(list.length - pairs, "attack") + ", " + plural(pairs, "pawn pair") + ") · tail " + (t.b + 1) + " of 8, for " + t.men + " men";
+    if (statsEl) statsEl.textContent = N(f.list.length) + " of 24,576 piece-square inputs, " + N(list.length) + " of 55,960 relations (" +
+      plural(list.length - pairs, "attack") + ", " + plural(pairs, "pawn pair") + "), tail " + (t.b + 1) + " of 8 for " + t.men + " men";
   }
 
   /* ---------- stepping ---------- */
@@ -254,7 +254,7 @@
   }
   function explain(it) {
     var at = cellOf(it.idx), side = it.code.charAt(0) === "w" ? "White" : "Black";
-    return side + " " + CH.NAMES[it.code.charAt(1)] + " on " + CH.squareName(it.sq) + ": input " + N(it.idx) + " of 24,576 · plane " +
+    return side + " " + CH.NAMES[it.code.charAt(1)] + " on " + CH.squareName(it.sq) + ": input " + N(it.idx) + " of 24,576, plane " +
       (at.p & 1 ? "the opponent's " : "own ") + PLANE[at.p >> 1] + ", square " + (at.sq) + ", block " + at.b + " (king on " + kingName(feats[ply + 1]) + ")";
   }
   boardEl.addEventListener("pointermove", function (e) {

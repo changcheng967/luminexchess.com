@@ -8,7 +8,7 @@ files. The move comments must start with the mover's own score and depth
 ("+0.82/15"), as OpenBench and fastchess write them. Captions quote each engine's own
 score, the number the viewer's cards show. Needs python-chess.
 
-The first game is also the one the home page plays as it scrolls; its start position
+The first game is also the one the home page plays as it scrolls. Its start position
 has to be reachable from the initial array by the moves in the home page's data-book
 attribute (this script prints them for the first game).
 
@@ -16,15 +16,15 @@ The current games are two of v6.7.0's wins in gauntlet 8 (27 November 2026), aga
 its two highest rated opponents: Obsidian v16.0 (test 323, game 745 of the bench's
 PGN archive 323.946.321, the 105th of that file) and PlentyChess b-v8.0.0 (test 322,
 the 68th game of 322.942.1). The archives are /opt/openbench/Media/PGNs/<test>.pgn.tar
-on the bench server; their last few games can be ones the bench did not count, so both
+on the bench server. Their last few games can be ones the bench did not count, so both
 are taken from the counted part. Each game was cut out into its own file:
 
     python -X utf8 -I tools/export_games.py site/assets/data/games.json \
         site/assets/data/luminex-gauntlet-wins.pgn luminex_win_test323.pgn luminex_win_test322.pgn
 
 Before them the page showed Luminex's only wins against Obsidian v16.0 and Berserk 14 in
-gauntlet 3 (tests 116 and 117; commit ebe5588 and earlier have that data and its
-captions), and before those two wins against Stash 37 (commit 6323ef0 and earlier).
+gauntlet 3 (tests 116 and 117, whose data and captions are in commit ebe5588 and
+earlier), and before those two wins against Stash 37 (commit 6323ef0 and earlier).
 """
 import json
 import os
@@ -38,7 +38,7 @@ import select_games  # noqa: E402
 
 # what both games share, in the words the PGN and the pages use
 BUILD = "v6.7.0's search and network: main of 27 November 2026 at a81c73d with gen768u_01q"
-CLOCK = "10+0.1"          # the bench's time control; a worker scales it to its own speed
+CLOCK = "10+0.1"          # the bench's time control, which a worker scales to its own speed
 GAUNTLET = 8
 
 SHOWCASE = [
@@ -51,16 +51,16 @@ SHOWCASE = [
         "opening": "a two-move book opening (d4 and h3 against ...Nf6 and ...h6)",
         "story": "One of Luminex's 22 wins in 816 games against Obsidian v16.0 (3746 on CCRL Blitz): "
                  "22 wins, 439 draws, 355 losses. For thirty moves both engines scored the game within 0.9 of level. "
-                 "From move 33 Luminex scored itself ahead, up to +4.0, while Obsidian scored itself at worst −1.4. "
-                 "Then 47.Qxe6 took a pawn and Obsidian scored itself +2.4; Luminex gave its queen on h3 and "
+                 "From move 33 Luminex scored itself ahead, up to +4.0, while Obsidian scored itself at worst -1.4. "
+                 "Then 47.Qxe6 took a pawn and Obsidian scored itself +2.4. Luminex gave its queen on h3 and "
                  "announced mate in three. It came on move 49.",
         "moments": {
-            50: "28.Nxf7: Obsidian gives a knight for the pawn on f7 and scores itself −0.2. "
+            50: "28.Nxf7: Obsidian gives a knight for the pawn on f7 and scores itself -0.2. "
                 "Luminex takes, and scores itself +0.6.",
-            61: "33...Bxc5: the material is level again. Luminex scores itself +1.1, Obsidian −0.4.",
-            63: "34...gxf6: a pawn more. Luminex +1.4, Obsidian −0.5.",
-            69: "37...Rc4: Luminex +2.1. Obsidian still scores itself −0.4.",
-            83: "44...Rc4: Luminex scores itself +4.0. Obsidian's reply scores −1.2.",
+            61: "33...Bxc5: the material is level again. Luminex scores itself +1.1, Obsidian -0.4.",
+            63: "34...gxf6: a pawn more. Luminex +1.4, Obsidian -0.5.",
+            69: "37...Rc4: Luminex +2.1. Obsidian still scores itself -0.4.",
+            83: "44...Rc4: Luminex scores itself +4.0. Obsidian's reply scores -1.2.",
             88: "47.Qxe6: Obsidian's queen takes the pawn back, and Obsidian scores itself +2.4.",
             89: "47...Qxh3+: Luminex gives its queen and announces mate in three.",
             90: "48.gxh3: Obsidian takes the queen, and sees the mate.",
@@ -76,19 +76,19 @@ SHOWCASE = [
         "opening": "a two-move book opening (Nc3 and f3 against ...e6 and ...Bc5)",
         "story": "One of Luminex's 10 wins in 808 games against PlentyChess b-v8.0.0, the highest rated engine of "
                  "the gauntlet (3773 on CCRL Blitz): 10 wins, 416 draws, 382 losses. From move 16 Luminex scored itself "
-                 "about a pawn ahead; at 28...Bh5 its score jumped to +4.5, while PlentyChess scored itself −1.0. "
+                 "about a pawn ahead. At 28...Bh5 its score jumped to +4.5, while PlentyChess scored itself -1.0. "
                  "Luminex gave a rook for the bishop on e4, took a rook back on g2, and gave its last rook to queen "
-                 "the f-pawn on move 65. PlentyChess saw the mate on move 108; it came on move 121.",
+                 "the f-pawn on move 65. PlentyChess saw the mate on move 108, and it came on move 121.",
         "moments": {
-            27: "16...Bg6: Luminex scores itself +1.1. PlentyChess scores itself −0.2.",
-            51: "28...Bh5: Luminex's score jumps from +1.7 to +4.5. PlentyChess's reply scores −1.8 for itself.",
+            27: "16...Bg6: Luminex scores itself +1.1. PlentyChess scores itself -0.2.",
+            51: "28...Bh5: Luminex's score jumps from +1.7 to +4.5. PlentyChess's reply scores -1.8 for itself.",
             57: "31...Rxe4: Luminex gives a rook for the bishop on e4 and scores itself +3.7. "
-                "PlentyChess takes back, at −1.9.",
-            65: "35...Bxg2+: the bishop takes a rook on g2; after 36.Qxg2 the material is level again. "
-                "Luminex +4.6, PlentyChess −1.9.",
-            75: "40...cxd5: the queens are off: a rook ending with a pawn more. Luminex +5.8, PlentyChess −1.9.",
-            125: "65...f1=Q: Luminex let its rook go to queen the pawn: a queen against a rook. "
-                 "Luminex +11.6, PlentyChess −4.1.",
+                "PlentyChess takes back, at -1.9.",
+            65: "35...Bxg2+: the bishop takes a rook on g2. After 36.Qxg2 the material is level again. "
+                "Luminex +4.6, PlentyChess -1.9.",
+            75: "40...cxd5: the queens are off, leaving a rook ending with a pawn more. Luminex +5.8, PlentyChess -1.9.",
+            125: "65...f1=Q: Luminex let its rook go to queen the pawn, a queen against a rook. "
+                 "Luminex +11.6, PlentyChess -4.1.",
             209: "107...Qe7+: Luminex scores the ending a known win. PlentyChess's reply sees mate in 22.",
             223: "114...Kxb7: the king takes the rook. Mate in 10.",
             237: "121...Qe7#: checkmate.",
@@ -155,7 +155,7 @@ def main():
             "plies": plies,
         })
         for k, text in spec["moments"].items():
-            print(f"  game {spec['id']} ply {k}: {plies[k]['san']:>8}  <- {text[:60]}")
+            print(f"  game {spec['id']} ply {k}: {plies[k]['san']:>8}, {text[:60]}")
         if n == 0:
             line = book_line(g["startFen"])
             if line:

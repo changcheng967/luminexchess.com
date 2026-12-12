@@ -85,8 +85,8 @@
 
   /* ---------- the wall: every run, in boards of 64 games ----------
      The runs follow each other in the order the bench started them, down a ribbon
-     `bpr` boards wide (a run starts on a new row of boards, after an empty one);
-     the ribbon is cut into `nc` columns of equal height, like a newspaper's, so the
+     `bpr` boards wide (a run starts on a new row of boards, after an empty one),
+     and the ribbon is cut into `nc` columns of equal height, like a newspaper's, so the
      wall has the shape of the window it fills. Units are cells: a board is 8, the
      gap between boards 1, between columns `cg`. */
   var B = 8, G = 1, P = B + G;
@@ -160,7 +160,7 @@
     var gr = this.start[i] + ((b / bpr) | 0), col = (gr / this.hc) | 0, rr = gr - col * this.hc;
     return { x: col * (this.rw + this.cg) + (b % bpr) * P + (w & 7), y: rr * P + (w >> 3) };
   };
-  // which run, and which of its cells, is at wall cell (x, y); null on a gap
+  // which run, and which of its cells, is at wall cell (x, y), or null on a gap
   Wall.prototype.at = function (x, y) {
     if (x < 0 || y < 0 || x >= this.W || y >= this.H) return null;
     var pitch = this.rw + this.cg, col = Math.floor(x / pitch), cx = Math.floor(x - col * pitch);
@@ -250,13 +250,13 @@
   function runLine(r) {
     var N = function (v) { return v.toLocaleString("en-US"); }, n = N(r.n) + " games";
     if (r.k === "u") return n + " of runs since removed from the bench, their results not kept";
-    if (r.k === "t") return "Run " + r.id + " · a tuning run" + (r.s === "x" ? ", deleted since" : "") + " · " + n;
-    if (r.k === "d") return "Run " + r.id + " · training data: the engine against itself" + (r.s === "x" ? ", deleted since" : "") + " · " + n;
+    if (r.k === "t") return "Run " + r.id + ", a tuning run" + (r.s === "x" ? ", deleted since" : "") + ", " + n;
+    if (r.k === "d") return "Run " + r.id + ", training data from the engine against itself" + (r.s === "x" ? ", deleted since" : "") + ", " + n;
     var wdl = N(r.w) + " won, " + N(r.d) + " drawn, " + N(r.l) + " lost";
-    if (r.k === "g") return "Test " + r.id + " · gauntlet, against " + r.t + " · " + wdl;
-    if (r.k === "m") return "Test " + r.id + " · a match" + (r.t ? " against " + r.t : "") + (r.s === "x" ? ", deleted since" : "") + " · " + wdl;
+    if (r.k === "g") return "Test " + r.id + ", gauntlet against " + r.t + ": " + wdl;
+    if (r.k === "m") return "Test " + r.id + ", a match" + (r.t ? " against " + r.t : "") + (r.s === "x" ? ", deleted since" : "") + ": " + wdl;
     var state = r.s === "p" ? "passed" : r.s === "f" ? "failed" : r.s === "r" ? "running" : r.s === "x" ? "deleted" : "stopped";
-    return "Test " + r.id + (r.t ? " · " + r.t : "") + " · " + (r.e ? r.e + " Elo, " : "") + state + " · " + n;
+    return "Test " + r.id + (r.t ? ", " + r.t : "") + ": " + (r.e ? r.e + " Elo, " : "") + state + ", " + n;
   }
   // where a run can be read in full: its row in the record, or its page on the bench
   function runHref(r, rowExists) {

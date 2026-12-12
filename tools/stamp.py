@@ -26,7 +26,7 @@ from site/assets/data/gauntlet.json (written by tools/bench_update.py --gauntlet
 the cci note from site/assets/data/cci.json (tools/bench_update.py --cci), the
 Lichess card from site/assets/data/lichess.json (tools/lichess.py).
 
-Values: inside a sentence, <!--@g:rating-->3471 ± 16<!--/@g:rating--> is filled from
+Values: inside a sentence, <!--@g:rating-->3471 +- 16<!--/@g:rating--> is filled from
 gauntlet.json as well, so the pages and the footer quote the newest gauntlet without
 an edit. Keys: rating, n, e, games, day, count, tc, list, network.
 
@@ -49,7 +49,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PARTS = os.path.join(HERE, "parts")
 BENCH = "https://bench.luminexchess.com/test/%d/"
 
-STATUS = {                      # status -> (icon, word used in the filter)
+STATUS = {                      # each status with its icon and the word the filter uses
     "pass": ("i-check", "Passed"),
     "fail": ("i-cross", "Failed"),
     "merged": ("i-merge", "Merged anyway"),
@@ -130,9 +130,9 @@ def region_tests_strip(data, indent):
     for v in range(lo, hi + 1, 40):
         cls = ' class="is-zero"' if v == 0 else ""
         a('      <line%s x1="%d" x2="%d" y1="%s" y2="%s"/>' % (cls, L, W - R, num(y(v)), num(y(v))))
-        label = "0" if v == 0 else ("+%d" % v if v > 0 else "−%d" % -v)
+        label = "0" if v == 0 else ("+%d" % v if v > 0 else "-%d" % -v)
         a('      <text x="%d" y="%s" text-anchor="end">%s</text>' % (L - 10, num(y(v) + 4), label))
-    # the labels of the two ends; home.js hides the one whose end is scrolled out of the frame
+    # the labels of the two ends: home.js hides the one whose end is scrolled out of the frame
     a('      <text class="strip-end is-first" x="%d" y="%d">Test %d</text>' % (L, H - 8, tests[0]["test"]))
     a('      <text class="strip-end is-last" x="%d" y="%d" text-anchor="end">Test %d</text>' % (W - R, H - 8, tests[-1]["test"]))
     a("    </g>")
@@ -186,7 +186,7 @@ def region_tests_rows(data, indent):
         a('<li class="%s" id="t%d" data-status="%s">' % (cls, t["test"], t["status"]))
         a('  <div class="trow-label">')
         a('    <a class="trow-title" href="%s">%s</a>' % (esc(t["href"]), esc(t["title"])))
-        a('    <p class="trow-meta"><a href="%s">Test %d</a> · %s · %s games</p>' % (BENCH % t["test"], t["test"], esc(t["ref"]), "{:,}".format(t["games"])))
+        a('    <p class="trow-meta"><a href="%s">Test %d</a>, %s, %s games</p>' % (BENCH % t["test"], t["test"], esc(t["ref"]), "{:,}".format(t["games"])))
         a("  </div>")
         a('  <svg class="trow-plot" viewBox="0 0 %d %d" preserveAspectRatio="none" aria-hidden="true" focusable="false">' % (W, H))
         for v in range(lo, hi + 1, 40):
@@ -255,11 +255,11 @@ def region_gauntlet(g, indent):
             placed = True
             rows.append(
                 '  <li class="gnt-row is-lum">\n'
-                '    <span class="gnt-name">Luminex <span class="gnt-rating num">%d ± %d</span></span>\n'
+                '    <span class="gnt-name">Luminex <span class="gnt-rating num">%d +- %d</span></span>\n'
                 '    <span class="gnt-result"><span class="gnt-games">The rating that fits all %s</span></span>\n'
                 '    <span class="gnt-score"></span>\n'
                 '    %s\n'
-                '    <span class="gnt-implied num">%d <span class="gnt-err">± %d</span></span>\n'
+                '    <span class="gnt-implied num">%d <span class="gnt-err">+- %d</span></span>\n'
                 '  </li>' % (g["rating"], g["error"], count, forest(g["rating"], g["error"], True), g["rating"], g["error"]))
             under = " is-under"
         else:
@@ -271,11 +271,11 @@ def region_gauntlet(g, indent):
             '    <span class="gnt-name">%s <span class="gnt-rating num">%d</span></span>\n'
             '    <span class="gnt-result">\n'
             '      %s\n'
-            '      <span class="gnt-games">+%d =%d −%d<span class="gnt-n"> · %d games</span></span>\n'
+            '      <span class="gnt-games">+%d =%d -%d<span class="gnt-n"> in %d games</span></span>\n'
             '    </span>\n'
             '    <span class="gnt-score num">%s</span>\n'
             '    %s\n'
-            '    <span class="gnt-implied num"><span class="gnt-says">implies </span>%d <span class="gnt-err">± %d</span></span>\n'
+            '    <span class="gnt-implied num"><span class="gnt-says">implies </span>%d <span class="gnt-err">+- %d</span></span>\n'
             '  </li>' % (under, name, o["rating"], wdl(o), o["w"], o["d"], o["l"], o["games"], pct(o["score"]),
                          forest(o["implied"], o["impliedError"]), o["implied"], o["impliedError"]))
     implied = [o["implied"] for o in ops]
@@ -291,13 +291,13 @@ def region_gauntlet(g, indent):
         link = '<a href="%s">The gauntlet before it</a>' % esc(prev["href"])
         when = re.sub(r" \d{4}$", "", prev["date"])
         if prev.get("opponents") == sorted(o["name"] for o in ops) and prev.get("tc") == g["tc"]:
-            before = ("%s, on main of %s with the %s network, gave %d ± %d against the same %s engines: %s. "
+            before = ("%s, on main of %s with the %s network, gave %d +- %d against the same %s engines: %s. "
                       "The opponents' disagreement is in both ratings and largely cancels between them, so the difference "
-                      "is surer than either rating: the games alone leave it about ± %d."
+                      "is surer than either rating. The games alone leave it about +- %d."
                       % (link, when, esc(prev["network"]), prev["rating"], prev["error"], count, gap,
                          int(round(math.hypot(g["fromGames"], prev.get("fromGames", 0))))))
         else:
-            before = ("%s, on main of %s with the %s network, gave %d ± %d, against a different set of engines or "
+            before = ("%s, on main of %s with the %s network, gave %d +- %d, against a different set of engines or "
                       "at another time control, so the two do not compare directly."
                       % (link, when, esc(prev["network"]), prev["rating"], prev["error"]))
     out = [
@@ -307,10 +307,10 @@ def region_gauntlet(g, indent):
         # It names the day of the rated build, since main goes on changing after a gauntlet.
         '    <p class="fact-label" id="gauntlet-title">%s</p>' % esc(g.get("title") or "The development build of %s, against %s engines"
                                                                    % (re.sub(r" \d{4}$", "", g["date"]), count)),
-        '    <p class="gnt-num num"><span data-odo>%d</span><span class="gnt-pm">± %d</span></p>' % (g["rating"], g["error"]),
+        '    <p class="gnt-num num"><span data-odo>%d</span><span class="gnt-pm">+- %d</span></p>' % (g["rating"], g["error"]),
         '    <p class="gnt-on">on the %s scale</p>' % esc(g["list"]),
     ] + ([
-        '    <p class="gnt-also"><span class="num">%d ± %d</span> on the %s scale, %s</p>' % (
+        '    <p class="gnt-also"><span class="num">%d +- %d</span> on the %s scale, %s</p>' % (
             other["rating"], other["error"], esc(other["list"]),
             "from the same games" if other.get("games") == g["games"] else
             "from the %s games against the %s opponents that list rates" % ("{:,}".format(other["games"]), WORDS[other["opponents"]] if other["opponents"] < len(WORDS) else other["opponents"])),
@@ -323,8 +323,8 @@ def region_gauntlet(g, indent):
         '%s games%s. The rating is the one at which the points expected against all %s equal the points scored.</p>'
         % (day, esc(g["sha"][:7]), esc(g["network"]), (", the search and network %s was released with" % esc(g["release"])) if g.get("release") else "",
            g["each"], count, esc(g["tc"]), "{:,}".format(g["games"]), clean, count),
-        '    <p>The ± is mostly the opponents disagreeing: taken alone, each implies a rating between %d and %d, '
-        'where the games by themselves would leave ± %d. More opponents near Luminex would narrow it; more games would not.</p>'
+        '    <p>The interval is mostly the opponents disagreeing. Taken alone, each implies a rating between %d and %d, '
+        'where the games by themselves would leave +- %d. More opponents near Luminex would narrow it, but more games would not.</p>'
         % (min(implied), max(implied), g["fromGames"]),
         # the gauntlet shown before this one, if the data file has it ("previous")
         *(['    <p class="gnt-before">%s</p>' % before] if before else []),
@@ -338,7 +338,7 @@ def region_gauntlet(g, indent):
         # the last two explain the small plots, which narrow screens do not draw (of-plot hides them there)
         '<span><i class="k-l"></i>Opponent wins</span><span class="of-plot"><i class="k-dot"></i>The rating one opponent\'s games imply, with its 95% interval</span>'
         '<span class="of-plot"><i class="k-band"></i>The fitted rating and its interval</span></p>',
-        '<div class="gnt-cols" aria-hidden="true"><span>Opponent · %s</span><span>Results for Luminex</span><span>Score</span>'
+        '<div class="gnt-cols" aria-hidden="true"><span>Opponent (%s)</span><span>Results for Luminex</span><span>Score</span>'
         '<svg class="gnt-axis" viewBox="0 0 %d 14" focusable="false">%s</svg><span>Implies</span></div>' % (esc(g["list"]), W, ticks),
         '<ol class="gnt-rows" aria-label="Results against %s rated engines, strongest first, with Luminex where its rating puts it">' % count,
     ] + rows + [
@@ -384,11 +384,11 @@ def region_cci(c, indent):
         place = ('\n      <p class="cci-rank mono">#%d of %d engines on the list</p>' % (x["rank"], x["of"])) if x.get("rank") else ""
         more = "%s games" % "{:,}".format(x["games"])
         if x.get("delta") is not None and c.get("previous"):
-            more += " · %s%d over v%s" % ("+" if x["delta"] >= 0 else "\u2212", abs(x["delta"]), esc(c["previous"]))
+            more += ", %s%d over v%s" % ("+" if x["delta"] >= 0 else "-", abs(x["delta"]), esc(c["previous"]))
         rows.append(
             '    <li class="cci-cell">\n'
-            '      <p class="cci-tc mono">%s · %s</p>\n'
-            '      <p class="cci-num num"><span class="cci-elo">%d</span><span class="cci-pm">± %d</span></p>%s\n'
+            '      <p class="cci-tc mono">%s, %s</p>\n'
+            '      <p class="cci-num num"><span class="cci-elo">%d</span><span class="cci-pm">+- %d</span></p>%s\n'
             '      <p class="cci-more mono">%s</p>\n'
             '    </li>' % (names.get(x["tc"], esc(x["tc"])), esc(x["clock"]), x["elo"], x["range"], place, more))
     sub = ("Its own games against other engines, on %s, at three time controls, on a scale of its own: these figures "
@@ -468,7 +468,7 @@ def region_lichess(l, indent):
         rating = "" if p.get("rating") is None else '<span class="lch-rating num">%d</span>' % p["rating"]
         if p.get("diff"):
             d = p["diff"]
-            rating += '<span class="lch-diff num%s">%s%d</span>' % (" is-down" if d < 0 else "", "+" if d > 0 else "−", abs(d))
+            rating += '<span class="lch-diff num%s">%s%d</span>' % (" is-down" if d < 0 else "", "+" if d > 0 else "-", abs(d))
         title = '<span class="lch-title">%s</span>' % esc(p["title"]) if p.get("title") else ""
         return ('<p class="lch-player%s" data-l="%s"><a class="lch-name" href="https://lichess.org/@/%s">%s</a>%s%s'
                 '<span class="lch-clock num" data-l="%s-clock"></span></p>'
@@ -481,7 +481,7 @@ def region_lichess(l, indent):
         when = datetime.datetime.fromtimestamp(last["end"], datetime.timezone.utc)
         about = "%s %s, %s" % (LICHESS_SPEEDS.get(last["speed"], last["speed"]), esc(last["clock"]), "rated" if last["rated"] else "casual")
         if last.get("opening"):
-            about += " · " + esc(last["opening"])
+            about += ", " + esc(last["opening"])
         game = [
             '<div class="lch-game">',
             '  <p class="lch-state" data-l="state"><span class="lch-dot" aria-hidden="true"></span>'
@@ -539,7 +539,7 @@ def region_lichess(l, indent):
 # ---------------------------------------------------------------- stamping
 
 REGION = re.compile(r"(?P<indent>[ \t]*)<!-- @(?P<name>[\w-]+) -->.*?<!-- /@(?P=name) -->", re.S)
-# a value inside a sentence: <!--@g:rating-->3471 ± 16<!--/@g:rating-->, filled from gauntlet.json
+# a value inside a sentence: <!--@g:rating-->3471 +- 16<!--/@g:rating-->, filled from gauntlet.json
 VALUE = re.compile(r"<!--@g:(?P<key>[a-z]+)-->.*?<!--/@g:(?P=key)-->", re.S)
 
 
@@ -547,7 +547,7 @@ def gauntlet_values(g):
     """What <!--@g:key--> may ask for: the newest gauntlet's figures, as the pages quote them."""
     n = len(g["opponents"])
     return {
-        "rating": "%d ± %d" % (g["rating"], g["error"]),      # 3471 ± 16
+        "rating": "%d +- %d" % (g["rating"], g["error"]),     # 3471 +- 16
         "n": "%d" % g["rating"],                               # 3471
         "e": "%d" % g["error"],                                # 16
         "games": "{:,}".format(g["games"]),                    # 9,602
@@ -649,7 +649,7 @@ def check(root, rel, text):
 def sitemap_dates(root):
     """Set each page's <lastmod> in sitemap.xml: today if the page differs from the last commit, else that commit's date.
 
-    Dates are UTC, like the other dates on the site. Needs git; without it (or outside a checkout) the
+    Dates are UTC, like the other dates on the site. Needs git, and without it (or outside a checkout) the
     sitemap is left alone. Returns a word for the report.
     """
     path = os.path.join(root, "sitemap.xml")
