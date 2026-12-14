@@ -139,8 +139,9 @@ a range "2 to 4" and a negative number "-1.4".
   pieces, the test charts and rows from `site/assets/data/tests.json` (the home page's
   strip is drawn at its own scale, a 24 px column a test, 250 px high, and scrolls
   sideways in a narrower frame), the gauntlet
-  figure from `site/assets/data/gauntlet.json`, the figure for the Computer Chess Index
-  from `site/assets/data/cci.json`, and the Lichess card's still form from
+  figure from `site/assets/data/gauntlet.json`, the card of independent lists (CCRL 40/15
+  and the Computer Chess Index) from `site/assets/data/ccrl.json` and
+  `site/assets/data/cci.json`, and the Lichess card's still form from
   `site/assets/data/lichess.json`. Inside a sentence, a value between
   `<!--@g:key-->` and `<!--/@g:key-->` is filled from `gauntlet.json` too (keys: `rating`,
   `n`, `e`, `games`, `day`, `count`, `tc`, `list`, `network`), so the pages and the
@@ -157,9 +158,10 @@ a range "2 to 4" and a negative number "-1.4".
   the sentence under them on the tests page, the "as of" date, and the Elo, interval and
   games of every row that differs from its test page. With `--gauntlet N` it
   writes `gauntlet.json` from that gauntlet's page, keeps the gauntlet shown until then in
-  it as `previous`, and lists the lines that still quote that one. With `--cci` it writes
-  `cci.json` from the Computer Chess Index's page for Luminex, and the plain report says
-  when that page has moved on from the file. It fetches through `ssh -n oracle` by
+  it as `previous`, and lists the lines that still quote that one. With `--ccrl` it writes
+  `ccrl.json` from CCRL 40/15's page for Luminex, and with `--cci` it writes `cci.json`
+  from the Computer Chess Index's page for Luminex. For each, the plain report says when
+  the list's page has moved on from the file. It fetches through `ssh -n oracle` by
   default (`--via ""` fetches from this machine). The count of games is the bench's own
   (its Users page), which includes games of workloads deleted later, where the sum over the
   listed workloads does not.
@@ -249,8 +251,9 @@ words is the release's notes on GitHub. Then, page by page:
   v6.7.0 there is one binary a platform, and the site-tools fixtures (the recorded GitHub
   answers) are refreshed at every release.
 - `/`: the opening's pill and numbers, "Where it stands" (the gauntlet's `title` and `since`
-  in `gauntlet.json`, the release against the one before it as one result row, and the CCI
-  figure from `tools/bench_update.py --cci` once `softwareVersion` names the release), the
+  in `gauntlet.json`, the release against the one before it as one result row, and the card
+  of independent lists from `tools/bench_update.py --ccrl` and `--cci` once `softwareVersion`
+  names the release, with `gauntlet` in `ccrl.json` written by hand for the new version), the
   chart's point for the release (`data-points`, the headline, the hidden table), a chronicle
   entry and the "Next" entry, the download section.
 - `/engine/`: the generation cards, the training counters, the table of phases and the table
@@ -314,12 +317,29 @@ carries, with its test. Since 22 November 2026, at the owner's wish, the trainin
 history. So do the sentence about positions shown on the home page and the `since` sentence in
 `gauntlet.json`.
 
+### CCRL 40/15
+
+CCRL 40/15 is the first of the two lists in the card "On independent lists" in "Where it
+stands". It first rated a release, v6.7.0, on its list of 11 December 2026, and adds games now
+and then. `tools/bench_update.py` says when its page has moved on, and `tools/bench_update.py
+--ccrl`, then `tools/stamp.py`, bring the card along. The card quotes the list's own numbers for
+the release from its page for "Luminex 6.7.0 64-bit": the rating and its interval, the games
+and their results, how many engines it met and their ratings, and the day games were last
+added. While the interval is wider than 60 it calls the figure an early reading. One field of
+`ccrl.json` is written by hand and kept while the version stays the same: `gauntlet`, the
+gauntlet of ours that rated the same release fitted to this list's scale (for v6.7.0 gauntlet
+8, 3544 +- 11), which the card names beside the list's figure. On that first list v6.7.0 stood
+on the complete list but not yet among the best versions, so the card links the complete list.
+It is the one place the site quotes CCRL's own rating of a release (the gauntlets are fitted to
+CCRL's ratings of their opponents).
+
 ### CCI
 
 The Computer Chess Index, an independent list, adds games every day, so its figures for a new
 release move for weeks. `tools/bench_update.py` says when its page has moved on, and
-`tools/bench_update.py --cci`, then `tools/stamp.py`, bring its figure in "Where it stands"
-along. The figure quotes the list's own numbers for the release, on the machine that has played
+`tools/bench_update.py --cci`, then `tools/stamp.py`, bring its part of the card "On
+independent lists" in "Where it stands" along. The figure quotes the list's own numbers for the
+release, on the machine that has played
 the most: at each time control the rating, its range, the games, the change over the version
 the list rated before (from the page's own table), and the place on its complete list
 (`lists/CCIRatings.csv`, one row an engine) among the engines rated there, given only when that

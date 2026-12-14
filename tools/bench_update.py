@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Bring the site's numbers up to date from OpenBench, and from the Computer Chess Index.
+"""Bring the site's numbers up to date from OpenBench, CCRL 40/15 and the Computer Chess Index.
 
     python -I tools/bench_update.py                 read the bench and report, writing nothing
     python -I tools/bench_update.py --write         also write the counters and dates into the pages
     python -I tools/bench_update.py --gauntlet 2    write site/assets/data/gauntlet.json from gauntlet 2's page
+    python -I tools/bench_update.py --ccrl          write site/assets/data/ccrl.json from CCRL 40/15's page for Luminex
     python -I tools/bench_update.py --cci           write site/assets/data/cci.json from CCI's page for Luminex
     python -I tools/bench_update.py --from DIR      use saved pages (index1.html ..., users.html) instead of fetching
     python -I tools/bench_update.py --via ""        fetch directly instead of through `ssh -n oracle`
@@ -12,6 +13,8 @@ What it reads
     https://bench.luminexchess.com/index/N       every workload: kind, games, Elo, LLR
     https://bench.luminexchess.com/users/        the bench's own count of games played
     https://bench.luminexchess.com/gauntlet/N/   with --gauntlet: the rating and the table of opponents
+    CCRL 40/15's page for the release            the list's rating of it, its games and opponents (also read
+                                                 for the report, which says when ccrl.json is behind the page)
     CCI's engines/Luminex.json on GitHub         the list's ratings of the release (also read for the
                                                  report, which says when cci.json is behind the page)
 
@@ -44,12 +47,21 @@ What --gauntlet N changes
       about what main has become after the gauntlet (a newer network, say). Remove it when a
       new gauntlet makes it untrue.
 
+What --ccrl [VERSION] changes
+    - site/assets/data/ccrl.json: what CCRL 40/15, an independent rating list, says about one version
+      (default: the release the home page names): the rating with its interval, the games and their
+      results, how many engines it met and their ratings, and the day games were last added. It
+      keeps the hand-written field "gauntlet" (our own gauntlet of the same release fitted to this
+      list's scale, as {"id", "rating", "error"}) while the version stays the same. tools/stamp.py
+      draws CCRL's part of the card "On independent lists" from it. The list adds games now and
+      then, so the figure moves: run it again.
+
 What --cci [VERSION] changes
     - site/assets/data/cci.json: what the Computer Chess Index, an independent rating list, says
       about one version (default: the release the home page names): the rating, its range and the
       number of games at each of the list's time controls, on the machine that has played the
-      most of them, with the date the list's page was generated. tools/stamp.py writes the note
-      under "Where it stands" from it, and calls the figures early readings while any range is
+      most of them, with the date the list's page was generated. tools/stamp.py draws CCI's part
+      of the card "On independent lists" from it, and calls the figures early readings while any range is
       wider than EARLY in tools/stamp.py. The list adds games every day, so the figures move: run it again.
 
 After any of these, run `python -I tools/stamp.py site`.
@@ -65,6 +77,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 
 BENCH = "https://bench.luminexchess.com"
@@ -73,6 +86,11 @@ CCI_PAGE = "https://computer-chess-index.github.io/cci/Luminex.html"
 CCI_RAW = "https://raw.githubusercontent.com/computer-chess-index/cci/main/engines/Luminex.json"
 CCI_LIST = "https://github.com/computer-chess-index/cci/blob/main/lists/CCIRatings.csv"
 CCI_LIST_RAW = "https://raw.githubusercontent.com/computer-chess-index/cci/main/lists/CCIRatings.csv"
+# CCRL 40/15 keeps a page for each engine it rates, under the name its testers give it ("Luminex 6.7.0 64-bit").
+# On its list of 11 December 2026 v6.7.0 (30 games) stood on the complete list, while the list of best
+# versions still showed 5.15.0, so the site links the complete list.
+CCRL_PAGE = "https://computerchess.org.uk/4040/cgi/engine_details.cgi?print=Details&each_game=0&eng=%s"
+CCRL_LIST = "https://computerchess.org.uk/4040/rating_list_all.html"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 N = "{:,}".format
 KINDS = ("sprt", "fixed", "gauntlet", "tune", "datagen")
@@ -254,6 +272,57 @@ def still_quoting(previous):
     return found
 
 
+# ---------------------------------------------------------------- CCRL 40/15
+
+def ccrl_name(version):
+    """The name CCRL's testers give a version of Luminex on one CPU."""
+    return "Luminex %s 64-bit" % version
+
+
+def ccrl_count(s):
+    """A count as CCRL writes it (2'511'001, or 30) as a number."""
+    return int(s.replace("'", "").replace(",", ""))
+
+
+def read_ccrl(page, version):
+    """What CCRL 40/15's page for one version says, as ccrl.json keeps it, or None.
+
+    The page (engine_details.cgi, one engine) has the rating and its interval beside the engine's name,
+    a row for each opponent with that engine's rating, the games and their results under the table, and
+    the day games were last added to the list. None when the page names no such engine (the list has not
+    played that version) or has changed shape.
+    """
+    name = ccrl_name(version)
+    text = text_of(page)
+    # the page writes the lower bound with U+2212 for its minus
+    head = re.search(r"%s \((\d+) \+(\d+) [-%s](\d+) \)" % (re.escape(name), chr(0x2212)), text)
+    total = re.search(r"([\d',]+) games: ([\d',]+) wins, ([\d',]+) losses, ([\d',]+) draws \([\d.]+%\), score: ([\d.]+)%", text)
+    added = re.search(r"Last games added on (\w+ \d{1,2}, \d{4})", text)
+    rated = [int(r) for r in re.findall(r'<tr class="r[eo]">.*?<td class="rating">(?:<[^>]+>)*(\d+)', page, flags=re.S)]
+    if not (head and total and added and rated):
+        return None
+    games, wins, losses, draws = (ccrl_count(total.group(i)) for i in (1, 2, 3, 4))
+    return {
+        "note": "What CCRL 40/15 says about the release: its part of the card \"On independent lists\" in \"Where it stands\" "
+                "on the home page. Written by tools/bench_update.py --ccrl. Run tools/stamp.py site afterwards.",
+        "list": "CCRL 40/15", "engine": name,
+        "href": CCRL_PAGE % urllib.parse.quote(name) + "#" + re.sub(r"[ .]", "_", name),
+        "listHref": CCRL_LIST,
+        "updated": datetime.datetime.strptime(added.group(1), "%B %d, %Y").strftime("%d %B %Y").lstrip("0"),
+        "version": version,
+        "elo": int(head.group(1)), "plus": int(head.group(2)), "minus": int(head.group(3)),
+        "games": games, "wins": wins, "draws": draws, "losses": losses, "score": float(total.group(5)),
+        "opponents": len(rated), "lowest": min(rated), "highest": max(rated),
+    }
+
+
+def ccrl_line(c):
+    pm = "+- %d" % c["plus"] if c["plus"] == c["minus"] else "+%d -%d" % (c["plus"], c["minus"])
+    return "CCRL 40/15, games to %s: v%s at %d %s from %s games (+%d =%d -%d, %.1f%%) against %d engines rated %d to %d" % (
+        c["updated"], c["version"], c["elo"], pm, N(c["games"]), c["wins"], c["draws"], c["losses"], c["score"],
+        c["opponents"], c["lowest"], c["highest"])
+
+
 # ---------------------------------------------------------------- the Computer Chess Index
 
 def long_date(iso):
@@ -366,9 +435,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--write", action="store_true", help="write the counters and dates into the pages")
     ap.add_argument("--gauntlet", type=int, default=0, help="write gauntlet.json from this gauntlet's page")
+    ap.add_argument("--ccrl", nargs="?", const="", default=None, metavar="VERSION",
+                    help="write ccrl.json from CCRL 40/15's page for Luminex (default version: the release the home page names)")
     ap.add_argument("--cci", nargs="?", const="", default=None, metavar="VERSION",
                     help="write cci.json from CCI's page for Luminex (default version: the release the home page names)")
-    ap.add_argument("--from", dest="src", default="", help="a folder of saved pages: index1.html ..., users.html, gauntletN.html, cci.md")
+    ap.add_argument("--from", dest="src", default="",
+                    help="a folder of saved pages: index1.html ..., users.html, gauntletN.html, ccrl.html, cci.json, cci.csv")
     ap.add_argument("--via", default="ssh -n oracle", help='command that runs curl elsewhere ("" = fetch from here)')
     ap.add_argument("--date", default="", help='the date to write, e.g. "12 November 2026" (default: today, in UTC)')
     ap.add_argument("--no-pages", action="store_true", help="do not read every row's test page (faster; Elo figures are then not checked)")
@@ -389,6 +461,33 @@ def main():
         listing = (open(os.path.join(a.src, "cci.csv"), encoding="utf-8", errors="replace").read() if a.src and os.path.exists(os.path.join(a.src, "cci.csv"))
                    else ("" if a.src else fetch(CCI_LIST_RAW, a.via)))
         return read_cci(page, version, listing)
+
+    def ccrl_now(version):
+        """CCRL 40/15's page as ccrl.json would keep it, or None if the page did not come back or names no such engine."""
+        saved = os.path.join(a.src, "ccrl.html") if a.src else ""
+        page = (open(saved, encoding="utf-8", errors="replace").read() if saved and os.path.exists(saved)
+                else ("" if a.src else fetch(CCRL_PAGE % urllib.parse.quote(ccrl_name(version)), a.via)))
+        return read_ccrl(page, version) if page else None
+
+    ccrl_path = os.path.join(ROOT, "assets", "data", "ccrl.json")
+    if a.ccrl is not None:
+        version = a.ccrl or release_version()
+        data = ccrl_now(version)
+        if not data:
+            sys.exit("CCRL 40/15's page did not come back, names no %s yet, or changed shape. Nothing was written." % ccrl_name(version))
+        if os.path.exists(ccrl_path):
+            with open(ccrl_path, encoding="utf-8") as fh:
+                old = json.load(fh)
+            if old.get("version") == version and old.get("gauntlet"):
+                data["gauntlet"] = old["gauntlet"]          # written by hand, and true only of this version
+        with open(ccrl_path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(data, fh, ensure_ascii=False, indent=1)
+            fh.write("\n")
+        print(ccrl_line(data))
+        if not data.get("gauntlet"):
+            print('No "gauntlet" field: add our own gauntlet of this version, fitted to the list, by hand if one exists.')
+        print("written to assets/data/ccrl.json. Now run: python -I tools/stamp.py site")
+        return
 
     cci_path = os.path.join(ROOT, "assets", "data", "cci.json")
     if a.cci is not None:
@@ -550,6 +649,19 @@ def main():
         newest = max(w["id"] for w in kinds["gauntlet"] if w["section"] == "Finished") if any(w["section"] == "Finished" for w in kinds["gauntlet"]) else None
         if newest and newest != on_site:
             print("\nthe newest finished gauntlet is %d, and the site shows %s (python -I tools/bench_update.py --gauntlet %d)" % (newest, on_site or "none", newest))
+    # CCRL 40/15 adds games now and then: say when its page has moved on from ccrl.json
+    if os.path.exists(ccrl_path):
+        with open(ccrl_path, encoding="utf-8") as fh:
+            kept = json.load(fh)
+        version = release_version()
+        now = ccrl_now(version)
+        if not now:
+            print("\nCCRL 40/15's page did not come back, or names no %s yet: ccrl.json (v%s) was not checked."
+                  % (ccrl_name(version), kept.get("version")))
+        elif any(now.get(k) != kept.get(k) for k in ("version", "updated", "elo", "plus", "minus", "games")):
+            print("\nCCRL 40/15's page has moved on from ccrl.json (python -I tools/bench_update.py --ccrl):")
+            print("  the site:  " + ccrl_line(kept))
+            print("  the list:  " + ccrl_line(now))
     # the Computer Chess Index adds games every day: say when its page has moved on from cci.json
     if os.path.exists(cci_path):
         with open(cci_path, encoding="utf-8") as fh:

@@ -1,0 +1,25 @@
+{
+ "note": "What CCRL 40/15 says about the release: its part of the card \"On independent lists\" in \"Where it stands\" on the home page. Written by tools/bench_update.py --ccrl. Run tools/stamp.py site afterwards.",
+ "list": "CCRL 40/15",
+ "engine": "Luminex 6.7.0 64-bit",
+ "href": "https://computerchess.org.uk/4040/cgi/engine_details.cgi?print=Details&each_game=0&eng=Luminex%206.7.0%2064-bit#Luminex_6_7_0_64-bit",
+ "listHref": "https://computerchess.org.uk/4040/rating_list_all.html",
+ "updated": "11 December 2026",
+ "version": "6.7.0",
+ "elo": 3569,
+ "plus": 78,
+ "minus": 78,
+ "games": 30,
+ "wins": 5,
+ "draws": 25,
+ "losses": 0,
+ "score": 58.3,
+ "opponents": 11,
+ "lowest": 3436,
+ "highest": 3599,
+ "gauntlet": {
+  "id": 8,
+  "rating": 3544,
+  "error": 11
+ }
+}

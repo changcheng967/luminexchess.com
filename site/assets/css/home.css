@@ -218,8 +218,11 @@
 .rung-elo { color: var(--accent); }
 .rung-pm { color: var(--muted); }
 .strength-note { margin-top: 24px; }
-/* the Computer Chess Index: the release on an independent list, a column a time control */
-.cci { display: grid; gap: clamp(20px, 2.6vw, 28px); margin-top: 16px; padding: clamp(24px, 3.4vw, 44px); }
+/* the independent lists: CCRL 40/15, then the Computer Chess Index, each a part with its own text, a column a time control */
+.cci { display: grid; margin-top: 16px; padding: clamp(24px, 3.4vw, 44px); }
+.cci-top + .cci-part { margin-top: 10px; }
+.cci-part { display: grid; gap: clamp(20px, 2.6vw, 28px); }
+.cci-part + .cci-part { margin-top: clamp(36px, 4.4vw, 52px); }
 .cci-head { display: grid; gap: 10px; max-width: 76ch; }
 .cci-sub { font-size: 0.95rem; color: var(--muted); }
 .cci-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }

@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=43"></script>
+  <script src="/assets/js/theme.js?v=44"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -26,15 +26,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=43">
-  <link rel="stylesheet" href="/assets/css/home.css?v=43">
-  <script src="/assets/js/site.js?v=43" defer></script>
-  <script src="/assets/js/cells.js?v=43" defer></script>
-  <script src="/assets/js/ride.js?v=43" defer></script>
-  <script src="/assets/js/knight.js?v=43" defer></script>
-  <script src="/assets/js/home.js?v=43" defer></script>
-  <script src="/assets/js/board.js?v=43" defer></script>
-  <script src="/assets/js/lichess.js?v=43" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=44">
+  <link rel="stylesheet" href="/assets/css/home.css?v=44">
+  <script src="/assets/js/site.js?v=44" defer></script>
+  <script src="/assets/js/cells.js?v=44" defer></script>
+  <script src="/assets/js/ride.js?v=44" defer></script>
+  <script src="/assets/js/knight.js?v=44" defer></script>
+  <script src="/assets/js/home.js?v=44" defer></script>
+  <script src="/assets/js/board.js?v=44" defer></script>
+  <script src="/assets/js/lichess.js?v=44" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -401,36 +401,53 @@
             </div>
           </div>
         </aside>
-        <!-- @cci -->
-        <figure class="card cci" aria-labelledby="cci-title">
-          <figcaption class="cci-head">
-            <p class="fact-label" id="cci-title">On an independent list</p>
-            <h3 class="h-m">The Computer Chess Index rates v6.7.0</h3>
-            <p class="cci-sub">Its own games against other engines, on the E-cores of an Intel Core Ultra 7 265T, at three time controls, on a scale of its own: these figures compare with the other engines on its list, not with CCRL's. Its page of 10 December.</p>
-          </figcaption>
-          <ol class="cci-cells">
-            <li class="cci-cell">
-              <p class="cci-tc mono">Short, 8+0.08</p>
-              <p class="cci-num num"><span class="cci-elo">3235</span><span class="cci-pm">+- 28</span></p>
-              <p class="cci-rank mono">#46 of 311 engines on the list</p>
-              <p class="cci-more mono">344 games, +431 over v6.6.0</p>
-            </li>
-            <li class="cci-cell">
-              <p class="cci-tc mono">Long, 60+0.6</p>
-              <p class="cci-num num"><span class="cci-elo">3460</span><span class="cci-pm">+- 32</span></p>
-              <p class="cci-rank mono">#49 of 306 engines on the list</p>
-              <p class="cci-more mono">236 games, +309 over v6.6.0</p>
-            </li>
-            <li class="cci-cell">
-              <p class="cci-tc mono">Very long, 144+1.12</p>
-              <p class="cci-num num"><span class="cci-elo">3563</span><span class="cci-pm">+- 42</span></p>
-              <p class="cci-rank mono">#40 of 297 engines on the list</p>
-              <p class="cci-more mono">144 games, +272 over v6.6.0</p>
-            </li>
-          </ol>
-          <p class="cci-foot"><a class="link" href="https://computer-chess-index.github.io/cci/Luminex.html"><span>Luminex on the CCI</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="https://github.com/computer-chess-index/cci/blob/main/lists/CCIRatings.csv"><span>The whole list</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <!-- @lists -->
+        <figure class="card cci" aria-labelledby="lists-title">
+          <figcaption class="cci-top"><p class="fact-label" id="lists-title">On independent lists</p></figcaption>
+          <div class="cci-part" data-list="ccrl">
+            <div class="cci-head">
+              <h3 class="h-m">CCRL 40/15 rates v6.7.0</h3>
+              <p class="cci-sub">Its testers' games against other engines on one thread, the clock scaled on each tester's machine to match an Intel i7-4770K. Its list of 11 December. Gauntlet 8 put the same release at 3544 +- 11 on this list's scale. The range is still wide, an early reading that will move as the list plays on.</p>
+            </div>
+            <ol class="cci-cells">
+              <li class="cci-cell">
+                <p class="cci-tc mono">40 moves in 15 minutes</p>
+                <p class="cci-num num"><span class="cci-elo">3569</span><span class="cci-pm">+- 78</span></p>
+                <p class="cci-rank mono">5 wins, 25 draws and no losses</p>
+                <p class="cci-more mono">30 games so far, against eleven engines rated 3436 to 3599</p>
+              </li>
+            </ol>
+            <p class="cci-foot"><a class="link" href="https://computerchess.org.uk/4040/cgi/engine_details.cgi?print=Details&amp;each_game=0&amp;eng=Luminex%206.7.0%2064-bit#Luminex_6_7_0_64-bit"><span>Luminex on CCRL 40/15</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="https://computerchess.org.uk/4040/rating_list_all.html"><span>The whole CCRL 40/15 list</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          </div>
+          <div class="cci-part" data-list="cci">
+            <div class="cci-head">
+              <h3 class="h-m">The Computer Chess Index rates v6.7.0</h3>
+              <p class="cci-sub">Its own games against other engines, on the E-cores of an Intel Core Ultra 7 265T, at three time controls, on a scale of its own: these figures compare with the other engines on its list, not with CCRL's. Its page of 10 December.</p>
+            </div>
+            <ol class="cci-cells">
+              <li class="cci-cell">
+                <p class="cci-tc mono">Short, 8+0.08</p>
+                <p class="cci-num num"><span class="cci-elo">3235</span><span class="cci-pm">+- 28</span></p>
+                <p class="cci-rank mono">#46 of 311 engines on the list</p>
+                <p class="cci-more mono">344 games, +431 over v6.6.0</p>
+              </li>
+              <li class="cci-cell">
+                <p class="cci-tc mono">Long, 60+0.6</p>
+                <p class="cci-num num"><span class="cci-elo">3460</span><span class="cci-pm">+- 32</span></p>
+                <p class="cci-rank mono">#49 of 306 engines on the list</p>
+                <p class="cci-more mono">236 games, +309 over v6.6.0</p>
+              </li>
+              <li class="cci-cell">
+                <p class="cci-tc mono">Very long, 144+1.12</p>
+                <p class="cci-num num"><span class="cci-elo">3563</span><span class="cci-pm">+- 42</span></p>
+                <p class="cci-rank mono">#40 of 297 engines on the list</p>
+                <p class="cci-more mono">144 games, +272 over v6.6.0</p>
+              </li>
+            </ol>
+            <p class="cci-foot"><a class="link" href="https://computer-chess-index.github.io/cci/Luminex.html"><span>Luminex on the CCI</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="https://github.com/computer-chess-index/cci/blob/main/lists/CCIRatings.csv"><span>The whole CCI list</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          </div>
         </figure>
-        <!-- /@cci -->
+        <!-- /@lists -->
         <!-- @lichess -->
         <figure class="card lch" id="lichess" data-lichess aria-labelledby="lichess-title">
           <figcaption class="lch-head">

@@ -17,14 +17,14 @@ Regions:
     tests-rows               the full test record on the tests page
     gauntlet                 the gauntlet figure on the home page: the rating, how
                              it was measured, and a row for every opponent
-    cci                      the note under "Where it stands": what the Computer Chess
-                             Index, an independent rating list, says about the release
+    lists                    the card "On independent lists" in "Where it stands": what
+                             CCRL 40/15 and the Computer Chess Index say about the release
     lichess                  the card "In public, on Lichess" in "Where it stands": the
                              bot account's last game, ratings and record, as read last
 The three tests-* regions are drawn from site/assets/data/tests.json, the gauntlet
 from site/assets/data/gauntlet.json (written by tools/bench_update.py --gauntlet N),
-the cci note from site/assets/data/cci.json (tools/bench_update.py --cci), the
-Lichess card from site/assets/data/lichess.json (tools/lichess.py).
+the lists card from site/assets/data/ccrl.json and cci.json (tools/bench_update.py
+--ccrl and --cci), the Lichess card from site/assets/data/lichess.json (tools/lichess.py).
 
 Values: inside a sentence, <!--@g:rating-->3471 +- 16<!--/@g:rating--> is filled from
 gauntlet.json as well, so the pages and the footer quote the newest gauntlet without
@@ -354,30 +354,83 @@ def and_list(items):
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
-EARLY = 60      # a CCI figure with a wider range than this (under about a hundred games) is an early reading, not yet a rating
+EARLY = 60      # a list's figure with a range wider than this (under about a hundred games) is an early reading, not yet a rating
 
 
-def region_cci(c, indent):
-    """The Computer Chess Index's figure in "Where it stands": what an independent list says about the release.
+def list_link(href, text):
+    return '<a class="link" href="%s"><span>%s</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>' % (esc(href), text)
+
+
+def part_ccrl(r):
+    """CCRL 40/15's part of the card "On independent lists": what that list says about the release.
+
+    Every figure is the list's own, from its page for the version: the rating and its interval, the games
+    and their results, how many engines it met and their ratings, and the day games were last added. Our
+    own gauntlet of the same version, fitted to this list's scale (the hand-written field "gauntlet"), is
+    named beside it. While the interval is wider than EARLY the text says the reading is early.
+    """
+    pm = "+- %d" % r["plus"] if r["plus"] == r["minus"] else "+%d -%d" % (r["plus"], r["minus"])
+    early = max(r["plus"], r["minus"]) > EARLY
+
+    def count(n, one, many):
+        return "no %s" % many if n == 0 else "%s %s" % ("{:,}".format(n), one if n == 1 else many)
+
+    results = "%s, %s and %s" % (count(r["wins"], "win", "wins"), count(r["draws"], "draw", "draws"), count(r["losses"], "loss", "losses"))
+    met = WORDS[r["opponents"]] if r["opponents"] < len(WORDS) else "{:,}".format(r["opponents"])
+    games = "%s games%s, against %s engines rated %d to %d" % ("{:,}".format(r["games"]), " so far" if early else "", met, r["lowest"], r["highest"])
+    sub = ("Its testers' games against other engines on one thread, the clock scaled on each tester's machine to match an "
+           "Intel i7-4770K. Its list of %s." % re.sub(r" \d{4}$", "", r["updated"]))
+    g = r.get("gauntlet")
+    if g:
+        sub += " Gauntlet %d put the same release at %d +- %d on this list's scale." % (g["id"], g["rating"], g["error"])
+    if early:
+        sub += " The range is still wide, an early reading that will move as the list plays on."
+    name = esc(r["list"])
+    return ['<div class="cci-part" data-list="ccrl">',
+            '  <div class="cci-head">',
+            '    <h3 class="h-m">%s rates v%s</h3>' % (name, esc(r["version"])),
+            '    <p class="cci-sub">%s</p>' % sub,
+            '  </div>',
+            '  <ol class="cci-cells">',
+            '    <li class="cci-cell">',
+            '      <p class="cci-tc mono">40 moves in 15 minutes</p>',
+            '      <p class="cci-num num"><span class="cci-elo">%d</span><span class="cci-pm">%s</span></p>' % (r["elo"], pm),
+            '      <p class="cci-rank mono">%s</p>' % (results[0].upper() + results[1:]),
+            '      <p class="cci-more mono">%s</p>' % games,
+            '    </li>',
+            '  </ol>',
+            '  <p class="cci-foot">%s %s</p>' % (list_link(r["href"], "Luminex on " + name), list_link(r["listHref"], "The whole %s list" % name)),
+            '</div>']
+
+
+def part_cci(c):
+    """The Computer Chess Index's part of the card "On independent lists": what that list says about the release.
 
     Every figure is the list's own: at each of its time controls the rating, its range and the number of
     games, the change over the version it rated before (from the page's own table), and the place on its
     complete list among the engines rated there, with the date its page was generated. While any range is
-    wider than EARLY the figure says that these are early readings. Before the list has played the
+    wider than EARLY the text says that these are early readings. Before the list has played the
     release, a sentence says so and names the newest version it has.
     """
     cells = c.get("cells") or []
-    link = '<a class="link" href="%s"><span>Luminex on the CCI</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>' % esc(c["href"])
+    day = re.sub(r" \d{4}$", "", c["generated"])
+    foot = [list_link(c["href"], "Luminex on the CCI")]
+    if c.get("listHref"):
+        foot.append(list_link(c["listHref"], "The whole CCI list"))
     if not cells:
         # dated, like the figure: the list adds games every day, and a new release reaches it later
-        day = re.sub(r" \d{4}$", "", c["generated"])
-        text = ("has rated Luminex up to v%s; v%s is not on its page of %s yet." % (esc(c["newest"]), esc(c["version"]), day) if c.get("newest")
-                else "has not played Luminex yet (its page of %s)." % day)
-        return '%s<p class="note strength-note">The Computer Chess Index, an independent rating list with a scale of its own, %s %s</p>' % (indent, text, link)
+        text = ("It has rated Luminex up to v%s, and v%s is not on its page of %s yet." % (esc(c["newest"]), esc(c["version"]), day) if c.get("newest")
+                else "It has not played Luminex yet (its page of %s)." % day)
+        return ['<div class="cci-part" data-list="cci">',
+                '  <div class="cci-head">',
+                '    <h3 class="h-m">The Computer Chess Index</h3>',
+                '    <p class="cci-sub">An independent list with a scale of its own. %s</p>' % text,
+                '  </div>',
+                '  <p class="cci-foot">%s</p>' % " ".join(foot),
+                '</div>']
     core = re.search(r"^(.*?) \(.*\) - (\w)-Core$", c.get("machineName") or "")
     where = ("the %s-cores of an Intel Core %s" % (core.group(2), esc(core.group(1))) if core
              else "its %s machine" % esc(c.get("machineName") or c.get("machine")))
-    day = re.sub(r" \d{4}$", "", c["generated"])
     names = {"STC": "Short", "LTC": "Long", "VLTC": "Very long"}
     rows = []
     for x in cells:
@@ -395,20 +448,29 @@ def region_cci(c, indent):
            "compare with the other engines on its list, not with CCRL's. Its page of %s." % (where, day))
     if max(x["range"] for x in cells) > EARLY:
         sub += " The ranges are still wide: early readings that will move as it plays on."
-    foot = [link]
-    if c.get("listHref"):
-        foot.append('<a class="link" href="%s"><span>The whole list</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>' % esc(c["listHref"]))
-    out = ['<figure class="card cci" aria-labelledby="cci-title">',
-           '  <figcaption class="cci-head">',
-           '    <p class="fact-label" id="cci-title">On an independent list</p>',
-           '    <h3 class="h-m">The Computer Chess Index rates v%s</h3>' % esc(c["version"]),
-           '    <p class="cci-sub">%s</p>' % sub,
-           '  </figcaption>',
-           '  <ol class="cci-cells">'] + rows + [
-           '  </ol>',
-           '  <p class="cci-foot">%s</p>' % " ".join(foot),
-           '</figure>']
-    return "\n".join(indent + line for chunk in out for line in chunk.split("\n"))
+    return (['<div class="cci-part" data-list="cci">',
+             '  <div class="cci-head">',
+             '    <h3 class="h-m">The Computer Chess Index rates v%s</h3>' % esc(c["version"]),
+             '    <p class="cci-sub">%s</p>' % sub,
+             '  </div>',
+             '  <ol class="cci-cells">'] + rows + [
+             '  </ol>',
+             '  <p class="cci-foot">%s</p>' % " ".join(foot),
+             '</div>'])
+
+
+def region_lists(ccrl, cci, indent):
+    """The card "On independent lists" in "Where it stands": what CCRL 40/15, then the Computer Chess Index, say.
+
+    CCRL, the long-standing list, comes first. Each list keeps its own heading, conditions, date and links,
+    since their scales differ. A list whose data file is missing is left out.
+    """
+    parts = (part_ccrl(ccrl) if ccrl else []) + (part_cci(cci) if cci else [])
+    label = "On independent lists" if ccrl and cci else "On an independent list"
+    out = (['<figure class="card cci" aria-labelledby="lists-title">',
+            '  <figcaption class="cci-top"><p class="fact-label" id="lists-title">%s</p></figcaption>' % label]
+           + ["  " + line for chunk in parts for line in chunk.split("\n")] + ['</figure>'])
+    return "\n".join(indent + line for line in out)
 
 
 LICHESS_SPEEDS = {"ultraBullet": "UltraBullet", "bullet": "Bullet", "blitz": "Blitz", "rapid": "Rapid",
@@ -559,7 +621,7 @@ def gauntlet_values(g):
     }
 
 
-def stamp(text, page_url, data, gauntlet=None, cci=None, lichess=None):
+def stamp(text, page_url, data, gauntlet=None, cci=None, lichess=None, ccrl=None):
     def fill(m):
         name, indent = m.group("name"), m.group("indent")
         if name in ("sprite", "footer"):
@@ -578,10 +640,10 @@ def stamp(text, page_url, data, gauntlet=None, cci=None, lichess=None):
             if gauntlet is None:
                 raise SystemExit("@gauntlet in %s, but assets/data/gauntlet.json is missing" % page_url)
             body = region_gauntlet(gauntlet, indent)
-        elif name == "cci":
-            if cci is None:
-                raise SystemExit("@cci in %s, but assets/data/cci.json is missing" % page_url)
-            body = region_cci(cci, indent)
+        elif name == "lists":
+            if ccrl is None and cci is None:
+                raise SystemExit("@lists in %s, but assets/data/ccrl.json and cci.json are both missing" % page_url)
+            body = region_lists(ccrl, cci, indent)
         elif name == "lichess":
             if lichess is None:
                 raise SystemExit("@lichess in %s, but assets/data/lichess.json is missing" % page_url)
@@ -691,6 +753,10 @@ def main():
     if os.path.exists(os.path.join(root, "assets", "data", "gauntlet.json")):
         with open(os.path.join(root, "assets", "data", "gauntlet.json"), encoding="utf-8") as fh:
             gauntlet = json.load(fh)
+    ccrl = None
+    if os.path.exists(os.path.join(root, "assets", "data", "ccrl.json")):
+        with open(os.path.join(root, "assets", "data", "ccrl.json"), encoding="utf-8") as fh:
+            ccrl = json.load(fh)
     cci = None
     if os.path.exists(os.path.join(root, "assets", "data", "cci.json")):
         with open(os.path.join(root, "assets", "data", "cci.json"), encoding="utf-8") as fh:
@@ -709,7 +775,7 @@ def main():
             url = "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
             with open(path, encoding="utf-8") as fh:
                 before = fh.read()
-            after = stamp(before, url, data, gauntlet, cci, lichess)
+            after = stamp(before, url, data, gauntlet, cci, lichess, ccrl)
             if after != before:
                 with open(path, "w", encoding="utf-8", newline="\n") as fh:
                     fh.write(after)
