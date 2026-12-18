@@ -1,4 +1,4 @@
-"""Record main's engine thinking on the site's showcase positions, for think.json.
+"""Record an engine thinking on the replay positions (from v6.7.0's wins in gauntlet 8), for think.json.
 
 usage: python -I record.py ENGINE POSITIONS_JSON OUT_JSON [MOVETIME_MS]
 Every line the engine prints is kept with the engine's own clock (the info lines' time field).

@@ -30,15 +30,31 @@
   src: url("/assets/fonts/fragment-mono.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap;
 }
+/* Until the two fonts arrive, Arial and Courier New stand in, scaled so that ordinary text takes the room
+   it will take in them: each face's average advance over English text and its ascent and descent, read
+   from the fonts' own tables at each weight the pages use. So the swap moves no line, and nothing below
+   it jumps. Where Arial or Courier New is missing, the stack goes on to the system's own fonts. */
+@font-face { font-family: "Schibsted Grotesk Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 400;
+  size-adjust: 104.75%; ascent-override: 93.23%; descent-override: 24.61%; line-gap-override: 0%; }
+@font-face { font-family: "Schibsted Grotesk Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 500;
+  size-adjust: 106.12%; ascent-override: 92.02%; descent-override: 24.29%; line-gap-override: 0%; }
+@font-face { font-family: "Schibsted Grotesk Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600;
+  size-adjust: 99.95%; ascent-override: 97.71%; descent-override: 25.79%; line-gap-override: 0%; }
+@font-face { font-family: "Schibsted Grotesk Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 700;
+  size-adjust: 101.76%; ascent-override: 95.97%; descent-override: 25.34%; line-gap-override: 0%; }
+@font-face { font-family: "Schibsted Grotesk Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 800 900;
+  size-adjust: 103.67%; ascent-override: 94.20%; descent-override: 24.87%; line-gap-override: 0%; }
+@font-face { font-family: "Fragment Mono Fallback"; src: local("Courier New"), local("CourierNewPSMT"); font-weight: 400;
+  size-adjust: 102.98%; ascent-override: 92.25%; descent-override: 24.28%; line-gap-override: 0%; }
 
 /* ---------- 2. tokens ----------
    The colours are the logo's: a knight drawn in light, cyan running into violet, on deep navy. */
 :root {
   color-scheme: dark;
 
-  --display: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: "Fragment Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display: "Schibsted Grotesk", "Schibsted Grotesk Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: "Schibsted Grotesk", "Schibsted Grotesk Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Fragment Mono", "Fragment Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* night: the ground, three steps up from it, and the ink */
   --bg: #050a14;
@@ -576,8 +592,10 @@ main { display: block; }
 .motion [data-tilt]::after { content: ""; position: absolute; inset: 0; z-index: 6; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.45s var(--ease);
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 32%, transparent 58%); }
 .motion [data-tilt].is-handled::after { opacity: 1; }
-/* a board of glass: a glossy floor under it, viewfinder corners around it */
-[data-glass] { -webkit-box-reflect: below 8px linear-gradient(rgba(255, 255, 255, 0.2), transparent 26%); box-shadow: 0 0 0 1px rgba(var(--lumen-rgb), 0.25), 0 40px 120px -40px rgba(var(--lumen-rgb), 0.55); }
+/* a board of glass: a glossy floor under it, viewfinder corners around it. The reflection's mask is laid
+   on the board before it is turned over, so the end that shows must be the board's own bottom edge. A mask
+   fading from its top put the floor a whole board's height lower, behind whatever stood there */
+[data-glass] { -webkit-box-reflect: below 8px linear-gradient(transparent 74%, rgba(255, 255, 255, 0.2)); box-shadow: 0 0 0 1px rgba(var(--lumen-rgb), 0.25), 0 40px 120px -40px rgba(var(--lumen-rgb), 0.55); }
 .viewfinder { position: relative; }
 .viewfinder::before { content: ""; position: absolute; inset: -14px; pointer-events: none;
   background:

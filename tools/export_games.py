@@ -8,122 +8,106 @@ files. The move comments must start with the mover's own score and depth
 ("+0.82/15"), as OpenBench and fastchess write them. Captions quote each engine's own
 score, the number the viewer's cards show. Needs python-chess.
 
-The first game is also the one the home page plays as it scrolls. Its start position
-has to be reachable from the initial array by the moves in the home page's data-book
-attribute (this script prints them for the first game).
+The first game is also the one the home page's ride starts from and the one the engine
+page's network inputs step through.
 
-The current games are two of v6.7.0's wins in gauntlet 8 (27 November 2026), against
-its two highest rated opponents: Obsidian v16.0 (test 323, game 745 of the bench's
-PGN archive 323.946.321, the 105th of that file) and PlentyChess b-v8.0.0 (test 322,
-the 68th game of 322.942.1). The archives are /opt/openbench/Media/PGNs/<test>.pgn.tar
-on the bench server. Their last few games can be ones the bench did not count, so both
-are taken from the counted part. Each game was cut out into its own file:
+The current games are Luminex's two wins against Stockfish 19 in gauntlet 11 (17 December
+2026), the only two of the 812 games of test 557: the 441st and the 4th game of the bench's
+PGN archive 557.1606.1, both inside the part the bench counted (it counts 2 wins, and the
+archive holds no other). The archives are /opt/openbench/Media/PGNs/<test>.pgn.tar on the
+bench server, whose last few games of each file can be ones the bench did not count. Each
+game was cut out into its own file:
 
     python -X utf8 -I tools/export_games.py site/assets/data/games.json \
-        site/assets/data/luminex-gauntlet-wins.pgn luminex_win_test323.pgn luminex_win_test322.pgn
+        site/assets/data/luminex-gauntlet-wins.pgn luminex_win_557_441.pgn luminex_win_557_4.pgn
 
-Before them the page showed Luminex's only wins against Obsidian v16.0 and Berserk 14 in
-gauntlet 3 (tests 116 and 117, whose data and captions are in commit ebe5588 and
-earlier), and before those two wins against Stash 37 (commit 6323ef0 and earlier).
+Before them the page showed two of v6.7.0's wins in gauntlet 8, against Obsidian v16.0 and
+PlentyChess b-v8.0.0 (tests 323 and 322, whose data and captions are in commit 978ca16 and
+earlier), before those Luminex's only wins against Obsidian v16.0 and Berserk 14 in
+gauntlet 3 (tests 116 and 117, commit ebe5588 and earlier), and before those two wins
+against Stash 37 (commit 6323ef0 and earlier).
 """
 import json
 import os
 import sys
 
-import chess
-import chess.pgn
-
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import select_games  # noqa: E402
 
 # what both games share, in the words the PGN and the pages use
-BUILD = "v6.7.0's search and network: main of 27 November 2026 at a81c73d with gen768u_01q"
+BUILD = "the development build: main of 16 December 2026 at c8b4ef5 with gen768u_01q"
 CLOCK = "10+0.1"          # the bench's time control, which a worker scales to its own speed
-GAUNTLET = 8
+GAUNTLET = 11
 
 SHOWCASE = [
     {
         "id": 0,
-        "opponent": "Obsidian v16.0",
-        "test": 323,
-        "games": 816, "wins": 22, "draws": 439, "losses": 355,
-        "title": "A queen on h3, and mate in three",
-        "opening": "a two-move book opening (d4 and h3 against ...Nf6 and ...h6)",
-        "story": "One of Luminex's 22 wins in 816 games against Obsidian v16.0 (3746 on CCRL Blitz): "
-                 "22 wins, 439 draws, 355 losses. For thirty moves both engines scored the game within 0.9 of level. "
-                 "From move 33 Luminex scored itself ahead, up to +4.0, while Obsidian scored itself at worst -1.4. "
-                 "Then 47.Qxe6 took a pawn and Obsidian scored itself +2.4. Luminex gave its queen on h3 and "
-                 "announced mate in three. It came on move 49.",
+        "opponent": "Stockfish 19",
+        "test": 557,
+        "games": 812, "wins": 2, "draws": 450, "losses": 360,
+        "title": "A knight on d5, and the long diagonal",
+        "opening": "a two-move book opening (d4 and f3 against ...d6 and ...e6)",
+        "story": "One of Luminex's 2 wins in 812 games against Stockfish 19, rated 3792 on CCRL Blitz: "
+                 "2 wins, 450 draws, 360 losses. For twenty moves both engines scored the game within 0.61 of level. "
+                 "Then 21.Nxd5 took a pawn and left the knight to be taken, and Luminex's score jumped from -0.01 "
+                 "to +5.77. Stockfish 19 took the knight and scored itself +0.88, and one move later -2.01. "
+                 "With its queen behind the bishop on the long diagonal, Luminex took the pawn on g7 and the rook "
+                 "on f8. Later it gave its rook on e6 for a pawn and the bishop on f6, and its b-pawn queened on "
+                 "move 51. Mate came on move 63.",
         "moments": {
-            50: "28.Nxf7: Obsidian gives a knight for the pawn on f7 and scores itself -0.2. "
-                "Luminex takes, and scores itself +0.6.",
-            61: "33...Bxc5: the material is level again. Luminex scores itself +1.1, Obsidian -0.4.",
-            63: "34...gxf6: a pawn more. Luminex +1.4, Obsidian -0.5.",
-            69: "37...Rc4: Luminex +2.1. Obsidian still scores itself -0.4.",
-            83: "44...Rc4: Luminex scores itself +4.0. Obsidian's reply scores -1.2.",
-            88: "47.Qxe6: Obsidian's queen takes the pawn back, and Obsidian scores itself +2.4.",
-            89: "47...Qxh3+: Luminex gives its queen and announces mate in three.",
-            90: "48.gxh3: Obsidian takes the queen, and sees the mate.",
-            93: "49...R8g2#: checkmate, by the two rooks.",
+            36: "21.Nxd5: the knight takes the pawn on d5, where it can be taken. "
+                "Luminex's score jumps from -0.01 to +5.77.",
+            37: "21...Nxd5: Stockfish 19 takes the knight and scores itself +0.88.",
+            39: "22...Qxd5: Black is a piece up for a pawn, and Stockfish 19 now scores itself -2.01.",
+            40: "23.Qc3: the queen comes behind the bishop on the long diagonal, aimed at g7 and the king "
+                "on h8. Luminex +4.60.",
+            45: "25...Qxf8: the bishop has taken the pawn on g7 and the rook on f8, so Luminex has a rook "
+                "and two pawns for two bishops. Luminex +5.71, Stockfish 19 -2.13.",
+            60: "33.Rxe6: the rook takes the pawn on e6 and is lost, but the queen's checks that follow "
+                "take the bishop on f6. Luminex +7.66.",
+            69: "37...Kxg8: the queens are off, and five pawns face a bishop and a pawn. "
+                "Luminex +10.81, Stockfish 19 -5.67.",
+            96: "51.b8=Q: a new queen. Luminex +15.53, Stockfish 19 -7.53.",
+            106: "56.Qg7+: the check wins the bishop on g4, and Luminex scores the ending a known win.",
+            120: "63.Qe7#: checkmate.",
         },
     },
     {
         "id": 1,
-        "opponent": "PlentyChess b-v8.0.0",
-        "test": 322,
-        "games": 808, "wins": 10, "draws": 416, "losses": 382,
-        "title": "A rook on e4, then a queen against a rook",
-        "opening": "a two-move book opening (Nc3 and f3 against ...e6 and ...Bc5)",
-        "story": "One of Luminex's 10 wins in 808 games against PlentyChess b-v8.0.0, the highest rated engine of "
-                 "the gauntlet (3773 on CCRL Blitz): 10 wins, 416 draws, 382 losses. From move 16 Luminex scored itself "
-                 "about a pawn ahead. At 28...Bh5 its score jumped to +4.5, while PlentyChess scored itself -1.0. "
-                 "Luminex gave a rook for the bishop on e4, took a rook back on g2, and gave its last rook to queen "
-                 "the f-pawn on move 65. PlentyChess saw the mate on move 108, and it came on move 121.",
+        "opponent": "Stockfish 19",
+        "test": 557,
+        "games": 812, "wins": 2, "draws": 450, "losses": 360,
+        "title": "Two passed pawns against a bishop",
+        "opening": "a two-move book opening (b3 and f3 against ...b5 and ...Nh6)",
+        "story": "Luminex's other win of the 812 games against Stockfish 19. Luminex scored itself ahead from "
+                 "its first move to its last, and Stockfish 19 scored itself behind at every move, at best -0.32. "
+                 "With the material level and the queens off, Luminex scored itself +3.47 and Stockfish 19 -1.19. "
+                 "Then 36.c4 broke through. Luminex's score went from +4.29 to +8.74, the rooks came off, and the "
+                 "c- and d-pawns ran on to c6 and d6. The knight took on a6 with check, the d-pawn queened, and "
+                 "mate came on move 53.",
         "moments": {
-            27: "16...Bg6: Luminex scores itself +1.1. PlentyChess scores itself -0.2.",
-            51: "28...Bh5: Luminex's score jumps from +1.7 to +4.5. PlentyChess's reply scores -1.8 for itself.",
-            57: "31...Rxe4: Luminex gives a rook for the bishop on e4 and scores itself +3.7. "
-                "PlentyChess takes back, at -1.9.",
-            65: "35...Bxg2+: the bishop takes a rook on g2. After 36.Qxg2 the material is level again. "
-                "Luminex +4.6, PlentyChess -1.9.",
-            75: "40...cxd5: the queens are off, leaving a rook ending with a pawn more. Luminex +5.8, PlentyChess -1.9.",
-            125: "65...f1=Q: Luminex let its rook go to queen the pawn, a queen against a rook. "
-                 "Luminex +11.6, PlentyChess -4.1.",
-            209: "107...Qe7+: Luminex scores the ending a known win. PlentyChess's reply sees mate in 22.",
-            223: "114...Kxb7: the king takes the rook. Mate in 10.",
-            237: "121...Qe7#: checkmate.",
+            24: "15.exd5: Luminex has taken the pawns on c4 and d5. Luminex +1.10, Stockfish 19 -0.97.",
+            43: "24...Qxc4: the material is level. Luminex scores itself +2.98, Stockfish 19 -1.03.",
+            51: "28...Bxh2: the queens are off and the material is level again. "
+                "Luminex +3.47, Stockfish 19 -1.19.",
+            66: "36.c4: the pawn break. Luminex's score goes from +4.29 to +8.74. "
+                "Stockfish 19's reply scores -1.88 for itself.",
+            71: "38...Kxc8: the rooks are off. Luminex +12.50, Stockfish 19 -5.57.",
+            74: "40.d6: two passed pawns, on c6 and d6, against the bishop. Luminex +13.40.",
+            86: "46.Nc5: Luminex scores the ending a known win.",
+            88: "47.Nxa6+: Luminex announces mate in seven.",
+            94: "50.d8=Q: the d-pawn queens. Mate in four.",
+            100: "53.Qa6#: checkmate.",
         },
     },
 ]
-
-
-def book_line(start_fen):
-    """A sequence of plies from the initial array to a book position (any legal order reaches it)."""
-    want = chess.Board(start_fen)
-    depth = (want.fullmove_number - 1) * 2 + (0 if want.turn == chess.WHITE else 1)
-    if depth > 4:
-        return None
-
-    def search(board, line):
-        if len(line) == depth:
-            return line if board.board_fen() == want.board_fen() else None
-        for move in board.legal_moves:
-            san = board.san(move)
-            board.push(move)
-            found = search(board, line + [(move.uci(), san)])
-            board.pop()
-            if found:
-                return found
-        return None
-
-    return search(chess.Board(), [])
 
 
 def main():
     out_json, out_pgn, paths = sys.argv[1], sys.argv[2], sys.argv[3:]
     games = select_games.load(paths)
     out = []
-    for n, spec in enumerate(SHOWCASE):
+    for spec in SHOWCASE:
         game = games[spec["id"]]
         g = select_games.export(game, spec["id"])
         lum_white = g["white"] == "Luminex"
@@ -156,11 +140,6 @@ def main():
         })
         for k, text in spec["moments"].items():
             print(f"  game {spec['id']} ply {k}: {plies[k]['san']:>8}, {text[:60]}")
-        if n == 0:
-            line = book_line(g["startFen"])
-            if line:
-                print('  home page: data-book="%s" data-book-san="%s"'
-                      % (" ".join(u for u, _ in line), " ".join(s for _, s in line)))
     with open(out_json, "w", encoding="utf-8") as fh:
         json.dump(out, fh, separators=(",", ":"), ensure_ascii=False)
 

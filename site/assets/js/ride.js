@@ -38,7 +38,7 @@
   var PLY = +(sec.getAttribute("data-ply") || 14);      // the position the ride starts from
 
   var pal = null, col = {};
-  var game = null, positions = [], thumbs = null, TH = 96;
+  var games = [], game = null, positions = [], thumbs = null, TH = 96;
   var fields = [], hero = null, gold = null, grid = { w: 0, h: 0, cols: 4 };
   var wall = null, wallRuns = null, wallBox = null, wallFor = 0;
   var view = { w: 0, h: 0, dpr: 1, R: null, portrait: false };
@@ -482,6 +482,15 @@
     return "";
   }
   function lastBy(who, k) { for (var i = k; i >= 0; i--) if (game.plies[i].by === who) return game.plies[i]; return game.plies[0]; }
+  // the game on the games page that a win of the ride's match stands for: its first win is the ride's
+  // game, its next wins the next games from the same match, in their order there. -1 for any other cell
+  function shownGame(field, cell) {
+    var j = field === hero ? hero.by[C.WIN].indexOf(cell) : -1;
+    for (var i = 0; j >= 0 && i < games.length; i++) {
+      if (games[i].match && games[i].match.test === hero.test && j-- === 0) return i;
+    }
+    return -1;
+  }
   function pick() {
     var prev = hover, st = Math.round(u), cam = render.cam;
     hover = null;
@@ -528,7 +537,8 @@
         var p = game.plies[hover.k], who = p.by === "l" ? "Luminex" : (game.white === "Luminex" ? game.black : game.white);
         text = moveLabel(hover.k) + ": " + who + " " + ownScore(p) + (p.depth ? ", depth " + p.depth : "");
       } else if (hover.kind === "cell") {
-        text = hover.value === C.WIN ? "The win: " + game.title : hover.value === C.DRAW ? "A draw" : "A loss";
+        var shown = shownGame(hover.field, hover.cell);
+        text = shown >= 0 ? "The win: " + games[shown].title : hover.value === C.WIN ? "A win" : hover.value === C.DRAW ? "A draw" : "A loss";
       } else if (hover.kind === "field") {
         var fd = hover.field;
         text = fd.name + " (" + fd.rating + "): " + fd.w + (fd.w === 1 ? " win, " : " wins, ") + fd.d + " draws, " + fd.l + " losses";
@@ -611,7 +621,8 @@
   var settled = Lux.wait ? Lux.wait() : function () {};
   Promise.all([json(sec.getAttribute("data-src")), json(sec.getAttribute("data-gauntlet")), json(sec.getAttribute("data-wall"))])
     .then(function (got) {
-      game = got[0][0];
+      games = got[0];
+      game = games[0];
       positions = game.plies.map(function (p) { return parseFen(p.fen); });
       PLY = clamp(PLY, 0, positions.length - 1);
       wallRuns = got[2].runs;
@@ -653,7 +664,10 @@
     canvas.addEventListener("click", function () {
       var href = hover && hover.kind === "run" ? C.runHref(hover.run, !!hover.run.e) : null;
       if (href) window.location.href = href;
-      else if (hover && hover.kind === "cell" && hover.value === C.WIN) window.location.href = "/games/";
+      else if (hover && hover.kind === "cell" && hover.value === C.WIN) {
+        var shown = shownGame(hover.field, hover.cell);
+        window.location.href = "/games/" + (shown > 0 ? "#" + (shown + 1) : "");
+      }
     });
     steps.forEach(function (b, i) {
       b.addEventListener("click", function () {

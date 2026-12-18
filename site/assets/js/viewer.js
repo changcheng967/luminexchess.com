@@ -59,7 +59,7 @@
     boardEl.addEventListener("pointerleave", function () { light(-1); });
   }
 
-  /* ---------- the whole match, as cells: this game is the lit one ---------- */
+  /* ---------- the whole match, as cells: this game is one of the lit ones ---------- */
   var fieldEl = root.querySelector("[data-v='field']");
   var themeWatch = null;
   function drawField(m) {
@@ -412,11 +412,12 @@
     load(want >= 1 && want <= games.length ? want - 1 : 0);
   }
 
-  /* ---------- the hero: every game of both matches, their wins lit ----------
+  /* ---------- the hero: every game of the matches the games come from, their wins lit ----------
      One square a game, in boards of eight by eight, dark and light like a real board: dark for a loss,
      half lit for a draw, lit for a win. The order inside a match is the seeded scatter every field of
      cells uses (the bench keeps counts, not an order), the same picture as the field beside each game.
-     The first win of each match stands for the game shown, and is a button that opens it. */
+     A match is drawn once however many of its games are shown. Its first win stands for the first
+     game shown from it, its next win for the next, and each is a button that opens its game. */
   function heroField() {
     var box = document.querySelector("[data-gfield]");
     if (!box) return;
@@ -425,33 +426,42 @@
     var hold = box.querySelector(".gf-hold");          // the space held for the fields until now
     if (hold) box.removeChild(hold);
     box.hidden = false;
+    var matches = [], byTest = {};
+    games.forEach(function (g, i) {
+      var t = g.match.test;
+      if (!byTest[t]) { byTest[t] = { m: g.match, shown: [] }; matches.push(byTest[t]); }
+      byTest[t].shown.push(i);
+    });
     box.setAttribute("role", "group");
-    box.setAttribute("aria-label", "Every game of both matches, one square a game. A win of each, the game shown below, is a button");
-    var parts = games.map(function (g, i) {
-      var m = g.match, opp = g.white === "Luminex" ? g.black : g.white;
+    box.setAttribute("aria-label", (matches.length === 1 ? "Every game of the match" : "Every game of the " + matches.length + " matches") +
+                                   ", one square a game. Each game shown below is a button on its own square");
+    var parts = matches.map(function (o) {
+      var m = o.m, g0 = games[o.shown[0]], opp = g0.white === "Luminex" ? g0.black : g0.white;
       var wrap = el("div", "gf-match"), frame = el("div", "gf-frame"), cv = el("canvas", "gf-canvas");
       cv.setAttribute("aria-hidden", "true");
       frame.appendChild(cv);
-      var cells = C.scatter({ id: m.test, k: "g", w: m.wins, d: m.draws, l: m.losses });
-      var win = -1;
-      for (var k = 0; k < cells.length; k++) if (cells[k] === C.WIN) { win = k; break; }
-      var btn = el("button", "gf-win");
-      btn.type = "button";
-      btn.setAttribute("aria-label", "Open the win against " + opp + ": " + g.title);
-      btn.appendChild(el("span", "gf-dot"));
-      btn.appendChild(el("span", "gf-win-tip", g.title));
-      btn.addEventListener("click", function () {
-        if (i !== gi || !game) load(i);
-        root.scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "start" });
+      var cells = C.scatter({ id: m.test, k: "g", w: m.wins, d: m.draws, l: m.losses }), wins = [];
+      for (var k = 0; k < cells.length; k++) if (cells[k] === C.WIN) wins.push(k);
+      var marks = o.shown.map(function (i, j) {
+        var g = games[i], btn = el("button", "gf-win");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Open the win against " + opp + ": " + g.title);
+        btn.appendChild(el("span", "gf-dot"));
+        btn.appendChild(el("span", "gf-win-tip", g.title));
+        btn.addEventListener("click", function () {
+          if (i !== gi || !game) load(i);
+          root.scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "start" });
+        });
+        frame.appendChild(btn);
+        return { btn: btn, win: j < wins.length ? wins[j] : -1 };
       });
-      frame.appendChild(btn);
       var cap = el("p", "gf-cap");
       cap.appendChild(el("b", "", opp));
       cap.appendChild(el("span", "", m.games.toLocaleString("en-US") + " games: " + m.wins + (m.wins === 1 ? " win, " : " wins, ") +
                                      m.draws + " draws, " + m.losses + " losses"));
       wrap.appendChild(frame); wrap.appendChild(cap);
       box.appendChild(wrap);
-      return { cv: cv, btn: btn, cells: cells, win: win, frame: frame };
+      return { cv: cv, marks: marks, cells: cells, frame: frame };
     });
     var hint = el("p", "try gf-try");
     hint.setAttribute("aria-hidden", "true");
@@ -459,7 +469,8 @@
       .forEach(function (h) { hint.appendChild(el("span", h[0], h[1])); });
     box.appendChild(hint);
 
-    var B = 8, PER = 7, t0 = 0, raf = 0;
+    // boards a row: one match alone takes five, a squarer block in the space two fields of seven would fill
+    var B = 8, PER = parts.length > 1 ? 7 : 5, t0 = 0, raf = 0;
     function layout(n, w) {
       var boards = Math.ceil(n / 64), per = Math.min(PER, boards), rows = Math.ceil(boards / per);
       var cs = Math.max(3, Math.floor((w / (per * B + per - 1)) * 4) / 4);
@@ -475,24 +486,30 @@
         p.L = L;
         p.cv.width = Math.round(L.w * dpr); p.cv.height = Math.round(L.h * dpr);
         p.cv.style.setProperty("--w", L.w + "px"); p.cv.style.setProperty("--h", L.h + "px");
-        var at = xy(p.win, L);
-        p.btn.style.setProperty("--x", at[0] + "px"); p.btn.style.setProperty("--y", at[1] + "px"); p.btn.style.setProperty("--s", L.cs + "px");
-        // in the top half of its field the game's name opens below the square, so it never covers the field above,
-        // and it shifts sideways to stay inside the field (a square near an edge would push it off a phone's screen)
-        p.btn.classList.toggle("tip-below", at[1] < L.h / 2);
-        var tipEl = p.btn.querySelector(".gf-win-tip"), fw = p.frame.clientWidth;
-        if (tipEl && fw) {
-          var tw = Math.min(tipEl.offsetWidth, fw), left = at[0] + L.cs / 2 - tw / 2;
-          p.btn.style.setProperty("--tx", Math.round(left < 0 ? -left : left + tw > fw ? fw - left - tw : 0) + "px");
-        }
+        var fw = p.frame.clientWidth;
+        p.marks.forEach(function (mk) {
+          mk.btn.hidden = mk.win < 0;
+          if (mk.win < 0) return;
+          var at = xy(mk.win, L);
+          mk.btn.style.setProperty("--x", at[0] + "px"); mk.btn.style.setProperty("--y", at[1] + "px"); mk.btn.style.setProperty("--s", L.cs + "px");
+          // in the top half of its field the game's name opens below the square, so it never covers the field above,
+          // and it shifts sideways to stay inside the field (a square near an edge would push it off a phone's screen)
+          mk.btn.classList.toggle("tip-below", at[1] < L.h / 2);
+          var tipEl = mk.btn.querySelector(".gf-win-tip");
+          if (tipEl && fw) {
+            var tw = Math.min(tipEl.offsetWidth, fw), left = at[0] + L.cs / 2 - tw / 2;
+            mk.btn.style.setProperty("--tx", Math.round(left < 0 ? -left : left + tw > fw ? fw - left - tw : 0) + "px");
+          }
+        });
       }
-      var c = p.cv.getContext("2d"), pal = C.palette(box), gap = Math.max(0.5, L.cs * 0.12);
+      var c = p.cv.getContext("2d"), pal = C.palette(box), gap = Math.max(0.5, L.cs * 0.12), own = {};
+      p.marks.forEach(function (mk) { own[mk.win] = true; });
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.clearRect(0, 0, L.w, L.h);
       var n = Math.min(p.cells.length, upTo);
       for (var k = 0; k < n; k++) {
         var v = p.cells[k], q = xy(k, L);
-        c.fillStyle = (q[2] ? pal.alt : pal.css)[k === p.win ? C.DRAW : v];   // the game's own square is the button's to light
+        c.fillStyle = (q[2] ? pal.alt : pal.css)[own[k] ? C.DRAW : v];   // a game's own square is its button's to light
         c.fillRect(q[0] + gap / 2, q[1] + gap / 2, L.cs - gap, L.cs - gap);
       }
     }

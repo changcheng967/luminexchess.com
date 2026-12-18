@@ -1,6 +1,8 @@
 """Turn record.py's raw lines into the site's think.json.
 
 usage: python -I make_think.py POSITIONS_JSON RAW_JSON GAMES_JSON OUT_JSON
+GAMES_JSON is the games.json the positions come from: v6.7.0's two wins in gauntlet 8 that the games
+page showed until 18 December 2026 (git show 978ca16:site/assets/data/games.json).
 Each info line keeps the engine's numbers. Its time is nodes / nps (the lines carry no time field), which
 puts the last line at the search's own end. The line of play is turned into moves as a reader writes them.
 """

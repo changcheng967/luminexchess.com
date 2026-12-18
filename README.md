@@ -12,8 +12,8 @@ is on screen (the card carries a copy of everything it shows, taken at the last 
 
 | Address | File | What it holds |
 |---|---|---|
-| `/` | `site/index.html` | The ride (a real position pulled back to every game the bench has played), the strength (the newest gauntlet, the release against the one before it, the Computer Chess Index, and the bot luminexbot live on Lichess), the method, three scenes from inside the engine, the chronicle with the rating chart, downloads |
-| `/games/` | `site/games/index.html` | The game viewer: two of v6.7.0's wins in gauntlet 8, against Obsidian v16.0 and PlentyChess b-v8.0.0, with both engines' scores |
+| `/` | `site/index.html` | The ride (a real position pulled back to every game the bench has played), the strength (the newest gauntlet, the release against the one before it, the independent lists CCRL 40/15 and the Computer Chess Index, and the bot luminexbot live on Lichess), the method, three scenes from inside the engine, the chronicle with the rating chart, downloads |
+| `/games/` | `site/games/index.html` | The game viewer: Luminex's two wins against Stockfish 19 in gauntlet 11, with both engines' scores |
 | `/tests/` | `site/tests/index.html` | The record of every SPRT, and what is not in it |
 | `/engine/` | `site/engine/index.html` | A search growing in light behind the title, real searches replayed live, the six parts (each a moving glyph), the search explained step by step, speed, the clock with a simulator of the engine's own time manager, the network with its inputs and V5's relations lit on a board and its generations, and training, its runs drawn as a lineage |
 | `/download/` | `site/download/index.html` | Every build of the release, the development build, how to run and build it, questions |
@@ -121,15 +121,17 @@ a range "2 to 4" and a negative number "-1.4".
 ## Tools
 
 - `tools/think_record.py ENGINE tools/think_positions.json raw.json` records the engine
-  thinking on the showcase positions (`go movetime 10000`, one thread, Hash 64, every line kept),
-  and `tools/think_json.py tools/think_positions.json raw.json site/assets/data/games.json
+  thinking on the replay positions (`go movetime 10000`, one thread, Hash 64, every line kept),
+  and `tools/think_json.py tools/think_positions.json raw.json GAMES.json
   site/assets/data/think.json` turns that into the engine page's replays: the engine's own lines,
   each line's time as nodes / nps (the lines carry none), the moves in notation by python-chess,
   and the search's real end. The stories under each replay are in `think_json.py` and are checked
   against the recording by hand. Record with the release's own binary (its network inside), on
   the test box rather than this laptop, and name the machine in `about` and in the engine page's
   lede. The replays since 28 November 2026 are v6.7.0's Linux build on one thread of mscope's
-  Xeon Platinum 8269CY. The positions come from the games in `games.json`, and the board turns to
+  Xeon Platinum 8269CY. The positions come from v6.7.0's two wins in gauntlet 8 that the games page
+  showed until 18 December 2026, so `GAMES.json` is the `games.json` of that time
+  (`git show 978ca16:site/assets/data/games.json`), and the board turns to
   the side the engine is thinking for. The opening's tree (`tree.js`) reads the first search, and the download
   page's terminal (`term.js`) replays each search as a session, from the `position` command the
   recording sent to the `bestmove` (with its `ponder`) the engine answered.
@@ -165,11 +167,12 @@ a range "2 to 4" and a negative number "-1.4".
   default (`--via ""` fetches from this machine). The count of games is the bench's own
   (its Users page), which includes games of workloads deleted later, where the sum over the
   listed workloads does not.
-  The home page's ride does not read `gauntlet.json`: it zooms out from a game of gauntlet 8 to
-  that gauntlet's eleven matches, so it draws `site/assets/data/gauntlet-8.json`, a copy kept as
+  The home page's ride does not read `gauntlet.json`: it zooms out from a game of gauntlet 11 to
+  that gauntlet's twelve matches, so it draws `site/assets/data/gauntlet-11.json`, a copy kept as
   it was. A new gauntlet changes the strength figure, the footnote and every `@g` value, not the
   ride. New showcase games change the ride too (its first game, `data-ply`, `data-test`, the
-  copy of their gauntlet and the five scales' words). Before writing a new gauntlet, drop `previous` from the file if the figure should not set
+  copy of their gauntlet and the five scales' words), and the games page's hero holds the
+  place of their fields in `pages.css` (`.gf-hold`). Before writing a new gauntlet, drop `previous` from the file if the figure should not set
   the older rating beside the new one (it did not on 19 November).
 - `tools/serve.py site 8137` serves the site locally with the headers from `site/_headers`.
 - `tools/logo_assets.py ../Luminex/luminex.jpg site` draws the marks, icons, favicon, the
@@ -188,10 +191,10 @@ a range "2 to 4" and a negative number "-1.4".
   a time. Then run `tools/stamp.py`.
 - `tools/select_games.py` and `tools/export_games.py` choose and write the two games in
   `site/assets/data/` (`games.json` and the PGN), and their docstrings name the archive the
-  current games come from. Since 28 November 2026 they are two of v6.7.0's wins in gauntlet 8,
-  against Obsidian v16.0 and PlentyChess b-v8.0.0, its two highest rated opponents. The first
-  game is also the home page's ride and the engine page's network inputs, and the replays search
-  positions of both.
+  current games come from. Since 18 December 2026 they are Luminex's two wins against
+  Stockfish 19 in gauntlet 11, the only wins of that match's 812 games. The first game is also
+  the home page's ride and the engine page's network inputs. The replays search positions of
+  the games shown before them, v6.7.0's wins in gauntlet 8.
 
 ## Hosting
 

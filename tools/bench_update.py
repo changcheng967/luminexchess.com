@@ -77,6 +77,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -102,10 +103,20 @@ KINDS = ("sprt", "fixed", "gauntlet", "tune", "datagen")
 HAND_WRITTEN = ("title", "release", "since", "noteEnd")
 
 
+TRIES = 4      # Oracle's sshd turns away a burst of connections now and then, and a dropped one cuts a page short
+
+
 def fetch(url, via):
+    """A page, or "" when every try failed. Through `via` a try counts only when ssh and curl both end
+    with status 0, since a refused connection gives nothing and a dropped one gives part of a page."""
     if via:
         cmd = via.split() + ["curl -sL --max-time 40 '%s'" % url]
-        return subprocess.run(cmd, capture_output=True, timeout=90).stdout.decode("utf-8", "replace")
+        for attempt in range(TRIES):
+            done = subprocess.run(cmd, capture_output=True, timeout=90)
+            if done.returncode == 0:
+                return done.stdout.decode("utf-8", "replace")
+            time.sleep(5 * (attempt + 1))
+        return ""
     with urllib.request.urlopen(url, timeout=40) as r:
         return r.read().decode("utf-8", "replace")
 
@@ -167,19 +178,28 @@ def page_result(page):
 
 
 def fetch_tests(ids, via):
-    """The pages of these tests, keyed by id. Through `via` they come back in one remote call."""
+    """The pages of these tests, keyed by id. Through `via` they come back in one remote call, each
+    page followed by its curl's exit status. A page the call did not bring back whole is read again
+    on its own (fetch tries a few times), and one that never comes is left out."""
     ids = list(ids)
     if not ids:
         return {}
     if not via:
         return {i: fetch("%s/test/%d/" % (BENCH, i), via) for i in ids}
-    remote = "for i in %s; do echo \"@@@PAGE $i\"; curl -sL --max-time 40 %s/test/$i/; echo; done" % (" ".join(str(i) for i in ids), BENCH)
+    remote = ("for i in %s; do echo \"@@@PAGE $i\"; curl -sL --max-time 40 %s/test/$i/; rc=$?; echo; echo \"@@@END $i $rc\"; done"
+              % (" ".join(str(i) for i in ids), BENCH))
     out = subprocess.run(via.split() + [remote], capture_output=True, timeout=900).stdout.decode("utf-8", "replace")
     pages = {}
     for chunk in out.split("@@@PAGE ")[1:]:
         head, _, body = chunk.partition("\n")
-        if head.strip().isdigit():
+        body, end, status = body.rpartition("@@@END ")
+        if head.strip().isdigit() and end and status.split()[:2] == [head.strip(), "0"]:
             pages[int(head.strip())] = body
+    for i in ids:
+        if i not in pages:
+            page = fetch("%s/test/%d/" % (BENCH, i), via)
+            if page:
+                pages[i] = page
     return pages
 
 

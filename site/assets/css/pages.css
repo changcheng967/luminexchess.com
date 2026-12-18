@@ -429,7 +429,8 @@ body:has(.hdr:not(.is-away)) .thead { top: 56px; }      /* step below the header
 .howto-step p { color: var(--muted); }
 .code { position: relative; border-radius: var(--r-m); overflow: hidden; background: #060c18; color: #e6eeff; box-shadow: inset 0 0 0 1px rgba(190, 215, 255, 0.14); }
 .code code { padding: 0; border-radius: 0; background: none; color: inherit; font-size: inherit; }
-.code pre { padding: 24px; overflow-x: auto; font: 400 0.9rem/1.75 var(--mono); }
+/* the first line starts below the Copy button, so a long one (git clone and its address) never runs under it */
+.code pre { padding: 54px 24px 24px; overflow-x: auto; font: 400 0.9rem/1.75 var(--mono); }
 .copy { position: absolute; right: 12px; top: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 0.78rem; color: #a9a59c; background: rgba(243, 240, 233, 0.08); transition: color 0.15s var(--ease), background-color 0.15s var(--ease), transform 0.15s var(--ease); }
 .copy:hover { color: #f3f0e9; background: rgba(243, 240, 233, 0.15); }
 .copy:active { transform: scale(0.97); }
@@ -509,7 +510,9 @@ html:not(.js) .wall-fig .wall-key { display: none; }
 .tails-wrap { display: grid; gap: 8px; }
 .tails-cap { font-size: 0.72rem; color: var(--faint); }
 .tails { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
-.tails li { display: grid; place-items: center; height: 34px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); font: 500 0.64rem/1 var(--mono); color: var(--faint); transition: background-color 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+/* a band's first and last count stacked, so no label breaks inside a cell a few characters wide. The "to"
+   between them is there for screen readers */
+.tails li { display: grid; align-content: center; justify-items: center; row-gap: 4px; height: 42px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); font: 500 0.66rem/1 var(--mono); color: var(--faint); transition: background-color 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s var(--ease); }
 .tails li.is-on { background: rgba(var(--lumen-rgb), 0.16); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(var(--lumen-rgb), 0.7), 0 0 22px -8px rgba(var(--lumen-rgb), 0.85); }
 .inputs-stats { font-size: 0.8rem; color: var(--accent); }
 @media (max-width: 860px) {
@@ -607,6 +610,12 @@ html:not(.js) .wall-fig .wall-key { display: none; }
 .ti.is-now i { background: var(--lumen); box-shadow: 0 0 18px -2px rgba(var(--lumen-rgb), 0.9); }
 .ti-d { margin-top: 4px; font: 500 0.6rem/1 var(--mono); color: var(--faint); text-align: center; }
 .ti.is-now .ti-d { color: var(--accent); }
+/* on a phone the bars are about ten pixels wide and two-digit depths run into each other: every fifth is named */
+.think-iters { container-type: inline-size; }
+@container (max-width: 540px) {
+  .think-iters .ti-d { visibility: hidden; }
+  .think-iters li:first-child .ti-d, .think-iters li:nth-child(5n) .ti-d { visibility: visible; }
+}
 .think-uci { min-height: 4.6em; margin: 0; padding: 10px 12px; overflow: hidden; border-radius: 6px; background: rgba(var(--lumen-rgb), 0.06); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.7rem; line-height: 1.55; color: var(--ink-2); white-space: pre; text-overflow: ellipsis; }
 .think-cap { max-width: 92ch; font-size: 0.9rem; line-height: 1.55; color: var(--ink-2); }
 /* the line it expects, as arrows: its own moves in light, the replies in amber, fading along the line */
@@ -724,12 +733,16 @@ html:not(.js) .wall-fig .wall-key { display: none; }
 .gphero > .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: end; gap: clamp(32px, 5vw, 80px); }
 .gphero-text { display: grid; gap: clamp(16px, 2.2vw, 28px); justify-items: start; }
 .gfield { display: grid; gap: 22px; width: 100%; }
-/* until viewer.js draws the two fields, this holds their place, so the game viewer below does not jump down
-   (a layout shift of 0.34 to 0.40 below 1024px): two canvases 17 cells high by 62 wide (thirteen boards of 64
-   games, seven to a row), plus their captions and the hint. Without scripts there is no field. */
+/* until viewer.js draws the field, this holds its place, so the game viewer below does not jump down
+   (a layout shift of 0.34 to 0.40 below 1024px): one canvas 26 cells high by 44 wide (thirteen boards of 64
+   games, five to a row, both games being from one match), plus its caption and the hint, which wrap
+   onto more lines in steps as a phone narrows (measured at 340 to 500 px). Without scripts there is
+   no field. */
 html:not(.js) .gfield { display: none; }
-.gf-hold { width: 100%; aspect-ratio: 62 / 34; box-sizing: content-box; padding-bottom: 118px; }
-@media (max-width: 480px) { .gf-hold { padding-bottom: 180px; } }
+.gf-hold { width: 100%; aspect-ratio: 44 / 26; box-sizing: content-box; padding-bottom: 68px; }
+@media (max-width: 480px) { .gf-hold { padding-bottom: 88px; } }
+@media (max-width: 440px) { .gf-hold { padding-bottom: 108px; } }
+@media (max-width: 420px) { .gf-hold { padding-bottom: 124px; } }
 .gf-match { display: grid; gap: 10px; }
 .gf-frame { position: relative; width: 100%; }
 .gf-canvas { display: block; width: var(--w, 100%); height: var(--h, 140px); }

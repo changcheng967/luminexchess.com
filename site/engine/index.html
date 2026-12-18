@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/engine/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=44"></script>
+  <script src="/assets/js/theme.js?v=45"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,16 +23,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=44">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=44">
-  <script src="/assets/js/site.js?v=44" defer></script>
-  <script src="/assets/js/board.js?v=44" defer></script>
-  <script src="/assets/js/cells.js?v=44" defer></script>
-  <script src="/assets/js/inputs.js?v=44" defer></script>
-  <script src="/assets/js/engine.js?v=44" defer></script>
-  <script src="/assets/js/clock.js?v=44" defer></script>
-  <script src="/assets/js/think.js?v=44" defer></script>
-  <script src="/assets/js/tree.js?v=44" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=45">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=45">
+  <script src="/assets/js/site.js?v=45" defer></script>
+  <script src="/assets/js/board.js?v=45" defer></script>
+  <script src="/assets/js/cells.js?v=45" defer></script>
+  <script src="/assets/js/inputs.js?v=45" defer></script>
+  <script src="/assets/js/engine.js?v=45" defer></script>
+  <script src="/assets/js/clock.js?v=45" defer></script>
+  <script src="/assets/js/think.js?v=45" defer></script>
+  <script src="/assets/js/tree.js?v=45" defer></script>
 </head>
 <body class="page-engine">
   <!-- @sprite -->
@@ -444,11 +444,11 @@
         <figure data-rise class="card inputs" data-inputs data-src="/assets/data/games.json" aria-labelledby="inputs-title">
           <figcaption class="fig-head">
             <span class="fig-title" id="inputs-title">Its inputs, lit by the pieces</span>
-            <span class="fig-sub">White's half of the first layer, indexed as the engine indexes it, in the table for the position's phase (V6 holds three, for 26 men or more, 13 to 25 and 12 or fewer): 24,576 inputs in 32 blocks, one for each square White's king can stand on once the board is mirrored to put it on the e to h files, and in each block twelve planes of 64 squares, one for each kind of piece, its own above, the opponent's below. Black's half is the same, seen from Black's side. On the board, the relations V5 added: every piece attacking another, one thread of light each (Luminex's pieces cyan, Obsidian's amber, pawns in contact violet), 55,960 inputs more, of which a position lights a few dozen.</span>
+            <span class="fig-sub">White's half of the first layer, indexed as the engine indexes it, in the table for the position's phase (V6 holds three, for 26 men or more, 13 to 25 and 12 or fewer): 24,576 inputs in 32 blocks, one for each square White's king can stand on once the board is mirrored to put it on the e to h files, and in each block twelve planes of 64 squares, one for each kind of piece, its own above, the opponent's below. Black's half is the same, seen from Black's side. On the board, the relations V5 added: every piece attacking another, one thread of light each (Luminex's pieces cyan, Stockfish 19's amber, pawns in contact violet), 55,960 inputs more, of which a position lights a few dozen.</span>
           </figcaption>
           <div class="inputs-grid">
             <div class="inputs-left">
-              <div class="board" role="img" aria-label="The position in the game, from move 3 of Obsidian v16.0 against Luminex"></div>
+              <div class="board" role="img" aria-label="The position in the game, from move 3 of Luminex against Stockfish 19"></div>
               <div class="inputs-controls" role="group" aria-label="Move through the game">
                 <button type="button" class="vc" data-in="first" aria-label="Book position"><svg class="icon" aria-hidden="true"><use href="#i-first"/></svg></button>
                 <button type="button" class="vc" data-in="prev" aria-label="Previous move"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
@@ -460,7 +460,7 @@
               <div class="tails-wrap">
                 <p class="tails-cap mono">The tail it reads, by the men on the board</p>
                 <ol class="tails" data-tails aria-label="The eight tails of the network, one for each band of four men on the board">
-                  <li><span>2 to 4</span></li><li><span>5 to 8</span></li><li><span>9 to 12</span></li><li><span>13 to 16</span></li><li><span>17 to 20</span></li><li><span>21 to 24</span></li><li><span>25 to 28</span></li><li><span>29 to 32</span></li>
+                  <li><span>2</span><span class="sr-only"> to </span><span>4</span></li><li><span>5</span><span class="sr-only"> to </span><span>8</span></li><li><span>9</span><span class="sr-only"> to </span><span>12</span></li><li><span>13</span><span class="sr-only"> to </span><span>16</span></li><li><span>17</span><span class="sr-only"> to </span><span>20</span></li><li><span>21</span><span class="sr-only"> to </span><span>24</span></li><li><span>25</span><span class="sr-only"> to </span><span>28</span></li><li><span>29</span><span class="sr-only"> to </span><span>32</span></li>
                 </ol>
               </div>
             </div>
@@ -707,7 +707,7 @@
         </div>
       </div>
       <div class="ftr-base">
-        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,694<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->8 December<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
+        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,662<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->16 December<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
         <p>Set in Schibsted Grotesk and Fragment Mono, both under the SIL Open Font License. The pieces and diagrams are drawn for this site.</p>
         <p>© 2025 to 2026 Chang Cheng</p>
       </div>

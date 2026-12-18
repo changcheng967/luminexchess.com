@@ -1,7 +1,8 @@
 /* luminexchess.com: a real search, replayed (the engine page).
 
-   think.json holds searches that main's engine ran on positions from its showcase games, one
-   thread, a fixed time: every info line it printed, in order, with the line of play in moves
+   think.json holds searches that v6.7.0's release build ran on positions from its wins in
+   gauntlet 8 (two of them were the games page's games until 18 December 2026), one thread, a
+   fixed time: every info line it printed, in order, with the line of play in moves
    as a reader writes them. The replay keeps the engine's own clock: an iteration arrives when
    its time arrives, the node count rolls between the engine's own reports, and the line it
    expects lights the board as arrows, its own moves in light, the replies in amber.
