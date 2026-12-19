@@ -1,6 +1,6 @@
 {
  "note": "The SPRT record shown on luminexchess.com. Edit this file, then run: python -I tools/stamp.py site",
- "asOf": "18 December 2026",
+ "asOf": "19 December 2026",
  "leftOff": [
   59,
   348,

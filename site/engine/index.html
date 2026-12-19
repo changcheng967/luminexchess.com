@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/engine/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=45"></script>
+  <script src="/assets/js/theme.js?v=46"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,16 +23,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=45">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=45">
-  <script src="/assets/js/site.js?v=45" defer></script>
-  <script src="/assets/js/board.js?v=45" defer></script>
-  <script src="/assets/js/cells.js?v=45" defer></script>
-  <script src="/assets/js/inputs.js?v=45" defer></script>
-  <script src="/assets/js/engine.js?v=45" defer></script>
-  <script src="/assets/js/clock.js?v=45" defer></script>
-  <script src="/assets/js/think.js?v=45" defer></script>
-  <script src="/assets/js/tree.js?v=45" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=46">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=46">
+  <script src="/assets/js/site.js?v=46" defer></script>
+  <script src="/assets/js/board.js?v=46" defer></script>
+  <script src="/assets/js/cells.js?v=46" defer></script>
+  <script src="/assets/js/inputs.js?v=46" defer></script>
+  <script src="/assets/js/engine.js?v=46" defer></script>
+  <script src="/assets/js/clock.js?v=46" defer></script>
+  <script src="/assets/js/think.js?v=46" defer></script>
+  <script src="/assets/js/tree.js?v=46" defer></script>
 </head>
 <body class="page-engine">
   <!-- @sprite -->
@@ -329,11 +329,11 @@
         <figure data-rise class="card speed">
           <figcaption class="fig-head">
             <span class="fig-title">Speed in test games</span>
-            <span class="fig-sub">Nodes per second on one thread of an Intel Xeon Platinum 8562Y+, the test workers of 19 November, in the games of test 174 at 10+0.1, with V5's first network</span>
+            <span class="fig-sub">Nodes per second on one thread of an AMD EPYC 9655P, one of the test workers, in its 66 games of gauntlet 12 at 10+0.1, by main of 18 December, every node counted once</span>
           </figcaption>
-          <p class="speed-fig num">1.30<span class="totals-u">million</span></p>
+          <p class="speed-fig num">1.74<span class="totals-u">million</span></p>
           <p class="speed-live" data-live hidden><span class="speed-live-n num" data-live-nodes>0</span><span class="speed-live-t">nodes at that pace since you opened this page</span></p>
-          <p class="note">gen768t_01q, the first V5 network, on four Xeon workers that build it with clang 23: 1.20, 1.32, 1.33 and 1.35 million by worker (<a href="https://bench.luminexchess.com/test/174/">test 174</a>). The same games' gen768s_03q side ran at 1.65 million: the relation inputs cost about a fifth of the speed, and the network more than makes up for it, +73.37 +- 14.20 Elo. gen768t_02q kept pace with it in the games of <a href="https://bench.luminexchess.com/test/176/">test 176</a>. gen768t_03q, 04q and 05q have the same shape and size, and gen768u_01q, with its piece-square table three times over, runs at about 98% of their speed (<a href="https://github.com/changcheng967/Luminex/pull/152">#152</a>). The test workers are AMD EPYC 7702s now, whose cores are slower: v6.7.0 searched 0.98 million nodes a second on them in the 8,876 games of <a href="https://bench.luminexchess.com/gauntlet/8/">gauntlet 8</a>.</p>
+          <p class="note">On the other test workers, AMD EPYC 7702s with older and slower cores, the same build searched 0.87 million nodes a second in 9,626 games of <a href="https://bench.luminexchess.com/gauntlet/12/">gauntlet 12</a>. Until 29 November the engine counted each node at the search's horizon twice (<a href="https://github.com/changcheng967/Luminex/pull/157">#157</a>), so earlier figures read high. v6.7.0's 0.98 million on the EPYC 7702s in the games of <a href="https://bench.luminexchess.com/gauntlet/8/">gauntlet 8</a> was about 0.77 million nodes searched. Counted that way, the first V5 network, gen768t_01q, ran at 1.30 million on the Xeon workers of 19 November, and gen768s_03q at 1.65 million in the same games (<a href="https://bench.luminexchess.com/test/174/">test 174</a>). The relation inputs cost about a fifth of the speed, and the network more than made up for it, +73.37 +- 14.20 Elo. gen768u_01q, with its piece-square table three times over, runs at about 98% of the speed of the V5 networks (<a href="https://github.com/changcheng967/Luminex/pull/152">#152</a>).</p>
         </figure>
       </div>
     </section>
@@ -707,7 +707,7 @@
         </div>
       </div>
       <div class="ftr-base">
-        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,662<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->16 December<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
+        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,692<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->18 December<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
         <p>Set in Schibsted Grotesk and Fragment Mono, both under the SIL Open Font License. The pieces and diagrams are drawn for this site.</p>
         <p>© 2025 to 2026 Chang Cheng</p>
       </div>

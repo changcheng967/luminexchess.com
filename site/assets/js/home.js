@@ -276,7 +276,7 @@
   (function speedCount() {
     var num = $(".speed-num");
     if (!num || !motion) return;
-    var rate = parseFloat(num.textContent) * 1e6;          // "1.30 million" a second
+    var rate = parseFloat(num.textContent) * 1e6;          // the card's figure, "1.74 million" a second
     if (!(rate > 0)) return;
     var line = el("p", "speed-tick mono");
     line.setAttribute("aria-hidden", "true");

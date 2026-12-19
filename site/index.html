@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=45"></script>
+  <script src="/assets/js/theme.js?v=46"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -26,15 +26,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=45">
-  <link rel="stylesheet" href="/assets/css/home.css?v=45">
-  <script src="/assets/js/site.js?v=45" defer></script>
-  <script src="/assets/js/cells.js?v=45" defer></script>
-  <script src="/assets/js/ride.js?v=45" defer></script>
-  <script src="/assets/js/knight.js?v=45" defer></script>
-  <script src="/assets/js/home.js?v=45" defer></script>
-  <script src="/assets/js/board.js?v=45" defer></script>
-  <script src="/assets/js/lichess.js?v=45" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=46">
+  <link rel="stylesheet" href="/assets/css/home.css?v=46">
+  <script src="/assets/js/site.js?v=46" defer></script>
+  <script src="/assets/js/cells.js?v=46" defer></script>
+  <script src="/assets/js/ride.js?v=46" defer></script>
+  <script src="/assets/js/knight.js?v=46" defer></script>
+  <script src="/assets/js/home.js?v=46" defer></script>
+  <script src="/assets/js/board.js?v=46" defer></script>
+  <script src="/assets/js/lichess.js?v=46" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -133,8 +133,8 @@
     <!-- the ride: one canvas that pulls back, as the page scrolls, from one position to every game
          the bench has played. The words beside it are the page, and the drawing needs scripts. -->
     <section class="ride" id="top" data-ride
-             data-src="/assets/data/games.json" data-gauntlet="/assets/data/gauntlet-11.json" data-wall="/assets/data/wall.json"
-             data-ply="36" data-test="557" data-at="0" aria-labelledby="hero-title">
+             data-src="/assets/data/games.json" data-gauntlet="/assets/data/gauntlet-12.json" data-wall="/assets/data/wall.json"
+             data-ply="28" data-test="576" data-at="0" aria-labelledby="hero-title">
       <div class="hero" data-hero>
         <div class="wrap">
           <div class="hero-copy">
@@ -160,7 +160,7 @@
               </a>
             </div>
             <dl class="proof">
-            <div><dt>The development build, CCRL Blitz scale<a class="fn-ref" href="#fn-elo" aria-describedby="fn-elo-label">*</a></dt><dd><span class="proof-n" data-odo><!--@g:n-->3708<!--/@g:n--></span><span class="u">+- <!--@g:e-->8<!--/@g:e--></span></dd></div>
+            <div><dt>The development build, CCRL Blitz scale<a class="fn-ref" href="#fn-elo" aria-describedby="fn-elo-label">*</a></dt><dd><span class="proof-n" data-odo><!--@g:n-->3719<!--/@g:n--></span><span class="u">+- <!--@g:e-->5<!--/@g:e--></span></dd></div>
             <div><dt>v6.7.0 over v6.6.0</dt><dd><span class="proof-n" data-odo>+314.92</span><span class="u">+- 14.52</span></dd></div>
             </dl>
           </div>
@@ -176,32 +176,32 @@
               <article class="scale scale-0" data-scale="0">
                 <p class="kicker">One position</p>
                 <h2 class="scale-n"><span class="scale-num">1</span> <span class="scale-unit">position</span></h2>
-                <p class="scale-text">Move 21 of a real game: Luminex against Stockfish 19, on 17 December 2026. Luminex's knight has just taken the pawn on d5, where it can be taken, and Luminex's score has jumped from -0.01 to +5.77. Touch a piece and the squares it attacks light up, the way the engine holds them: as sixty-four bits.</p>
+                <p class="scale-text">Move 17 of a real game: Luminex against Stockfish 19, on 19 December 2026. Luminex's queen has just taken the rook on h8, deep in Black's corner, and for one move both engines score Black better. Touch a piece and the squares it attacks light up, the way the engine holds them: as sixty-four bits.</p>
                 <div class="ride-still" data-still></div>
               </article>
               <article class="scale" data-scale="1">
                 <p class="kicker">One game</p>
-                <h2 class="scale-n"><span class="scale-num" data-count="plies">121</span> <span class="scale-unit">positions</span></h2>
-                <p class="scale-text">Pull back, and that position is one frame of a game. Under every frame is Luminex's own score for it. Stockfish 19 took the knight and scored itself +0.88, and one move later -2.01. Luminex's b-pawn queened on move 51, and mate came on move 63.</p>
+                <h2 class="scale-n"><span class="scale-num" data-count="plies">231</span> <span class="scale-unit">positions</span></h2>
+                <p class="scale-text">Pull back, and that position is one frame of a game. Under every frame is Luminex's own score for it. A move later it went from -0.55 to +1.97, and after sixty moves of a rook against two bishops, mate came on move 118.</p>
                 <a class="link" href="/games/"><span>Replay it move by move</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 <div class="ride-still" data-still></div>
               </article>
               <article class="scale" data-scale="2">
                 <p class="kicker">One match</p>
-                <h2 class="scale-n"><span class="scale-num" data-count="match">812</span> <span class="scale-unit">games</span></h2>
-                <p class="scale-text">That game is one of the two lit cells. Against Stockfish 19, rated 3792 on CCRL Blitz, Luminex won 2 games, drew 450 and lost 360. A lit cell is a win, a dim one a draw, a dark one a loss.</p>
+                <h2 class="scale-n"><span class="scale-num" data-count="match">800</span> <span class="scale-unit">games</span></h2>
+                <p class="scale-text">That game is one of the six lit cells. Against Stockfish 19, rated 3792 on CCRL Blitz, Luminex won 6 games, drew 454 and lost 340. A lit cell is a win, a dim one a draw, a dark one a loss.</p>
                 <div class="ride-still" data-still></div>
               </article>
               <article class="scale" data-scale="3">
                 <p class="kicker">One gauntlet</p>
-                <h2 class="scale-n"><span class="scale-num">9,662</span> <span class="scale-unit">games</span></h2>
-                <p class="scale-text">The gauntlet this game was played in, gauntlet 11: twelve engines that CCRL rates, about 800 games against each. The stronger the opponent, the darker its field.</p>
+                <h2 class="scale-n"><span class="scale-num">9,692</span> <span class="scale-unit">games</span></h2>
+                <p class="scale-text">The gauntlet this game was played in, gauntlet 12: twelve engines that CCRL rates, about 800 games against each. The stronger the opponent, the darker its field.</p>
                 <a class="link" href="#strength"><span>Where it stands today</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 <div class="ride-still" data-still></div>
               </article>
               <article class="scale" data-scale="4">
                 <p class="kicker">Every game</p>
-                <h2 class="scale-n"><span class="scale-num" data-wall-games>4,163,528</span> <span class="scale-unit">games</span></h2>
+                <h2 class="scale-n"><span class="scale-num" data-wall-games>4,263,076</span> <span class="scale-unit">games</span></h2>
                 <p class="scale-text">Every cell is one game the bench has played: each test of a change, each tuning run, each gauntlet, each game the engine played against itself for training data. No change to the engine's play ships until its games can tell a gain from noise.</p>
                 <a class="link" href="/tests/"><span>Every test, with its result</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 <div class="ride-still" data-still></div>
@@ -211,10 +211,10 @@
           <p class="ride-readout" data-readout aria-hidden="true"></p>
           <ol class="ride-steps" aria-label="The five scales of the drawing">
             <li><button type="button" data-go="0"><b>1</b><span>position</span></button></li>
-            <li><button type="button" data-go="1"><b data-count="plies">121</b><span>positions</span></button></li>
-            <li><button type="button" data-go="2"><b data-count="match">812</b><span>games</span></button></li>
-            <li><button type="button" data-go="3"><b>9,662</b><span>games</span></button></li>
-            <li><button type="button" data-go="4"><b data-wall-games>4,163,528</b><span>games</span></button></li>
+            <li><button type="button" data-go="1"><b data-count="plies">231</b><span>positions</span></button></li>
+            <li><button type="button" data-go="2"><b data-count="match">800</b><span>games</span></button></li>
+            <li><button type="button" data-go="3"><b>9,692</b><span>games</span></button></li>
+            <li><button type="button" data-go="4"><b data-wall-games>4,263,076</b><span>games</span></button></li>
           </ol>
         </div>
       </div>
@@ -225,156 +225,156 @@
         <header class="sec-head">
           <p class="kicker"><span class="kicker-n">1.</span> Strength</p>
           <h2 id="strength-title" class="h-l">Where it stands</h2>
-          <p class="lede">The development build, main of <!--@g:day-->16 December<!--/@g:day-->, is rated by a gauntlet: <!--@g:games-->9,662<!--/@g:games--> games against <!--@g:count-->twelve<!--/@g:count--> engines that CCRL rates put it at <!--@g:rating-->3708 +- 8<!--/@g:rating--> on the CCRL Blitz scale. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8, against the same engines but Stockfish 19, and scored +314.92 +- 14.52 Elo against v6.6.0, the release before it.</p>
+          <p class="lede">The development build, main of <!--@g:day-->18 December<!--/@g:day-->, is rated by a gauntlet: <!--@g:games-->9,692<!--/@g:games--> games against <!--@g:count-->twelve<!--/@g:count--> engines that CCRL rates put it at <!--@g:rating-->3719 +- 5<!--/@g:rating--> on the CCRL Blitz scale. Four of those engines are new to it, and every rating was read anew from the lists of 18 December. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8, against eleven engines of its day, and scored +314.92 +- 14.52 Elo against v6.6.0, the release before it.</p>
         </header>
 
         <figure class="card gnt" id="gauntlet" data-gauntlet aria-labelledby="gauntlet-title">
           <!-- @gauntlet -->
             <figcaption class="gnt-head">
               <div class="gnt-score-box">
-                <p class="fact-label" id="gauntlet-title">The development build of 16 December, against twelve engines</p>
-                <p class="gnt-num num"><span data-odo>3708</span><span class="gnt-pm">+- 8</span></p>
+                <p class="fact-label" id="gauntlet-title">The development build of 18 December, against twelve engines</p>
+                <p class="gnt-num num"><span data-odo>3719</span><span class="gnt-pm">+- 5</span></p>
                 <p class="gnt-on">on the CCRL Blitz scale</p>
-                <p class="gnt-also"><span class="num">3575 +- 10</span> on the CCRL 40/15 scale, from the 8,856 games against the eleven opponents that list rates</p>
+                <p class="gnt-also"><span class="num">3582 +- 6</span> on the CCRL 40/15 scale, from the 8,878 games against the eleven opponents that list rates</p>
               </div>
               <div class="gnt-text">
-                <p>Main of 16 December at c8b4ef5, with the gen768u_01q network, played 800 games against each of twelve engines that CCRL rates, at 10+0.1 on one thread: 9,662 games, none lost on time and no crash. The rating is the one at which the points expected against all twelve equal the points scored.</p>
-                <p>The interval is mostly the opponents disagreeing. Taken alone, each implies a rating between 3689 and 3729, where the games by themselves would leave +- 2. More opponents near Luminex would narrow it, but more games would not.</p>
-                <a class="link" href="https://bench.luminexchess.com/gauntlet/11/"><span>Gauntlet 11 on OpenBench</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <p>Main of 18 December at 304be3c, with the gen768u_01q network, played 800 games against each of twelve engines that CCRL rates, at 10+0.1 on one thread: 9,692 games, none lost on time and no crash. The rating is the one at which the points expected against all twelve equal the points scored.</p>
+                <p>The interval is mostly the opponents disagreeing. Taken alone, each implies a rating between 3708 and 3728, where the games by themselves would leave +- 2. More opponents near Luminex would narrow it, but more games would not.</p>
+                <a class="link" href="https://bench.luminexchess.com/gauntlet/12/"><span>Gauntlet 12 on OpenBench</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div>
             </figcaption>
             <p class="legend gnt-legend"><span><i class="k-w"></i>Luminex wins</span><span><i class="k-d"></i>Draws</span><span><i class="k-l"></i>Opponent wins</span><span class="of-plot"><i class="k-dot"></i>The rating one opponent's games imply, with its 95% interval</span><span class="of-plot"><i class="k-band"></i>The fitted rating and its interval</span></p>
-            <div class="gnt-cols" aria-hidden="true"><span>Opponent (CCRL Blitz)</span><span>Results for Luminex</span><span>Score</span><svg class="gnt-axis" viewBox="0 0 200 14" focusable="false"><text x="88.89" y="10" text-anchor="middle">3700</text><text x="200" y="10" text-anchor="middle">3750</text></svg><span>Implies</span></div>
+            <div class="gnt-cols" aria-hidden="true"><span>Opponent (CCRL Blitz)</span><span>Results for Luminex</span><span>Score</span><svg class="gnt-axis" viewBox="0 0 200 14" focusable="false"><text x="33.33" y="10" text-anchor="middle">3700</text><text x="200" y="10" text-anchor="middle">3750</text></svg><span>Implies</span></div>
             <ol class="gnt-rows" aria-label="Results against twelve rated engines, strongest first, with Luminex where its rating puts it">
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/557/">Stockfish 19</a> <span class="gnt-rating num">3792</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/576/">Stockfish 19</a> <span class="gnt-rating num">3792</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 812 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="2" height="10"/><rect class="wdl-d" x="2" width="450" height="10"/><rect class="wdl-l" x="452" width="360" height="10"/></svg>
-                  <span class="gnt-games">+2 =450 -360<span class="gnt-n"> in 812 games</span></span>
+                  <svg class="wdl" viewBox="0 0 800 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="6" height="10"/><rect class="wdl-d" x="6" width="454" height="10"/><rect class="wdl-l" x="460" width="340" height="10"/></svg>
+                  <span class="gnt-games">+6 =454 -340<span class="gnt-n"> in 800 games</span></span>
                 </span>
-                <span class="gnt-score num">28%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="55.56" x2="91.11" y1="10" y2="10"/><circle class="gf-dot" cx="73.33" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3693 <span class="gnt-err">+- 8</span></span>
+                <span class="gnt-score num">29.1%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="36.67" x2="83.33" y1="10" y2="10"/><circle class="gf-dot" cx="60" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3708 <span class="gnt-err">+- 7</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/558/">PlentyChess b-v8.0.0</a> <span class="gnt-rating num">3773</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/577/">PlentyChess b-v8.0.0</a> <span class="gnt-rating num">3773</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 808 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="28" height="10"/><rect class="wdl-d" x="28" width="554" height="10"/><rect class="wdl-l" x="582" width="226" height="10"/></svg>
-                  <span class="gnt-games">+28 =554 -226<span class="gnt-n"> in 808 games</span></span>
+                  <svg class="wdl" viewBox="0 0 812 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="32" height="10"/><rect class="wdl-d" x="32" width="547" height="10"/><rect class="wdl-l" x="579" width="233" height="10"/></svg>
+                  <span class="gnt-games">+32 =547 -233<span class="gnt-n"> in 812 games</span></span>
                 </span>
-                <span class="gnt-score num">37.7%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="120" x2="151.11" y1="10" y2="10"/><circle class="gf-dot" cx="135.56" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3721 <span class="gnt-err">+- 7</span></span>
+                <span class="gnt-score num">37.6%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="93.33" x2="140" y1="10" y2="10"/><circle class="gf-dot" cx="116.67" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3725 <span class="gnt-err">+- 7</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/559/">Obsidian v16.0</a> <span class="gnt-rating num">3746</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/578/">Caissa 2.0</a> <span class="gnt-rating num">3750</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 810 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="31" height="10"/><rect class="wdl-d" x="31" width="571" height="10"/><rect class="wdl-l" x="602" width="208" height="10"/></svg>
-                  <span class="gnt-games">+31 =571 -208<span class="gnt-n"> in 810 games</span></span>
+                  <svg class="wdl" viewBox="0 0 800 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="61" height="10"/><rect class="wdl-d" x="61" width="574" height="10"/><rect class="wdl-l" x="635" width="165" height="10"/></svg>
+                  <span class="gnt-games">+61 =574 -165<span class="gnt-n"> in 800 games</span></span>
                 </span>
-                <span class="gnt-score num">39.1%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="73.33" x2="104.44" y1="10" y2="10"/><circle class="gf-dot" cx="88.89" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3700 <span class="gnt-err">+- 7</span></span>
+                <span class="gnt-score num">43.5%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="96.67" x2="136.67" y1="10" y2="10"/><circle class="gf-dot" cx="116.67" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3725 <span class="gnt-err">+- 6</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/560/">Berserk 14</a> <span class="gnt-rating num">3737</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/579/">Obsidian v16.0</a> <span class="gnt-rating num">3749</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 802 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="53" height="10"/><rect class="wdl-d" x="53" width="537" height="10"/><rect class="wdl-l" x="590" width="212" height="10"/></svg>
-                  <span class="gnt-games">+53 =537 -212<span class="gnt-n"> in 802 games</span></span>
+                  <svg class="wdl" viewBox="0 0 814 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="27" height="10"/><rect class="wdl-d" x="27" width="594" height="10"/><rect class="wdl-l" x="621" width="193" height="10"/></svg>
+                  <span class="gnt-games">+27 =594 -193<span class="gnt-n"> in 814 games</span></span>
                 </span>
-                <span class="gnt-score num">40.1%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="62.22" x2="93.33" y1="10" y2="10"/><circle class="gf-dot" cx="77.78" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3695 <span class="gnt-err">+- 7</span></span>
+                <span class="gnt-score num">39.8%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="46.67" x2="86.67" y1="10" y2="10"/><circle class="gf-dot" cx="66.67" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3710 <span class="gnt-err">+- 6</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/561/">Clover v9.1</a> <span class="gnt-rating num">3726</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/580/">Berserk 14</a> <span class="gnt-rating num">3742</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 804 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="66" height="10"/><rect class="wdl-d" x="66" width="582" height="10"/><rect class="wdl-l" x="648" width="156" height="10"/></svg>
-                  <span class="gnt-games">+66 =582 -156<span class="gnt-n"> in 804 games</span></span>
+                  <svg class="wdl" viewBox="0 0 812 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="58" height="10"/><rect class="wdl-d" x="58" width="560" height="10"/><rect class="wdl-l" x="618" width="194" height="10"/></svg>
+                  <span class="gnt-games">+58 =560 -194<span class="gnt-n"> in 812 games</span></span>
                 </span>
-                <span class="gnt-score num">44.4%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="77.78" x2="108.89" y1="10" y2="10"/><circle class="gf-dot" cx="93.33" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3702 <span class="gnt-err">+- 7</span></span>
+                <span class="gnt-score num">41.6%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="43.33" x2="90" y1="10" y2="10"/><circle class="gf-dot" cx="66.67" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3710 <span class="gnt-err">+- 7</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/562/">Quanticade Cronus-3.0</a> <span class="gnt-rating num">3716</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/581/">Astra 7.0</a> <span class="gnt-rating num">3731</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 800 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="139" height="10"/><rect class="wdl-d" x="139" width="572" height="10"/><rect class="wdl-l" x="711" width="89" height="10"/></svg>
-                  <span class="gnt-games">+139 =572 -89<span class="gnt-n"> in 800 games</span></span>
+                  <svg class="wdl" viewBox="0 0 804 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="116" height="10"/><rect class="wdl-d" x="116" width="561" height="10"/><rect class="wdl-l" x="677" width="127" height="10"/></svg>
+                  <span class="gnt-games">+116 =561 -127<span class="gnt-n"> in 804 games</span></span>
                 </span>
-                <span class="gnt-score num">53.1%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="137.78" x2="168.89" y1="10" y2="10"/><circle class="gf-dot" cx="153.33" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3729 <span class="gnt-err">+- 7</span></span>
+                <span class="gnt-score num">49.3%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="103.33" x2="150" y1="10" y2="10"/><circle class="gf-dot" cx="126.67" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3728 <span class="gnt-err">+- 7</span></span>
+              </li>
+              <li class="gnt-row">
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/582/">Clover v9.1</a> <span class="gnt-rating num">3727</span></span>
+                <span class="gnt-result">
+                  <svg class="wdl" viewBox="0 0 802 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="79" height="10"/><rect class="wdl-d" x="79" width="589" height="10"/><rect class="wdl-l" x="668" width="134" height="10"/></svg>
+                  <span class="gnt-games">+79 =589 -134<span class="gnt-n"> in 802 games</span></span>
+                </span>
+                <span class="gnt-score num">46.6%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="60" x2="100" y1="10" y2="10"/><circle class="gf-dot" cx="80" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3714 <span class="gnt-err">+- 6</span></span>
+              </li>
+              <li class="gnt-row">
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/583/">Halogen v16</a> <span class="gnt-rating num">3723</span></span>
+                <span class="gnt-result">
+                  <svg class="wdl" viewBox="0 0 806 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="123" height="10"/><rect class="wdl-d" x="123" width="558" height="10"/><rect class="wdl-l" x="681" width="125" height="10"/></svg>
+                  <span class="gnt-games">+123 =558 -125<span class="gnt-n"> in 806 games</span></span>
+                </span>
+                <span class="gnt-score num">49.9%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="86.67" x2="133.33" y1="10" y2="10"/><circle class="gf-dot" cx="110" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3723 <span class="gnt-err">+- 7</span></span>
               </li>
               <li class="gnt-row is-lum">
-                <span class="gnt-name">Luminex <span class="gnt-rating num">3708 +- 8</span></span>
+                <span class="gnt-name">Luminex <span class="gnt-rating num">3719 +- 5</span></span>
                 <span class="gnt-result"><span class="gnt-games">The rating that fits all twelve</span></span>
                 <span class="gnt-score"></span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="88.89" x2="124.44" y1="10" y2="10"/><path class="gf-pool" d="M101.17 10L106.67 4L112.17 10L106.67 16Z"/></svg>
-                <span class="gnt-implied num">3708 <span class="gnt-err">+- 8</span></span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="80" x2="113.33" y1="10" y2="10"/><path class="gf-pool" d="M91.17 10L96.67 4L102.17 10L96.67 16Z"/></svg>
+                <span class="gnt-implied num">3719 <span class="gnt-err">+- 5</span></span>
               </li>
               <li class="gnt-row is-under">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/563/">Renegade v1.3.0</a> <span class="gnt-rating num">3694</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/584/">Quanticade Cronus-3.0</a> <span class="gnt-rating num">3718</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 806 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="153" height="10"/><rect class="wdl-d" x="153" width="559" height="10"/><rect class="wdl-l" x="712" width="94" height="10"/></svg>
-                  <span class="gnt-games">+153 =559 -94<span class="gnt-n"> in 806 games</span></span>
+                  <svg class="wdl" viewBox="0 0 812 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="139" height="10"/><rect class="wdl-d" x="139" width="578" height="10"/><rect class="wdl-l" x="717" width="95" height="10"/></svg>
+                  <span class="gnt-games">+139 =578 -95<span class="gnt-n"> in 812 games</span></span>
                 </span>
-                <span class="gnt-score num">53.7%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="93.33" x2="124.44" y1="10" y2="10"/><circle class="gf-dot" cx="108.89" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3709 <span class="gnt-err">+- 7</span></span>
+                <span class="gnt-score num">52.7%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="106.67" x2="146.67" y1="10" y2="10"/><circle class="gf-dot" cx="126.67" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3728 <span class="gnt-err">+- 6</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/564/">Altair v7.0.0</a> <span class="gnt-rating num">3579</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/585/">Horsie v1.1</a> <span class="gnt-rating num">3710</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 808 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="501" height="10"/><rect class="wdl-d" x="501" width="282" height="10"/><rect class="wdl-l" x="783" width="25" height="10"/></svg>
-                  <span class="gnt-games">+501 =282 -25<span class="gnt-n"> in 808 games</span></span>
+                  <svg class="wdl" viewBox="0 0 814 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="170" height="10"/><rect class="wdl-d" x="170" width="548" height="10"/><rect class="wdl-l" x="718" width="96" height="10"/></svg>
+                  <span class="gnt-games">+170 =548 -96<span class="gnt-n"> in 814 games</span></span>
                 </span>
-                <span class="gnt-score num">79.5%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="108.89" x2="162.22" y1="10" y2="10"/><circle class="gf-dot" cx="135.56" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3721 <span class="gnt-err">+- 12</span></span>
+                <span class="gnt-score num">54.5%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="100" x2="146.67" y1="10" y2="10"/><circle class="gf-dot" cx="123.33" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3727 <span class="gnt-err">+- 7</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/565/">Elixir v3.0</a> <span class="gnt-rating num">3567</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/586/">Renegade v1.3.0</a> <span class="gnt-rating num">3695</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 804 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="494" height="10"/><rect class="wdl-d" x="494" width="301" height="10"/><rect class="wdl-l" x="795" width="9" height="10"/></svg>
-                  <span class="gnt-games">+494 =301 -9<span class="gnt-n"> in 804 games</span></span>
+                  <svg class="wdl" viewBox="0 0 814 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="152" height="10"/><rect class="wdl-d" x="152" width="586" height="10"/><rect class="wdl-l" x="738" width="76" height="10"/></svg>
+                  <span class="gnt-games">+152 =586 -76<span class="gnt-n"> in 814 games</span></span>
                 </span>
-                <span class="gnt-score num">80.2%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="93.33" x2="142.22" y1="10" y2="10"/><circle class="gf-dot" cx="117.78" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3713 <span class="gnt-err">+- 11</span></span>
+                <span class="gnt-score num">54.7%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="56.67" x2="96.67" y1="10" y2="10"/><circle class="gf-dot" cx="76.67" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3713 <span class="gnt-err">+- 6</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/566/">Patricia 5</a> <span class="gnt-rating num">3539</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/587/">Altair v7.0.0</a> <span class="gnt-rating num">3579</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 800 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="538" height="10"/><rect class="wdl-d" x="538" width="241" height="10"/><rect class="wdl-l" x="779" width="21" height="10"/></svg>
-                  <span class="gnt-games">+538 =241 -21<span class="gnt-n"> in 800 games</span></span>
+                  <svg class="wdl" viewBox="0 0 802 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="508" height="10"/><rect class="wdl-d" x="508" width="278" height="10"/><rect class="wdl-l" x="786" width="16" height="10"/></svg>
+                  <span class="gnt-games">+508 =278 -16<span class="gnt-n"> in 802 games</span></span>
                 </span>
-                <span class="gnt-score num">82.3%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="60" x2="117.78" y1="10" y2="10"/><circle class="gf-dot" cx="88.89" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3700 <span class="gnt-err">+- 13</span></span>
-              </li>
-              <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/567/">Rice 8.0.0</a> <span class="gnt-rating num">3530</span></span>
-                <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 806 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="561" height="10"/><rect class="wdl-d" x="561" width="239" height="10"/><rect class="wdl-l" x="800" width="6" height="10"/></svg>
-                  <span class="gnt-games">+561 =239 -6<span class="gnt-n"> in 806 games</span></span>
-                </span>
-                <span class="gnt-score num">84.4%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="75.56" x2="133.33" y1="10" y2="10"/><circle class="gf-dot" cx="104.44" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3707 <span class="gnt-err">+- 13</span></span>
-              </li>
-              <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/568/">Smallbrain 7.0.0</a> <span class="gnt-rating num">3454</span></span>
-                <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 802 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="654" height="10"/><rect class="wdl-d" x="654" width="142" height="10"/><rect class="wdl-l" x="796" width="6" height="10"/></svg>
-                  <span class="gnt-games">+654 =142 -6<span class="gnt-n"> in 802 games</span></span>
-                </span>
-                <span class="gnt-score num">90.4%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="88.89" width="35.56" height="20"/><line class="gf-fit" x1="106.67" x2="106.67" y2="20"/><line class="gf-whisk" x1="24.44" x2="104.44" y1="10" y2="10"/><circle class="gf-dot" cx="64.44" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3689 <span class="gnt-err">+- 18</span></span>
+                <span class="gnt-score num">80.7%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="50" x2="116.67" y1="10" y2="10"/><circle class="gf-dot" cx="83.33" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3715 <span class="gnt-err">+- 10</span></span>
               </li>
             </ol>
-            <p class="note gnt-note">Opponent ratings are CCRL Blitz values for one CPU. The gaps in these games are wider than the list's: one Elo point here is worth 0.6 points of the list, which the fit measures from the same games.</p>
+            <p class="note gnt-note">Opponent ratings are CCRL Blitz values for one CPU. The gaps in these games are wider than the list's: one Elo point here is worth 0.55 points of the list, which the fit measures from the same games.</p>
           <!-- /@gauntlet -->
         </figure>
 
@@ -422,22 +422,25 @@
           <div class="cci-part" data-list="cci">
             <div class="cci-head">
               <h3 class="h-m">The Computer Chess Index rates v6.7.0</h3>
-              <p class="cci-sub">Its own games against other engines, on the E-cores of an Intel Core Ultra 7 265T, at three time controls, on a scale of its own: these figures compare with the other engines on its list, not with CCRL's. Its page of 18 December.</p>
+              <p class="cci-sub">Its own games against other engines, on the E-cores of an Intel Core Ultra 7 265T, at three time controls, on a scale of its own: these figures compare with the other engines on its list, not with CCRL's. Its page of 19 December.</p>
             </div>
             <ol class="cci-cells">
               <li class="cci-cell">
                 <p class="cci-tc mono">Short, 8+0.08</p>
                 <p class="cci-num num"><span class="cci-elo">3225</span><span class="cci-pm">+- 27</span></p>
-                <p class="cci-more mono">376 games, +433 over v6.6.0</p>
+                <p class="cci-rank mono">#53 of 328 engines on the list</p>
+                <p class="cci-more mono">376 games, +430 over v6.6.0</p>
               </li>
               <li class="cci-cell">
                 <p class="cci-tc mono">Long, 60+0.6</p>
-                <p class="cci-num num"><span class="cci-elo">3447</span><span class="cci-pm">+- 30</span></p>
-                <p class="cci-more mono">276 games, +304 over v6.6.0</p>
+                <p class="cci-num num"><span class="cci-elo">3445</span><span class="cci-pm">+- 30</span></p>
+                <p class="cci-rank mono">#55 of 323 engines on the list</p>
+                <p class="cci-more mono">280 games, +298 over v6.6.0</p>
               </li>
               <li class="cci-cell">
                 <p class="cci-tc mono">Very long, 144+1.12</p>
-                <p class="cci-num num"><span class="cci-elo">3551</span><span class="cci-pm">+- 42</span></p>
+                <p class="cci-num num"><span class="cci-elo">3552</span><span class="cci-pm">+- 42</span></p>
+                <p class="cci-rank mono">#42 of 314 engines on the list</p>
                 <p class="cci-more mono">144 games, +276 over v6.6.0</p>
               </li>
             </ol>
@@ -454,41 +457,18 @@
           </figcaption>
           <div class="lch-grid">
             <div class="lch-game">
-              <p class="lch-state" data-l="state"><span class="lch-dot" aria-hidden="true"></span><span data-l="state-text">Its last game, 18 December at 04:21 UTC</span></p>
-              <p class="lch-player" data-l="top"><a class="lch-name" href="https://lichess.org/@/StardustEngine">StardustEngine</a><span class="lch-title">BOT</span><span class="lch-rating num">2769</span><span class="lch-diff num">+9</span><span class="lch-clock num" data-l="top-clock"></span></p>
+              <p class="lch-state" data-l="state"><span class="lch-dot" aria-hidden="true"></span><span data-l="state-text">Its last game, 19 December at 14:37 UTC</span></p>
+              <p class="lch-player" data-l="top"><a class="lch-name" href="https://lichess.org/@/VoidedFish">VoidedFish</a><span class="lch-title">BOT</span><span class="lch-rating num">2751</span><span class="lch-diff num">+18</span><span class="lch-clock num" data-l="top-clock"></span></p>
               <div class="lch-frame">
-                <div class="board" data-l="board" role="img" aria-label="The last position of luminexbot against StardustEngine">
-                  <svg class="pc b x0 y0" data-p="bR" data-sq="a8" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-R"/></svg>
-                  <svg class="pc b x3 y0" data-p="bB" data-sq="d8" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-B"/></svg>
-                  <svg class="pc b x4 y0" data-p="bB" data-sq="e8" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-B"/></svg>
-                  <svg class="pc b x6 y0" data-p="bK" data-sq="g8" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
-                  <svg class="pc b x1 y1" data-p="bP" data-sq="b7" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc b x5 y1" data-p="bP" data-sq="f7" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc b x6 y1" data-p="bP" data-sq="g7" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc b x7 y1" data-p="bR" data-sq="h7" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-R"/></svg>
-                  <svg class="pc b x4 y2" data-p="bP" data-sq="e6" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc w x6 y2" data-p="wN" data-sq="g6" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-N"/></svg>
-                  <svg class="pc b x7 y2" data-p="bP" data-sq="h6" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc b x3 y3" data-p="bP" data-sq="d5" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc w x4 y3" data-p="wP" data-sq="e5" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc w x7 y3" data-p="wP" data-sq="h5" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc b x0 y4" data-p="bP" data-sq="a4" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc b x3 y4" data-p="bQ" data-sq="d4" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-Q"/></svg>
-                  <svg class="pc w x5 y4" data-p="wN" data-sq="f4" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-N"/></svg>
-                  <svg class="pc w x6 y4" data-p="wQ" data-sq="g4" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-Q"/></svg>
-                  <svg class="pc w x5 y5" data-p="wR" data-sq="f3" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-R"/></svg>
-                  <svg class="pc w x0 y6" data-p="wP" data-sq="a2" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc w x1 y6" data-p="wP" data-sq="b2" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc w x2 y6" data-p="wR" data-sq="c2" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-R"/></svg>
-                  <svg class="pc w x5 y6" data-p="wP" data-sq="f2" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc w x6 y6" data-p="wP" data-sq="g2" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
-                  <svg class="pc w x7 y7" data-p="wK" data-sq="h1" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
+                <div class="board" data-l="board" role="img" aria-label="The last position of luminexbot against VoidedFish">
+                  <svg class="pc w x5 y1" data-p="wK" data-sq="c2" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
+                  <svg class="pc b x1 y1" data-p="bK" data-sq="g2" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
                 </div>
               </div>
-              <p class="lch-player is-bot" data-l="bottom"><a class="lch-name" href="https://lichess.org/@/luminexbot">luminexbot</a><span class="lch-title">BOT</span><span class="lch-rating num">2961</span><span class="lch-diff num is-down">-8</span><span class="lch-clock num" data-l="bottom-clock"></span></p>
-              <p class="lch-about" data-l="about">Blitz 3+5, rated, French Defense: Paulsen Variation</p>
-              <p class="lch-end" data-l="end">Luminex lost on time</p>
-              <a class="link" data-l="watch" href="https://lichess.org/YuEDVfQQ"><span>This game on Lichess</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <p class="lch-player is-bot" data-l="bottom"><a class="lch-name" href="https://lichess.org/@/luminexbot">luminexbot</a><span class="lch-title">BOT</span><span class="lch-rating num">2953</span><span class="lch-diff num is-down">-3</span><span class="lch-clock num" data-l="bottom-clock"></span></p>
+              <p class="lch-about" data-l="about">Blitz 3+2, rated, Ruy Lopez: Berlin Defense, Rio Gambit Accepted</p>
+              <p class="lch-end" data-l="end">A draw</p>
+              <a class="link" data-l="watch" href="https://lichess.org/sAUqyl9y"><span>This game on Lichess</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
             <div class="lch-side">
               <ol class="lch-perfs">
@@ -499,8 +479,8 @@
                 </li>
                 <li class="lch-perf" data-perf="blitz">
                   <p class="lch-tc mono">Blitz</p>
-                  <p class="lch-num num"><span class="lch-elo" data-l="rating">2953</span></p>
-                  <p class="lch-more mono"><span data-l="games">1,215</span> games</p>
+                  <p class="lch-num num"><span class="lch-elo" data-l="rating">2950</span></p>
+                  <p class="lch-more mono"><span data-l="games">1,217</span> games</p>
                 </li>
                 <li class="lch-perf" data-perf="rapid">
                   <p class="lch-tc mono">Rapid</p>
@@ -514,12 +494,12 @@
                 </li>
               </ol>
               <div class="lch-record">
-                <p class="lch-rec"><b><span data-l="all">1,958</span> games</b> against other accounts: <span data-l="win">462</span> wins, <span data-l="draw">1,409</span> draws, <span data-l="loss">87</span> losses</p>
-                <svg class="wdl lch-wdl" viewBox="0 0 1958 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="462" height="10"/><rect class="wdl-d" x="462" width="1409" height="10"/><rect class="wdl-l" x="1871" width="87" height="10"/></svg>
+                <p class="lch-rec"><b><span data-l="all">1,960</span> games</b> against other accounts: <span data-l="win">462</span> wins, <span data-l="draw">1,411</span> draws, <span data-l="loss">87</span> losses</p>
+                <svg class="wdl lch-wdl" viewBox="0 0 1960 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="462" height="10"/><rect class="wdl-d" x="462" width="1411" height="10"/><rect class="wdl-l" x="1873" width="87" height="10"/></svg>
                 <div class="lch-field" data-l="field" hidden></div>
               </div>
               <p class="lch-foot"><a class="link" href="https://lichess.org/@/luminexbot"><span>luminexbot on Lichess</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="https://lichess.org/@/luminexbot/all"><span>Every game it has played</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-              <p class="lch-read mono" data-l="read">Read from Lichess on 18 December 2026, 23:11 UTC</p>
+              <p class="lch-read mono" data-l="read">Read from Lichess on 19 December 2026, 15:00 UTC</p>
             </div>
           </div>
         </figure>
@@ -561,13 +541,13 @@
         <dl class="totals totals-3">
           <div><dt>SPRTs run</dt><dd class="num"><span data-odo>187</span></dd></div>
           <div><dt>Passed</dt><dd class="num is-lit"><span data-odo>95</span></dd></div>
-          <div><dt>OpenBench games</dt><dd class="num"><span data-odo>4,163,528</span></dd></div>
+          <div><dt>OpenBench games</dt><dd class="num"><span data-odo>4,263,076</span></dd></div>
         </dl>
 
         <figure class="card strip" data-strip>
           <figcaption class="fig-head">
             <span class="fig-title">Every test so far</span>
-            <span class="fig-sub">Elo against the engine each change would replace, oldest on the left, as of 18 December 2026. A test that passed is lit.</span>
+            <span class="fig-sub">Elo against the engine each change would replace, oldest on the left, as of 19 December 2026. A test that passed is lit.</span>
           </figcaption>
           <!-- @tests-strip -->
           <div class="strip-scroll">
@@ -1596,12 +1576,12 @@
 
           <article class="trio-card">
             <div class="trio-fig">
-              <p class="speed-num num">1.30<span class="totals-u">million</span></p>
+              <p class="speed-num num">1.74<span class="totals-u">million</span></p>
               <p class="trio-sizes mono"><span>nodes a second in test games, one thread</span></p>
             </div>
             <div class="trio-text">
               <h3 class="h-m">More than a million positions a second</h3>
-              <p>On one thread of an Intel Xeon Platinum 8562Y+, in the games of test 174 at 10+0.1: V5's first network, built with clang 23. Speed is strength at fast time controls.</p>
+              <p>On one thread of an AMD EPYC 9655P, one of the test workers, in the games of gauntlet 12 at 10+0.1, every node counted once. Speed is strength at fast time controls.</p>
             </div>
           </article>
         </div>
@@ -1618,20 +1598,20 @@
       <div class="wrap">
         <header class="sec-head">
           <p class="kicker"><span class="kicker-n">4.</span> Chronicle</p>
-          <h2 id="history-title" class="h-l">From first commit to 3708</h2>
+          <h2 id="history-title" class="h-l">From first commit to 3719</h2>
           <p class="lede">Ten months and 1,835 commits, from a handcrafted engine to a neural one, and every step since November measured on OpenBench</p>
         </header>
 
         <div class="chron" data-chron>
-          <figure class="card climb" data-climb data-goal="3600" data-points="[{&quot;v&quot;: &quot;v5.16&quot;, &quot;d&quot;: &quot;Aug 2026&quot;, &quot;elo&quot;: 2500, &quot;t&quot;: &quot;The handcrafted peak: the classical evaluation, tuned by distillation&quot;}, {&quot;v&quot;: &quot;v6.1&quot;, &quot;d&quot;: &quot;Sep 2026&quot;, &quot;elo&quot;: 2800, &quot;t&quot;: &quot;A 768-wide network becomes the default and NNUE is on for everyone&quot;}, {&quot;v&quot;: &quot;v6.3&quot;, &quot;d&quot;: &quot;Oct 2026&quot;, &quot;elo&quot;: 3030, &quot;t&quot;: &quot;A network trained on Leela positions labeled by Stockfish&quot;}, {&quot;v&quot;: &quot;v6.4&quot;, &quot;d&quot;: &quot;5 Nov 2026&quot;, &quot;elo&quot;: 3030, &quot;t&quot;: &quot;OpenBench arrives: +78.64 +- 20.56 Elo over v6.3 in self-play, the ladder estimate unchanged&quot;}, {&quot;v&quot;: &quot;v6.5&quot;, &quot;d&quot;: &quot;6 Nov 2026&quot;, &quot;elo&quot;: 3255, &quot;t&quot;: &quot;A day of SPRT-tested search work: +145.35 +- 12.02 Elo over v6.4 and Stash 32 beaten&quot;}, {&quot;v&quot;: &quot;v6.6&quot;, &quot;d&quot;: &quot;14 Nov 2026&quot;, &quot;elo&quot;: 3471, &quot;pm&quot;: 16, &quot;t&quot;: &quot;Rated by a gauntlet of 9,602 games against twelve engines that CCRL rates, and +246.55 +- 13.37 Elo over v6.5.1&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;18 Nov 2026&quot;, &quot;elo&quot;: 3559, &quot;pm&quot;: 12, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,814 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;20 Nov 2026&quot;, &quot;elo&quot;: 3590, &quot;pm&quot;: 11, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,846 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;22 Nov 2026&quot;, &quot;elo&quot;: 3611, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,888 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;23 Nov 2026&quot;, &quot;elo&quot;: 3640, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,024 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;v6.7&quot;, &quot;d&quot;: &quot;27 Nov 2026&quot;, &quot;elo&quot;: 3662, &quot;pm&quot;: 8, &quot;t&quot;: &quot;Rated by a gauntlet of 8,876 games against eleven engines that CCRL rates, and +314.92 +- 14.52 Elo over v6.6.0&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;1 Dec 2026&quot;, &quot;elo&quot;: 3684, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,864 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;8 Dec 2026&quot;, &quot;elo&quot;: 3695, &quot;pm&quot;: 7, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,694 games against twelve engines that CCRL rates, Stockfish 19 among them&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;16 Dec 2026&quot;, &quot;elo&quot;: 3708, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,662 games against the same twelve engines, Stockfish 19 among them&quot;}]" aria-labelledby="climb-title">
+          <figure class="card climb" data-climb data-goal="3600" data-points="[{&quot;v&quot;: &quot;v5.16&quot;, &quot;d&quot;: &quot;Aug 2026&quot;, &quot;elo&quot;: 2500, &quot;t&quot;: &quot;The handcrafted peak: the classical evaluation, tuned by distillation&quot;}, {&quot;v&quot;: &quot;v6.1&quot;, &quot;d&quot;: &quot;Sep 2026&quot;, &quot;elo&quot;: 2800, &quot;t&quot;: &quot;A 768-wide network becomes the default and NNUE is on for everyone&quot;}, {&quot;v&quot;: &quot;v6.3&quot;, &quot;d&quot;: &quot;Oct 2026&quot;, &quot;elo&quot;: 3030, &quot;t&quot;: &quot;A network trained on Leela positions labeled by Stockfish&quot;}, {&quot;v&quot;: &quot;v6.4&quot;, &quot;d&quot;: &quot;5 Nov 2026&quot;, &quot;elo&quot;: 3030, &quot;t&quot;: &quot;OpenBench arrives: +78.64 +- 20.56 Elo over v6.3 in self-play, the ladder estimate unchanged&quot;}, {&quot;v&quot;: &quot;v6.5&quot;, &quot;d&quot;: &quot;6 Nov 2026&quot;, &quot;elo&quot;: 3255, &quot;t&quot;: &quot;A day of SPRT-tested search work: +145.35 +- 12.02 Elo over v6.4 and Stash 32 beaten&quot;}, {&quot;v&quot;: &quot;v6.6&quot;, &quot;d&quot;: &quot;14 Nov 2026&quot;, &quot;elo&quot;: 3471, &quot;pm&quot;: 16, &quot;t&quot;: &quot;Rated by a gauntlet of 9,602 games against twelve engines that CCRL rates, and +246.55 +- 13.37 Elo over v6.5.1&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;18 Nov 2026&quot;, &quot;elo&quot;: 3559, &quot;pm&quot;: 12, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,814 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;20 Nov 2026&quot;, &quot;elo&quot;: 3590, &quot;pm&quot;: 11, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,846 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;22 Nov 2026&quot;, &quot;elo&quot;: 3611, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,888 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;23 Nov 2026&quot;, &quot;elo&quot;: 3640, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,024 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;v6.7&quot;, &quot;d&quot;: &quot;27 Nov 2026&quot;, &quot;elo&quot;: 3662, &quot;pm&quot;: 8, &quot;t&quot;: &quot;Rated by a gauntlet of 8,876 games against eleven engines that CCRL rates, and +314.92 +- 14.52 Elo over v6.6.0&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;1 Dec 2026&quot;, &quot;elo&quot;: 3684, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,864 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;8 Dec 2026&quot;, &quot;elo&quot;: 3695, &quot;pm&quot;: 7, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,694 games against twelve engines that CCRL rates, Stockfish 19 among them&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;16 Dec 2026&quot;, &quot;elo&quot;: 3708, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,662 games against the same twelve engines, Stockfish 19 among them&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;18 Dec 2026&quot;, &quot;elo&quot;: 3719, &quot;pm&quot;: 5, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,692 games against twelve engines that CCRL rates, Stockfish 19 among them, four of them new and every rating read anew&quot;}]" aria-labelledby="climb-title">
             <figcaption class="fig-head">
               <span class="fig-title" id="climb-title">Rating by release</span>
               <span class="fig-sub">On the CCRL Blitz scale: the Stash ladder up to v6.5, gauntlets since v6.6, of the releases and of main between them. Past the goal of 3600 since 22 November</span>
             </figcaption>
-            <p class="climb-now"><span class="climb-num num" data-climb-odo>3708</span><span class="climb-pm num" data-climb-pm>+- 8</span><span class="climb-at" data-climb-at>main, 16 Dec 2026</span></p>
+            <p class="climb-now"><span class="climb-num num" data-climb-odo>3719</span><span class="climb-pm num" data-climb-pm>+- 5</span><span class="climb-at" data-climb-at>main, 18 Dec 2026</span></p>
             <div class="climb-plot" data-climb-plot></div>
-            <p class="climb-text" data-climb-text>The development build, rated by a gauntlet of 9,662 games against the same twelve engines, Stockfish 19 among them</p>
-            <div class="sr-only"><table><caption>Blitz rating by release, and of main between releases</caption><thead><tr><th>Release</th><th>Date</th><th>Estimate</th></tr></thead><tbody><tr><td>v5.16</td><td>Aug 2026</td><td>about 2500</td></tr><tr><td>v6.1</td><td>Sep 2026</td><td>about 2800</td></tr><tr><td>v6.3</td><td>Oct 2026</td><td>about 3030</td></tr><tr><td>v6.4</td><td>5 Nov 2026</td><td>about 3030</td></tr><tr><td>v6.5</td><td>6 Nov 2026</td><td>about 3255</td></tr><tr><td>v6.6</td><td>14 Nov 2026</td><td>3471 +- 16, by a gauntlet</td></tr><tr><td>main</td><td>18 Nov 2026</td><td>3559 +- 12, by a gauntlet</td></tr><tr><td>main</td><td>20 Nov 2026</td><td>3590 +- 11, by a gauntlet</td></tr><tr><td>main</td><td>22 Nov 2026</td><td>3611 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>23 Nov 2026</td><td>3640 +- 8, by a gauntlet</td></tr><tr><td>v6.7</td><td>27 Nov 2026</td><td>3662 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>1 Dec 2026</td><td>3684 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>8 Dec 2026</td><td>3695 +- 7, by a gauntlet</td></tr><tr><td>main</td><td>16 Dec 2026</td><td>3708 +- 8, by a gauntlet</td></tr></tbody></table></div>
+            <p class="climb-text" data-climb-text>The development build, rated by a gauntlet of 9,692 games against twelve engines that CCRL rates, Stockfish 19 among them, four of them new and every rating read anew</p>
+            <div class="sr-only"><table><caption>Blitz rating by release, and of main between releases</caption><thead><tr><th>Release</th><th>Date</th><th>Estimate</th></tr></thead><tbody><tr><td>v5.16</td><td>Aug 2026</td><td>about 2500</td></tr><tr><td>v6.1</td><td>Sep 2026</td><td>about 2800</td></tr><tr><td>v6.3</td><td>Oct 2026</td><td>about 3030</td></tr><tr><td>v6.4</td><td>5 Nov 2026</td><td>about 3030</td></tr><tr><td>v6.5</td><td>6 Nov 2026</td><td>about 3255</td></tr><tr><td>v6.6</td><td>14 Nov 2026</td><td>3471 +- 16, by a gauntlet</td></tr><tr><td>main</td><td>18 Nov 2026</td><td>3559 +- 12, by a gauntlet</td></tr><tr><td>main</td><td>20 Nov 2026</td><td>3590 +- 11, by a gauntlet</td></tr><tr><td>main</td><td>22 Nov 2026</td><td>3611 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>23 Nov 2026</td><td>3640 +- 8, by a gauntlet</td></tr><tr><td>v6.7</td><td>27 Nov 2026</td><td>3662 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>1 Dec 2026</td><td>3684 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>8 Dec 2026</td><td>3695 +- 7, by a gauntlet</td></tr><tr><td>main</td><td>16 Dec 2026</td><td>3708 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>18 Dec 2026</td><td>3719 +- 5, by a gauntlet</td></tr></tbody></table></div>
           </figure>
 
           <ol class="timeline" data-timeline>
@@ -1731,9 +1711,9 @@
               <time datetime="2026-12-16">Dec 2026</time>
               <div class="tl-body"><h3>Main, 16 December <span class="tl-elo num">3708</span></h3><p>Quiescence search now returns its best value when it fails low, not alpha, so a failing line reports how far it fails and the singular extensions see real margins: +13.65 +- 6.39 Elo (<a href="https://bench.luminexchess.com/test/527/">test 527</a>) and +14.78 +- 6.61 at 40+0.4 (<a href="https://bench.luminexchess.com/test/531/">test 531</a>, <a href="https://github.com/changcheng967/Luminex/pull/207">#207</a>). Fail-soft search is the textbook form of alpha-beta. The main history is indexed by a move's from and to squares, the textbook butterfly board: +8.98 +- 5.10 (<a href="https://bench.luminexchess.com/test/528/">test 528</a>, <a href="https://github.com/changcheng967/Luminex/pull/208">#208</a>). Factorial rounds 12 and 13 priced every search setting at two centres, and the seventeen settings they locate moved together: +6.66 +- 4.24 (<a href="https://bench.luminexchess.com/test/553/">test 553</a>) and +9.80 +- 5.30 at 40+0.4 (<a href="https://bench.luminexchess.com/test/554/">test 554</a>, <a href="https://github.com/changcheng967/Luminex/pull/210">#210</a>). Smaller changes read each hash entry once per node and stop the search on one flag (<a href="https://github.com/changcheng967/Luminex/pull/201">#201</a>, <a href="https://github.com/changcheng967/Luminex/pull/202">#202</a>), compute the time budgets in 64 bits (<a href="https://github.com/changcheng967/Luminex/pull/203">#203</a>), answer <code>go mate</code> and <code>go searchmoves</code> (<a href="https://github.com/changcheng967/Luminex/pull/204">#204</a>) and report seldepth, hashfull and time (<a href="https://github.com/changcheng967/Luminex/pull/200">#200</a>). The release builds are profile-guided (<a href="https://github.com/changcheng967/Luminex/pull/191">#191</a>). A gauntlet of 9,662 games against the same twelve engines puts this build, main at c8b4ef5 with gen768u_01q, at 3708 +- 8 (<a href="https://bench.luminexchess.com/gauntlet/11/">gauntlet 11</a>).</p></div>
             </li>
-            <li class="tl is-next" data-pt="13">
+            <li class="tl" data-pt="14">
               <time datetime="2026-12-18">Dec 2026</time>
-              <div class="tl-body"><h3>Twenty settings from four factorials</h3><p>Factorial rounds 12 to 15 located twenty search settings from about 216,000 games, and they moved together: +6.19 +- 4.06 Elo (<a href="https://bench.luminexchess.com/test/572/">test 572</a>) and +2.32 +- 1.86 at 40+0.4 (<a href="https://bench.luminexchess.com/test/573/">test 573</a>, <a href="https://github.com/changcheng967/Luminex/pull/215">#215</a>). Besides seventeen constants, quiescence search now tries quiet checks at its first ply, the chessprogramming wiki's idea, which Stockfish searched at that ply until 2024. With both queens on, late move pruning keeps one more move and ProbCut raises its bar. Round 15's whole bundle, with its quiet exchange thresholds stepped from one centre, had failed (<a href="https://bench.luminexchess.com/test/571/">test 571</a>). Printed scores now read on a scale fitted to Luminex's own games, where +1.00 means the side to move wins half its games (<a href="https://github.com/changcheng967/Luminex/pull/212">#212</a>), and the Windows release is built by clang++ with link-time optimization, about 2 to 3% faster (<a href="https://github.com/changcheng967/Luminex/pull/214">#214</a>).</p></div>
+              <div class="tl-body"><h3>Twenty settings from four factorials <span class="tl-elo num">3719</span></h3><p>Factorial rounds 12 to 15 located twenty search settings from about 216,000 games, and they moved together: +6.19 +- 4.06 Elo (<a href="https://bench.luminexchess.com/test/572/">test 572</a>) and +2.32 +- 1.86 at 40+0.4 (<a href="https://bench.luminexchess.com/test/573/">test 573</a>, <a href="https://github.com/changcheng967/Luminex/pull/215">#215</a>). Besides seventeen constants, quiescence search now tries quiet checks at its first ply, the chessprogramming wiki's idea, which Stockfish searched at that ply until 2024. With both queens on, late move pruning keeps one more move and ProbCut raises its bar. Round 15's whole bundle, with its quiet exchange thresholds stepped from one centre, had failed (<a href="https://bench.luminexchess.com/test/571/">test 571</a>). Printed scores now read on a scale fitted to Luminex's own games, where +1.00 means the side to move wins half its games (<a href="https://github.com/changcheng967/Luminex/pull/212">#212</a>), and the Windows release is built by clang++ with link-time optimization, about 2 to 3% faster (<a href="https://github.com/changcheng967/Luminex/pull/214">#214</a>). A gauntlet of 9,692 games puts this build, main at 304be3c with gen768u_01q, at 3719 +- 5 (<a href="https://bench.luminexchess.com/gauntlet/12/">gauntlet 12</a>). Four of its twelve engines are new, Halogen v16, Horsie v1.1, Astra 7.0 and Caissa 2.0 in place of the four weakest, and every rating was read anew from the lists of 18 December, so the 11 points over gauntlet 11 are not all the engine's.</p></div>
             </li>
           </ol>
         </div>
@@ -1818,7 +1798,7 @@
         </div>
       </div>
       <div class="ftr-base">
-        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,662<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->16 December<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
+        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,692<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->18 December<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
         <p>Set in Schibsted Grotesk and Fragment Mono, both under the SIL Open Font License. The pieces and diagrams are drawn for this site.</p>
         <p>© 2025 to 2026 Chang Cheng</p>
       </div>

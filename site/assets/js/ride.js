@@ -34,7 +34,7 @@
   function ease(t) { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   /* ---------- geometry of the nested drawing, in cells of a match's field ---------- */
-  var FCOLS = 40, HEAD = 7, GAPX = 8, GAPY = 7, FILM = 13;
+  var FCOLS = 40, HEAD = 7, GAPX = 8, GAPY = 7, FILM = 13;   // FILM, frames a row, grows with a long game (below)
   var PLY = +(sec.getAttribute("data-ply") || 14);      // the position the ride starts from
 
   var pal = null, col = {};
@@ -625,6 +625,8 @@
       game = games[0];
       positions = game.plies.map(function (p) { return parseFen(p.fen); });
       PLY = clamp(PLY, 0, positions.length - 1);
+      // the film fills its one cell: a game of more than 13 x 13 positions gets more frames a row, so its end stays inside
+      FILM = Math.max(13, Math.ceil(Math.sqrt(positions.length)));
       wallRuns = got[2].runs;
       readPieces();
       readColours();

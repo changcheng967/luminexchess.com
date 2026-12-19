@@ -13,7 +13,7 @@ is on screen (the card carries a copy of everything it shows, taken at the last 
 | Address | File | What it holds |
 |---|---|---|
 | `/` | `site/index.html` | The ride (a real position pulled back to every game the bench has played), the strength (the newest gauntlet, the release against the one before it, the independent lists CCRL 40/15 and the Computer Chess Index, and the bot luminexbot live on Lichess), the method, three scenes from inside the engine, the chronicle with the rating chart, downloads |
-| `/games/` | `site/games/index.html` | The game viewer: Luminex's two wins against Stockfish 19 in gauntlet 11, with both engines' scores |
+| `/games/` | `site/games/index.html` | The game viewer: two of Luminex's six wins against Stockfish 19 in gauntlet 12, with both engines' scores |
 | `/tests/` | `site/tests/index.html` | The record of every SPRT, and what is not in it |
 | `/engine/` | `site/engine/index.html` | A search growing in light behind the title, real searches replayed live, the six parts (each a moving glyph), the search explained step by step, speed, the clock with a simulator of the engine's own time manager, the network with its inputs and V5's relations lit on a board and its generations, and training, its runs drawn as a lineage |
 | `/download/` | `site/download/index.html` | Every build of the release, the development build, how to run and build it, questions |
@@ -167,8 +167,8 @@ a range "2 to 4" and a negative number "-1.4".
   default (`--via ""` fetches from this machine). The count of games is the bench's own
   (its Users page), which includes games of workloads deleted later, where the sum over the
   listed workloads does not.
-  The home page's ride does not read `gauntlet.json`: it zooms out from a game of gauntlet 11 to
-  that gauntlet's twelve matches, so it draws `site/assets/data/gauntlet-11.json`, a copy kept as
+  The home page's ride does not read `gauntlet.json`: it zooms out from a game of gauntlet 12 to
+  that gauntlet's twelve matches, so it draws `site/assets/data/gauntlet-12.json`, a copy kept as
   it was. A new gauntlet changes the strength figure, the footnote and every `@g` value, not the
   ride. New showcase games change the ride too (its first game, `data-ply`, `data-test`, the
   copy of their gauntlet and the five scales' words), and the games page's hero holds the
@@ -191,10 +191,11 @@ a range "2 to 4" and a negative number "-1.4".
   a time. Then run `tools/stamp.py`.
 - `tools/select_games.py` and `tools/export_games.py` choose and write the two games in
   `site/assets/data/` (`games.json` and the PGN), and their docstrings name the archive the
-  current games come from. Since 18 December 2026 they are Luminex's two wins against
-  Stockfish 19 in gauntlet 11, the only wins of that match's 812 games. The first game is also
+  current games come from. Since 19 December 2026 they are two of Luminex's six wins against
+  Stockfish 19 in gauntlet 12 (test 576), the most level start of the six and the only win as
+  Black. The first game is also
   the home page's ride and the engine page's network inputs. The replays search positions of
-  the games shown before them, v6.7.0's wins in gauntlet 8.
+  v6.7.0's wins in gauntlet 8, the games the page showed until 18 December 2026.
 
 ## Hosting
 

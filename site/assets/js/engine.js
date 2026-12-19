@@ -67,11 +67,11 @@
     select(layers[1], true);
   })();
 
-  // the speed, felt: what 1.30 million nodes a second adds up to while the page is open
+  // the speed, felt: what the card's own figure of nodes a second adds up to while the page is open
   (function live() {
-    var wrap = $("[data-live]"), out = wrap && $("[data-live-nodes]", wrap);
+    var wrap = $("[data-live]"), out = wrap && $("[data-live-nodes]", wrap), fig = $(".speed-fig");
     if (!wrap || !out || !motion) return;
-    var rate = 1.30e6, start = performance.now(), raf = 0, on = false;
+    var rate = (fig ? parseFloat(fig.textContent) : 1) * 1e6, start = performance.now(), raf = 0, on = false;
     function tick(now) {
       raf = 0;
       if (!on) return;

@@ -2,8 +2,8 @@
  "note": "Luminex's Lichess account as the home page's card shows it before it reads Lichess live (assets/js/lichess.js). Written by tools/lichess.py. Run tools/stamp.py site afterwards.",
  "href": "https://lichess.org/@/luminexbot",
  "name": "luminexbot",
- "read": "2026-12-18T23:11:55Z",
- "readText": "18 December 2026, 23:11 UTC",
+ "read": "2026-12-19T15:00:51Z",
+ "readText": "19 December 2026, 15:00 UTC",
  "created": "2026-04-25",
  "perfs": [
   {
@@ -20,10 +20,10 @@
   {
    "key": "blitz",
    "name": "Blitz",
-   "rating": 2953,
+   "rating": 2950,
    "rd": 45,
-   "prog": -10,
-   "games": 1215,
+   "prog": -13,
+   "games": 1217,
    "prov": false,
    "history": [],
    "href": "https://lichess.org/@/luminexbot/perf/blitz"
@@ -32,7 +32,7 @@
    "key": "rapid",
    "name": "Rapid",
    "rating": 2970,
-   "rd": 45,
+   "rd": 46,
    "prog": -2,
    "games": 143,
    "prov": false,
@@ -52,12 +52,12 @@
   }
  ],
  "count": {
-  "all": 1958,
+  "all": 1960,
   "win": 462,
-  "draw": 1409,
+  "draw": 1411,
   "loss": 87
  },
- "since": 1797567139250,
+ "since": 1797689839867,
  "fields": [
   "id",
   "created",
@@ -75,29 +75,29 @@
   "opening"
  ],
  "last": {
-  "id": "YuEDVfQQ",
-  "fen": "r2bb1k1/1p3ppr/4p1Np/3pP2P/p2q1NQ1/5R2/PPR2PP1/7K w - - 0 1",
-  "lm": "b6d4",
-  "status": "outoftime",
-  "winner": "black",
+  "id": "sAUqyl9y",
+  "fen": "8/8/8/8/8/8/2K3k1/8 w - - 0 1",
+  "lm": "h3g2",
+  "status": "draw",
+  "winner": "",
   "speed": "blitz",
-  "clock": "3+5",
+  "clock": "3+2",
   "rated": true,
-  "side": "w",
+  "side": "b",
   "white": {
-   "name": "luminexbot",
+   "name": "VoidedFish",
    "title": "BOT",
-   "rating": 2961,
-   "diff": -8
+   "rating": 2751,
+   "diff": 18
   },
   "black": {
-   "name": "StardustEngine",
+   "name": "luminexbot",
    "title": "BOT",
-   "rating": 2769,
-   "diff": 9
+   "rating": 2953,
+   "diff": -3
   },
-  "end": 1797567685,
-  "opening": "French Defense: Paulsen Variation"
+  "end": 1797691077,
+  "opening": "Ruy Lopez: Berlin Defense, Rio Gambit Accepted"
  },
  "games": [
   ["C8KoRoYh",1783435715,"b","1+0","b","L",1,"maia9","BOT",1786,3000,-700,"mate","Indian Defense"],
@@ -2057,6 +2057,8 @@
   ["HIiblDcH",1797563116,"z","5+2","b","W",1,"rust-in-pieces-nnue","BOT",2794,2958,3,"mate","Ruy Lopez: Berlin Defense, Anti-Berlin Variation"],
   ["Ddxl7NA0",1797564104,"r","5+5","b","D",1,"nickdrohan","BOT",2875,2971,-1,"draw","Queen's Gambit Declined"],
   ["3kgiZvI6",1797565135,"b","1.5+1","w","D",1,"ilovecatgirl","BOT",2927,3025,-2,"draw","Ruy Lopez: Morphy Defense"],
-  ["YuEDVfQQ",1797567139,"z","3+5","w","L",1,"StardustEngine","BOT",2769,2961,-8,"outoftime","French Defense: Paulsen Variation"]
+  ["YuEDVfQQ",1797567139,"z","3+5","w","L",1,"StardustEngine","BOT",2769,2961,-8,"outoftime","French Defense: Paulsen Variation"],
+  ["t5EBpdxM",1797689523,"z","3+2","b","D",1,"styx_reckless","BOT",2952,2953,0,"draw","Italian Game: Giuoco Pianissimo, Normal"],
+  ["sAUqyl9y",1797689839,"z","3+2","b","D",1,"VoidedFish","BOT",2751,2953,-3,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"]
  ]
 }
