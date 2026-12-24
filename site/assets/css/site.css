@@ -377,13 +377,13 @@ main { display: block; }
 /* totals: figures set large, their units small beside them */
 .totals { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px 48px; }
 @media (max-width: 720px) { .totals { grid-template-columns: repeat(2, auto); justify-content: start; } }
-@media (max-width: 440px) { .totals, .totals-3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 440px) { .totals { grid-template-columns: minmax(0, 1fr); } }
 .totals > div { display: grid; gap: 10px; align-content: start; }
 .totals dt { order: 2; font: 400 0.8rem/1.4 var(--mono); color: var(--muted); }
 .totals dd { font: 700 clamp(2.6rem, 5.2vw, 4.4rem)/0.95 var(--display); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
 .totals-u { margin-left: 0.28em; font: 400 0.36em/1 var(--mono); letter-spacing: 0; color: var(--muted); }
 .totals-3 { grid-template-columns: repeat(3, auto); }
-@media (max-width: 520px) { .totals-3 { grid-template-columns: repeat(2, auto); } }
+@media (max-width: 520px) { .totals-3 { grid-template-columns: repeat(2, auto); } .totals-3 > :last-child { grid-column: 1 / -1; } }    /* the count of games is the widest and takes its own row */
 
 .fn-ref { display: inline-block; min-width: 24px; min-height: 24px; line-height: 24px; text-align: center; color: var(--accent); }
 
@@ -481,6 +481,10 @@ main { display: block; }
 .odo-z { visibility: hidden; }
 .odo-r { position: absolute; left: 50%; top: 0; text-align: center; transform: translate3d(-50%, calc(var(--v, 0) * -10%), 0); transition: transform 0.6s var(--ease); transition-delay: calc(var(--i, 0) * 30ms); }
 .odo-r > span { display: block; height: 1.12em; }
+/* at rest the plain digit stands in for its ribbon, and nothing cuts the light around it */
+.odo-v.is-rest .odo-d { overflow: visible; }
+.odo-v.is-rest .odo-z { visibility: visible; }
+.odo-v.is-rest .odo-r { visibility: hidden; height: 1.12em; overflow: hidden; }
 
 /* ---------- 10. the pointer and the rail ---------- */
 /* The pointer is a cell of light with a square reticle that follows it. Over a

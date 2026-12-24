@@ -117,16 +117,28 @@
     function shown(p) { return p.pm ? String(p.elo) : "about " + p.elo; }
 
     // The chart is drawn at the size it is shown, so its labels are never scaled down.
-    var W, H, Lm = 42, Rm = 22, T = 28, B = 52, PAD, draw, groups, labels, labelY;
+    var W, H, Lm = 42, Rm = 22, T = 28, B, PAD, draw, groups, labels, boxes;
+    var probe = document.createElement("canvas").getContext("2d");
     var minV = Math.min.apply(null, pts.map(function (p) { return p.elo; }));
     var lo = Math.floor((minV - 200) / 100) * 100, hi = Math.ceil((Math.max(goal, pts[pts.length - 1].elo) + 100) / 100) * 100;
     function x(i) { return Lm + PAD + i * (W - Lm - Rm - 2 * PAD) / (pts.length - 1); }
     function y(v) { return T + (hi - v) / (hi - lo) * (H - T - B); }
 
     function build() {
-      W = Math.max(300, Math.min(680, Math.round(plot.clientWidth) || 560));
-      H = Math.round(W * 0.6);
+      var wide = plot.clientWidth;
+      W = Math.max(270, Math.min(680, wide || 560));
+      H = Math.round(W * (wide ? plot.clientHeight / wide : 0.6));      // the frame's own shape, which the stylesheet makes taller where it is narrow
       PAD = W < 420 ? 12 : 26;
+      // the releases and the newest build are named under their points, each on the first row where its name has room
+      probe.font = "600 12.5px " + getComputedStyle(fig).getPropertyValue("--sans");
+      var ends = [], rows = pts.map(function (p, i) {
+        if (p.v === "main" && i < pts.length - 1) return -1;
+        var half = probe.measureText(p.v).width / 2, k = 0;
+        while (ends[k] > x(i) - half - 6) k++;
+        ends[k] = x(i) + half;
+        return k;
+      });
+      B = 22 + 15 * ends.length;
       var box = "0 0 " + W + " " + H;
       plot.textContent = "";
 
@@ -141,7 +153,7 @@
       if (goal) {
         var gg = svgEl("g", {}, "c-goal");
         gg.appendChild(svgEl("line", { x1: Lm, x2: W - Rm, y1: y(goal), y2: y(goal) }));
-        // at the left end, clear of the newest point's label, which climbs toward the line
+        // at the left end, where the ratings are still far below the line
         var gt = svgEl("text", { x: Lm + 6, y: y(goal) - 9, "text-anchor": "start" }); gt.textContent = "Goal " + goal;
         gg.appendChild(gt); base.appendChild(gg);
       }
@@ -156,24 +168,22 @@
       plot.appendChild(draw);
 
       var top = svgEl("svg", { viewBox: box, role: "img", "aria-labelledby": "climb-title" });
-      var slot = (W - Lm - Rm - 2 * PAD) / (pts.length - 1);      // dates lose their year where the points stand close
-      // Too close for a version and a date under every point: the dates go (the line above the chart
-      // dates the point in focus), the development builds keep only their square, and the releases'
-      // names take two rows in turn.
-      var crowded = slot < 58, nRel = 0;
-      fig.classList.toggle("is-crowded", crowded);
-      labels = []; labelY = [];
+      labels = []; boxes = [];
       groups = pts.map(function (p, i) {
-        var gEl = svgEl("g", {}, "c-pt" + (p.v === "main" ? " is-main" : ""));
+        var gEl = svgEl("g", {}, "c-pt"), px = x(i), py = y(p.elo);
         var sq = p.v === "main" ? 9 : 12;     // a square of the board, smaller for a development build than for a release
-        gEl.appendChild(svgEl("rect", { x: x(i) - sq / 2, y: y(p.elo) - sq / 2, width: sq, height: sq, rx: 2 }));
-        var ly = y(p.elo) - 15;
-        if (goal && y(goal) > ly - 14 && y(goal) < ly + 4) ly = y(p.elo) + 25;      // it would sit on the goal line: below its point instead
-        var te = svgEl("text", { x: x(i), y: ly, "text-anchor": "middle" }, "c-elo"); te.textContent = shown(p); gEl.appendChild(te);
-        labels.push(te); labelY.push(ly);
-        var row = crowded && p.v !== "main" ? (nRel++ % 2) * 15 : 0;
-        var tv = svgEl("text", { x: x(i), y: H - B + 22 + row, "text-anchor": "middle" }, "c-ver"); tv.textContent = p.v; gEl.appendChild(tv);
-        var td = svgEl("text", { x: x(i), y: H - B + 39, "text-anchor": "middle" }, "c-date"); td.textContent = slot < 104 ? p.d.replace(/ \d{4}$/, "") : p.d; gEl.appendChild(td);
+        gEl.appendChild(svgEl("rect", { x: px - sq / 2, y: py - sq / 2, width: sq, height: sq, rx: 2 }));
+        // Up to the goal the line climbs steeply, so a rating hangs under its point to the right, where the line
+        // never is. Past the goal the line is nearly level, and a rating stands over its point. A rating is a run
+        // of 13px monospace digits, 0.6em a character.
+        var te = svgEl("text", {}, "c-elo"); te.textContent = shown(p);
+        var low = p.elo < goal, w = te.textContent.length * 7.8, left = low ? px + 10 : px - w / 2, foot = low ? py + 14 : py - 15;
+        te.setAttribute("x", left.toFixed(1)); te.setAttribute("y", foot.toFixed(1)); gEl.appendChild(te);
+        labels.push(te); boxes.push({ l: left - 4, r: left + w + 4, t: foot - 12, b: foot + 4 });
+        if (rows[i] >= 0) {
+          var tv = svgEl("text", { x: px, y: H - B + 22 + 15 * rows[i], "text-anchor": "middle" }, "c-ver");
+          tv.textContent = p.v; gEl.appendChild(tv);
+        }
         top.appendChild(gEl);
         return gEl;
       });
@@ -185,7 +195,6 @@
     var last = pts.length - 1;
     // A rating that would touch one already written stays unwritten: the point in focus is written
     // first, then the newest, the first and the releases from the newest back, then the rest.
-    // Each figure is a run of 13px monospace digits, 0.6em a character.
     function declutter(f) {
       var order = [f, last, 0], placed = [], k;
       for (k = last; k >= 0; k--) if (pts[k].v !== "main") order.push(k);
@@ -195,9 +204,7 @@
         if (i < 0 || done[i]) return;
         done[i] = 1;
         if (i > f) { labels[i].classList.remove("is-hidden"); return; }   // not reached yet: unlit with its point
-        var w = labels[i].textContent.length * 7.8,
-            bx = { l: x(i) - w / 2 - 4, r: x(i) + w / 2 + 4, t: labelY[i] - 12, b: labelY[i] + 4 };
-        var hit = placed.some(function (o) { return bx.l < o.r && bx.r > o.l && bx.t < o.b && bx.b > o.t; });
+        var bx = boxes[i], hit = placed.some(function (o) { return bx.l < o.r && bx.r > o.l && bx.t < o.b && bx.b > o.t; });
         labels[i].classList.toggle("is-hidden", hit);
         if (!hit) placed.push(bx);
       });
@@ -345,7 +352,7 @@
     [["k-orb", "An engine, at its CCRL Blitz rating"], ["k-thread", "The rating its games give Luminex"], ["k-beam", "Luminex: the rating that fits all " + opp.length]]
       .forEach(function (k) { var s = el("span"), i = el("i", k[0]); s.appendChild(i); s.appendChild(document.createTextNode(k[1])); keyRow.appendChild(s); });
     var hint = el("p", "try");
-    [["try-n", "01"], ["try-n", "To try"], ["", "Point at an engine, and its thread lights and its games appear beside"]]
+    [["try-n", "01"], ["try-n", "To try"], ["", (Lux.finePointer ? "Point at" : "Touch") + " an engine, and its thread lights and its games fill the card"]]
       .forEach(function (h) { hint.appendChild(el("span", h[0], h[1])); });
     var side = el("div", "ldr-side");
     side.appendChild(card); side.appendChild(hint);
@@ -406,13 +413,13 @@
 
     /* ---------- the stage, drawn at the size it is shown ---------- */
     var groups = [], W = 0, H = 0, X = null, yO = 0, rowY = [];
-    var built = false;
+    var frame = 0;                                    // the width the ladder was last drawn for
     function draw() {
       if (!fig.classList.contains("is-ladder")) return;
-      var w = Math.max(640, Math.floor(scroller.getBoundingClientRect().width));
-      if (!w || (built && w === W)) return;
-      W = w;
-      built = true;
+      var fw = Math.floor(scroller.getBoundingClientRect().width);
+      if (!fw || fw === frame) return;
+      frame = fw;
+      W = fw < 480 ? 640 : fw;                        // a phone's frame cannot hold the whole ladder
       stage.textContent = "";
       groups = []; rowY = [];
       var Lm = 22, Rm = 22, n = opp.length;
@@ -426,6 +433,15 @@
       var probe = document.createElement("canvas").getContext("2d"), cs = getComputedStyle(fig);
       var fontN = "600 12.5px " + cs.getPropertyValue("--sans"), fontR = "400 11px " + cs.getPropertyValue("--mono");
       function width(text, font) { probe.font = font; return probe.measureText(text).width; }
+      var names = opp.map(function (o) { return width(o.name, fontN) + 6 + width(String(o.r), fontR); });
+      // There the scale closes up until the engines within 100 points of Luminex stand in the frame with
+      // their names whole, and the ladder opens on them.
+      var near = opp.map(function (o, i) { return i; }).filter(function (i) { return Math.abs(opp[i].r - fit.v) <= 100; });
+      function reach() {
+        return near.reduce(function (m, i) { return Math.max(m, X(opp[i].r) + names[i] / 2); }, 0) -
+               near.reduce(function (m, i) { return Math.min(m, X(opp[i].r) - names[i] / 2); }, 1e9);
+      }
+      while (near.length && W > fw && reach() > fw - 12) W -= 8;
       var levels = [], labels = [];
       function place(cx, w) {
         var x0 = clamp(cx - w / 2, Lm - 4, W - Rm - w + 4);
@@ -437,7 +453,7 @@
       }
       var lp = place(X(fit.v), width("Luminex", fontN) + 6 + width(fit.v + " +- " + fit.pm, fontR));
       opp.map(function (o, i) { return i; }).sort(function (a, b) { return opp[a].r - opp[b].r; }).forEach(function (i) {
-        labels[i] = place(X(opp[i].r), width(opp[i].name, fontN) + 6 + width(String(opp[i].r), fontR));
+        labels[i] = place(X(opp[i].r), names[i]);
       });
       var LV = 21;
       yO = 34 + levels.length * LV;
@@ -506,8 +522,7 @@
       svg.appendChild(lumG);
       stage.appendChild(svg);
       stage.style.setProperty("--w", W + "px");
-      // a ladder wider than its frame opens on Luminex
-      if (scroller.scrollWidth > scroller.clientWidth + 4) scroller.scrollLeft = X(fit.v) - scroller.clientWidth / 2;
+      if (near.length) scroller.scrollLeft = Math.min.apply(null, near.map(function (i) { return labels[i].x; })) - 6;
       pick(picked, true);
     }
 
@@ -540,7 +555,7 @@
     var rt = 0;
     window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
     // the labels are placed by their measured widths: measure again once the site's fonts are in
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { W = 0; draw(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { frame = 0; draw(); });
     if (window.MutationObserver) {
       new MutationObserver(function () { readout(picked); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     }
@@ -593,7 +608,7 @@
     pipe.classList.add("is-live");
     var hint = el("p", "try pipe-try");
     hint.setAttribute("aria-hidden", "true");
-    [["try-n", "03"], ["try-n", "To try"], ["", "Point at a bar in the strip below, and the four steps run that test"]]
+    [["try-n", "03"], ["try-n", "To try"], ["", Lux.finePointer ? "Point at a bar in the strip below, and the four steps run that test" : "Touch a bar in the strip below to open its test in the record"]]
       .forEach(function (h) { hint.appendChild(el("span", h[0], h[1])); });
     pipe.parentNode.insertBefore(hint, pipe.nextSibling);
 

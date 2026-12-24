@@ -95,18 +95,23 @@
       var th = $("th", tr), td = $("td[data-th=Elo]", tr);
       if (th && td) elo[th.textContent.trim()] = td.textContent.trim();
     });
-    var runs = [];
+    // rows of one data-group are the parts of one run: data-elo names its network where that is not its first part's, and
+    // data-beside the one trained next to it from the same start, which the line climbs by first
+    var runs = [], PARTS = ["", "one part", "two parts", "three parts", "four parts", "five parts"];
     $$(".phases:not(.steps) tbody tr").forEach(function (tr) {
       var name = $("th", tr).textContent.trim(), steps = $("td[data-th=Steps]", tr).textContent.split(" to ");
-      if (/quantization/.test(name) || steps.length < 2) return;
-      var id = name.split(",")[0];
-      runs.push({ name: id, a: num(steps[0]), b: num(steps[1]), shown: $("td[data-th='Positions shown']", tr).textContent.trim(),
-                  from: $("td[data-th='Drawn from']", tr).textContent.trim(), passes: num($("td[data-th=Passes]", tr).textContent),
-                  passesText: $("td[data-th=Passes]", tr).textContent.trim(),   // "9.0", or "about 14" where the data is counted from samples
-                  elo: elo[id + "q"] || "", row: tr });
+      if (/quantization|rounding/.test(name) || steps.length < 2) return;
+      var id = name.split(",")[0], group = tr.getAttribute("data-group"), last = runs[runs.length - 1];
+      var shown = $("td[data-th='Positions shown']", tr).textContent.trim(), passes = $("td[data-th=Passes]", tr).textContent.trim();
+      var part = { a: num(steps[0]), b: num(steps[1]), shown: num(shown), passes: num(passes) };
+      if (group && last && last.group === group) { last.b = part.b; last.parts.push(part); last.rows.push(tr); return; }
+      runs.push({ name: group || id, group: group, a: part.a, b: part.b, parts: [part], rows: [tr], shown: shown,
+                  from: $("td[data-th='Drawn from']", tr).textContent.trim(),
+                  passesText: passes,                                      // "9.0", or "about 14" where the data is counted from samples
+                  elo: elo[tr.getAttribute("data-elo") || id + "q"] || "", beside: elo[tr.getAttribute("data-beside")] || "" });
     });
     if (!runs.length) return;
-    var W = 1000, H = 236, L = 18, R = 18, end = runs[runs.length - 1].b, base = 150, band = 34;
+    var W = 1000, H = 236, L = 18, R = 18, end = runs[runs.length - 1].b, base = 150, band = 34, small = false, lit = runs.length - 1;
     function x(steps) { return L + (W - L - R) * steps / end; }
     function make(tag, attrs, cls, parent) {
       var n = document.createElementNS(SVGNS, tag);
@@ -116,40 +121,72 @@
       return n;
     }
     // the staircase: each network's SPRT against the one before, added up from gen768s_03q
-    var total = 0, top = 0;
-    runs.forEach(function (r) { r.gain = parseFloat(r.elo) || 0; total += r.gain; r.sum = total; top = Math.max(top, total); });
-    function y(e) { return base - 22 - (base - 56) * e / top; }
-    var stair = "M" + x(0) + " " + y(0);
-    runs.forEach(function (r) { stair += "L" + x(r.b).toFixed(1) + " " + y(r.sum - r.gain).toFixed(1) + "L" + x(r.b).toFixed(1) + " " + y(r.sum).toFixed(1); });
-    make("path", { d: stair }, "lg-stair");
-    runs.forEach(function (r, i) {
-      var g = make("g", { "data-run": i }, "lg-run"), x0 = x(r.a), x1 = x(r.b);
-      g.style.setProperty("--i", i);
-      make("rect", { x: x0 + 1, y: base, width: Math.max(2, x1 - x0 - 2), height: band, rx: 4 }, "lg-band", g);
-      for (var p = 1; p < r.passes; p++) {
-        var sx = x0 + (x1 - x0) * p / r.passes;
-        make("line", { x1: sx, x2: sx, y1: base + 6, y2: base + band - 6 }, "lg-seam", g);
-      }
-      make("text", { x: (x0 + x1) / 2, y: base + band + 22, "text-anchor": "middle" }, "lg-name", g).textContent = r.name.replace("gen768t_", "run ").replace("gen768u_", "V6 run ");
-      make("text", { x: x1 - 4, y: y(r.sum) - 9, "text-anchor": "end" }, "lg-gain", g).textContent = r.elo.split(" ")[0];
-      make("rect", { x: x0, y: 0, width: x1 - x0, height: H }, "lg-hit", g);
+    var total = 0;
+    runs.forEach(function (r) {
+      r.climbs = [];
+      if (r.beside) r.climbs.push({ at: r.parts[0].b, elo: r.beside, first: true });
+      if (r.elo) r.climbs.push({ at: r.b, elo: r.elo });
+      r.climbs.forEach(function (c) { c.gain = parseFloat(c.elo) || 0; total += c.gain; c.sum = total; });
     });
-    for (var s = 0; s <= end; s += 2e6) {     // a mark every two million steps, as far as the line goes
-      make("text", { x: x(s), y: H - 2, "text-anchor": s ? "middle" : "start" }, "lg-axis").textContent = s ? (s / 1e6) + " million steps" : "step 0";
+    function y(e) { return base - 22 - (base - 56) * e / total; }
+    // drawn to the width it gets, so that its words keep their size on a phone, with shorter ones there
+    function draw() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var wide = svg.clientWidth || 1000;
+      small = wide < 640;
+      W = Math.max(300, Math.min(1000, Math.round(wide))); L = R = small ? 4 : 18;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      var stair = "M" + x(0) + " " + y(0);
+      runs.forEach(function (r) {
+        r.climbs.forEach(function (c) { stair += "L" + x(c.at).toFixed(1) + " " + y(c.sum - c.gain).toFixed(1) + "L" + x(c.at).toFixed(1) + " " + y(c.sum).toFixed(1); });
+      });
+      make("path", { d: stair }, "lg-stair");
+      runs.forEach(function (r, i) {
+        var g = make("g", { "data-run": i }, "lg-run"), x0 = x(r.a), x1 = x(r.b);
+        g.style.setProperty("--i", i);
+        make("rect", { x: x0 + 1, y: base, width: Math.max(2, x1 - x0 - 2), height: band, rx: small ? 2 : 4 }, "lg-band", g);
+        r.parts.forEach(function (part) {
+          for (var p = 1; p < part.passes; p++) {
+            var sx = x(part.a) + (x(part.b) - x(part.a)) * p / part.passes;
+            make("line", { x1: sx, x2: sx, y1: base + 6, y2: base + band - 6 }, "lg-seam", g);
+          }
+        });
+        make("text", { x: (x0 + x1) / 2, y: base + band + 22, "text-anchor": "middle" }, "lg-name", g).textContent =
+          r.name.replace("gen768t_0", small ? "" : "run ").replace("gen768u_01", "V6");
+        r.climbs.forEach(function (c) {
+          // left of its step and above the line, or from the edge where there is no room. On a phone the first two of a kind go under it
+          var at = x(c.at), to = c.first ? (small ? [W, 13, "end"] : [at + 6, -5, "start"]) : at > 60 ? [at - 4, -9, "end"] : small && at < 30 ? [at + 5, 13, "start"] : [0, -9, "start"];
+          make("text", { x: to[0], y: y(c.sum) + to[1], "text-anchor": to[2] }, "lg-gain", g).textContent = c.elo.split(" ")[0];
+        });
+        make("rect", { x: x0, y: 0, width: x1 - x0, height: H }, "lg-hit", g);
+      });
+      var every = small ? 4e6 : 2e6;                                        // a mark every so many steps, as far as the line goes
+      for (var s = 0; s <= end; s += every) {
+        make("text", { x: x(s), y: H - 2, "text-anchor": s ? "middle" : "start" }, "lg-axis").textContent = s ? (s / 1e6) + (small ? "M" : " million steps") : small ? "0" : "step 0";
+      }
+      $$(".lg-run", svg).forEach(function (g, i) {
+        g.addEventListener("pointerenter", function () { say(i); });
+        g.addEventListener("click", function () { say(i); });
+      });
+      say(lit);
     }
     function say(i) {
       var r = runs[i];
+      lit = i;
       $$(".lg-run", svg).forEach(function (g, k) { g.classList.toggle("is-on", k === i); });
-      runs.forEach(function (o, k) { o.row.classList.toggle("is-lit", k === i); });
-      if (read) read.textContent = r.name + ": steps " + N(r.a) + " to " + N(r.b) + ", " + r.shown + " positions shown, " + r.passesText +
-        " passes over " + r.from.replace(/^.*: /, "").replace(/ positions$/, "") + " positions" + (r.elo ? ", and its network scored " + r.elo + " Elo against the one before" : "") + ".";
+      runs.forEach(function (o, k) { o.rows.forEach(function (row) { row.classList.toggle("is-lit", k === i); }); });
+      var many = r.parts.length > 1, shown = r.parts.reduce(function (t, p) { return t + p.shown; }, 0);
+      if (read) read.textContent = r.name + ": steps " + N(r.a) + " to " + N(r.b) + (many ? " in " + PARTS[r.parts.length] + ", " + shown.toFixed(2) + " billion" : ", " + r.shown) + " positions shown" +
+        (many ? "" : ", " + r.passesText + " passes over " + r.from.replace(/^.*: /, "").replace(/ positions$/, "") + " positions") +
+        (r.elo ? ", and its network scored " + r.elo + " Elo against the one before" : "") + ".";
     }
-    $$(".lg-run", svg).forEach(function (g, i) {
-      g.addEventListener("pointerenter", function () { say(i); });
-      g.addEventListener("click", function () { say(i); });
-    });
     fig.classList.add("is-live");
-    say(runs.length - 1);
+    draw();
+    var wait = 0, was = svg.clientWidth;
+    window.addEventListener("resize", function () {
+      clearTimeout(wait);
+      wait = setTimeout(function () { if (svg.clientWidth !== was) { was = svg.clientWidth; draw(); } }, 150);
+    });
     if (motion) Lux.onVisible(fig, function () { fig.classList.add("is-drawn"); }, 0.3);
     else fig.classList.add("is-drawn");
   })();

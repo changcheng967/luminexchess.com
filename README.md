@@ -13,10 +13,10 @@ is on screen (the card carries a copy of everything it shows, taken at the last 
 | Address | File | What it holds |
 |---|---|---|
 | `/` | `site/index.html` | The ride (a real position pulled back to every game the bench has played), the strength (the newest gauntlet, the release against the one before it, the independent lists CCRL 40/15 and the Computer Chess Index, and the bot luminexbot live on Lichess), the method, three scenes from inside the engine, the chronicle with the rating chart, downloads |
-| `/games/` | `site/games/index.html` | The game viewer: two of Luminex's six wins against Stockfish 19 in gauntlet 12, with both engines' scores |
+| `/games/` | `site/games/index.html` | The game viewer: five of Luminex's wins against Stockfish 19 in gauntlet 14, with both engines' scores |
 | `/tests/` | `site/tests/index.html` | The record of every SPRT, and what is not in it |
-| `/engine/` | `site/engine/index.html` | A search growing in light behind the title, real searches replayed live, the six parts (each a moving glyph), the search explained step by step, speed, the clock with a simulator of the engine's own time manager, the network with its inputs and V5's relations lit on a board and its generations, and training, its runs drawn as a lineage |
-| `/download/` | `site/download/index.html` | Every build of the release, the development build, how to run and build it, questions |
+| `/engine/` | `site/engine/index.html` | A search growing in light behind the title, real searches replayed live, the six parts (each a moving glyph), the search explained step by step, the chance of a quiet move to teach by hand, speed, the clock with a simulator of the engine's own time manager, the network with its inputs, its relations and V8's rows lit on a board whose pawns can be moved, its generations, and training, its runs drawn as a lineage |
+| `/download/` | `site/download/index.html` | Every build of the release, the development build with a link to each of its files, how to run and build it, questions |
 | any missing page | `site/404.html` | A lone knight |
 
 Addresses from the time the site was one page still work: `/#strength`, `/#testing`,
@@ -40,8 +40,11 @@ Addresses from the time the site was one page still work: `/#strength`, `/#testi
   colours, the wall of every run in boards of 64) and the chess the figures need
   (`Lux.chess`: a FEN's squares, what a piece attacks). `ride.js` is the home page's ride,
   `knight.js` the living logo, `wallview.js` the tests page's wall, `inputs.js` the engine
-  page's inputs and V5's relations, `think.js` its replayed searches, `tree.js` the search
-  growing behind its title, `clock.js` its clock simulator, `term.js` the download page's terminal
+  page's network inputs, their relations and the board whose pawns can be moved, `rows.js` V8's
+  rows for pawn shapes, the balance and passed pawns, worked out as the engine does it,
+  `odds.js` the chance of a quiet move, the search's own learning rule with its constants,
+  `think.js` the replayed searches, `tree.js` the search growing behind the title, `clock.js`
+  the clock simulator, `term.js` the download page's terminal
   (a recorded session replayed at the engine's pace). `home.js` (the ride's sections: the ladder
   drawn from the gauntlet's rows, the four steps running the strip's newest tests, the chronicle),
   `viewer.js` (with the games page's field of every game), `tests.js` (with the river of every
@@ -167,8 +170,8 @@ a range "2 to 4" and a negative number "-1.4".
   default (`--via ""` fetches from this machine). The count of games is the bench's own
   (its Users page), which includes games of workloads deleted later, where the sum over the
   listed workloads does not.
-  The home page's ride does not read `gauntlet.json`: it zooms out from a game of gauntlet 12 to
-  that gauntlet's twelve matches, so it draws `site/assets/data/gauntlet-12.json`, a copy kept as
+  The home page's ride does not read `gauntlet.json`: it zooms out from a game of gauntlet 14 to
+  that gauntlet's twelve matches, so it draws `site/assets/data/gauntlet-14.json`, a copy kept as
   it was. A new gauntlet changes the strength figure, the footnote and every `@g` value, not the
   ride. New showcase games change the ride too (its first game, `data-ply`, `data-test`, the
   copy of their gauntlet and the five scales' words), and the games page's hero holds the
@@ -184,18 +187,25 @@ a range "2 to 4" and a negative number "-1.4".
   wall of games (the home page's ride and the tests page). Run it with `bench_update.py --write`
   so the wall's cells and the count of games beside it come from the same moment.
 - `tools/lichess.py` takes the copy of the bot account luminexbot that the home page's Lichess
-  card carries, `site/assets/data/lichess.json`: its ratings with their histories, every game
+  card carries, `site/assets/data/lichess.json`: its ratings with their histories (worked out from
+  the games, since Lichess's own rating history has been empty for the account since 18 December
+  2026), every game
   it has played against another account (as Lichess counts them on its profile, so games
   against Lichess's own computer are left out) and the last game's final position. `--check`
   says how far the copy is behind Lichess. It reads Lichess from this machine, one request at
   a time. Then run `tools/stamp.py`.
-- `tools/select_games.py` and `tools/export_games.py` choose and write the two games in
+- `tools/rows.py NETWORK.nnue` writes `site/assets/data/rows.json`, the pawn shapes and balances
+  that have a row of their own in main's network, read from the network file and packed (38 KB
+  to download). `rows.js` was compared with an independent reading of the same file in plain
+  Python on 6,000 positions, and every row was the same.
+- `tools/select_games.py` and `tools/export_games.py` choose and write the games in
   `site/assets/data/` (`games.json` and the PGN), and their docstrings name the archive the
-  current games come from. Since 19 December 2026 they are two of Luminex's six wins against
-  Stockfish 19 in gauntlet 12 (test 576), the most level start of the six and the only win as
-  Black. The first game is also
-  the home page's ride and the engine page's network inputs. The replays search positions of
-  v6.7.0's wins in gauntlet 8, the games the page showed until 18 December 2026.
+  current games come from. Since 24 December 2026 they are five of Luminex's 25 wins against
+  Stockfish 19 in gauntlet 14 (test 944), two as White and three as Black. The viewer takes any
+  number of games, and `cells.js` (`shownWin`) says which of a match's lit cells stands for
+  which. The first game is also the home page's ride and the engine page's network inputs. The
+  replays search positions of v6.7.0's wins in gauntlet 8, the games the page showed until
+  18 December 2026.
 
 ## Hosting
 
@@ -320,6 +330,20 @@ carries, with its test. Since 22 November 2026, at the owner's wish, the trainin
 (a step is 131,072 positions) and the text under it, with v6.6.0's network kept as one line of
 history. So do the sentence about positions shown on the home page and the `since` sentence in
 `gauntlet.json`.
+
+A network of V8's design brings its own vocabulary, so run `tools/rows.py` on its file. If the
+numbers of rows change, they stand in `rows.js`, `inputs.js` and the engine page. A new design
+also changes the six layers, the parts list, the generation cards and the inputs figure.
+
+The table of runs feeds the chart above it (`engine.js`): rows with the same `data-group` are
+the parts of one run, `data-elo` names its network in the table of networks, and `data-beside`
+a network trained next to it from the same start.
+
+### A change to the search
+
+The section on quiet moves works with the constants of `src/params.h` (`LESSON_RATE` and what
+follows it, `QUIET_ODDS_FLOOR`, `NODE_START`), copied into `odds.js`. When a tune moves them on
+main, copy them again, and read `teach_by_search` in `src/search.cpp` for a change of the rule.
 
 ### CCRL 40/15
 

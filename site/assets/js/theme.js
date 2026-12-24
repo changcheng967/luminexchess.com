@@ -43,8 +43,8 @@
   (function () {
     var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
     var s = (plat + " " + (navigator.userAgent || "")).toLowerCase();
-    var os = /android|iphone|ipad|ipod/.test(s) ? null : s.indexOf("win") !== -1 ? "windows" : s.indexOf("mac") !== -1 ? "mac"
-           : s.indexOf("linux") !== -1 || s.indexOf("x11") !== -1 ? "linux" : null;
+    var os = /iphone|ipad|ipod/.test(s) ? null : /android/.test(s) ? "arm" : s.indexOf("win") !== -1 ? "windows" : s.indexOf("mac") !== -1 ? "mac"
+           : s.indexOf("linux") !== -1 || s.indexOf("x11") !== -1 ? (/aarch64|arm64|armv8/.test(s) ? "arm" : "linux") : null;
     if (os) root.setAttribute("data-os-match", os);
   })();
 

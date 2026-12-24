@@ -34,7 +34,7 @@
   function ease(t) { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   /* ---------- geometry of the nested drawing, in cells of a match's field ---------- */
-  var FCOLS = 40, HEAD = 7, GAPX = 8, GAPY = 7, FILM = 13;   // FILM, frames a row, grows with a long game (below)
+  var FCOLS = 40, HEAD = 7, GAPX = 8, GAPY = 7, FILM = 13;   // FILM, frames a row, goes by the game's length (below)
   var PLY = +(sec.getAttribute("data-ply") || 14);      // the position the ride starts from
 
   var pal = null, col = {};
@@ -474,7 +474,10 @@
     var st = Math.round(u);
     if (Math.abs(u - st) > 0.3) return "";
     var touch = Lux.finePointer ? "Point at" : "Touch";
-    if (st === 0 && game) return moveLabel(PLY) + ": Luminex " + ownScore(lastBy("l", PLY)) + ", depth " + lastBy("l", PLY).depth + ". " + touch + " a piece";
+    if (st === 0 && game) {
+      var last = lastBy("l", PLY), told = ownScore(last), end = /#$/.test(last.san);
+      return moveLabel(PLY) + ": " + (end ? told : "Luminex " + told + ", depth " + last.depth) + ". " + touch + " a piece";
+    }
     if (st === 1) return "Each frame is a position, and the bar under it is Luminex's own score";
     if (st === 2) return "A lit cell is a win, a dim one a draw, a dark one a loss";
     if (st === 3) return "Strongest opponent first. " + touch + " a field for its score";
@@ -482,13 +485,13 @@
     return "";
   }
   function lastBy(who, k) { for (var i = k; i >= 0; i--) if (game.plies[i].by === who) return game.plies[i]; return game.plies[0]; }
-  // the game on the games page that a win of the ride's match stands for: its first win is the ride's
-  // game, its next wins the next games from the same match, in their order there. -1 for any other cell
+  // the game on the games page that a win of the ride's match stands for (C.shownWin: the match's first win is the
+  // ride's game, the others are spread over the field). -1 for any other cell
   function shownGame(field, cell) {
-    var j = field === hero ? hero.by[C.WIN].indexOf(cell) : -1;
-    for (var i = 0; j >= 0 && i < games.length; i++) {
-      if (games[i].match && games[i].match.test === hero.test && j-- === 0) return i;
-    }
+    if (field !== hero) return -1;
+    var same = [];
+    games.forEach(function (g, i) { if (g.match && g.match.test === hero.test) same.push(i); });
+    for (var j = 0; j < same.length; j++) if (C.shownWin(hero.by[C.WIN], j, same.length) === cell) return same[j];
     return -1;
   }
   function pick() {
@@ -535,7 +538,7 @@
         } else text = squareName(hover.sq) + ", an empty square";
       } else if (hover.kind === "frame") {
         var p = game.plies[hover.k], who = p.by === "l" ? "Luminex" : (game.white === "Luminex" ? game.black : game.white);
-        text = moveLabel(hover.k) + ": " + who + " " + ownScore(p) + (p.depth ? ", depth " + p.depth : "");
+        text = moveLabel(hover.k) + ": " + (/#$/.test(p.san) ? "" : who + " ") + ownScore(p) + (p.depth && !/#$/.test(p.san) ? ", depth " + p.depth : "");
       } else if (hover.kind === "cell") {
         var shown = shownGame(hover.field, hover.cell);
         text = shown >= 0 ? "The win: " + games[shown].title : hover.value === C.WIN ? "A win" : hover.value === C.DRAW ? "A draw" : "A loss";
@@ -625,8 +628,8 @@
       game = games[0];
       positions = game.plies.map(function (p) { return parseFen(p.fen); });
       PLY = clamp(PLY, 0, positions.length - 1);
-      // the film fills its one cell: a game of more than 13 x 13 positions gets more frames a row, so its end stays inside
-      FILM = Math.max(13, Math.ceil(Math.sqrt(positions.length)));
+      // the film fills its one cell: as many frames a row as rows, so a short game has large ones and a long one ends inside
+      FILM = Math.max(8, Math.ceil(Math.sqrt(positions.length)));
       wallRuns = got[2].runs;
       readPieces();
       readColours();
@@ -652,18 +655,25 @@
   if (motion) {
     window.addEventListener("scroll", measure, { passive: true });
     window.addEventListener("resize", function () { resize(); });
-    canvas.addEventListener("pointermove", function (e) {
-      var r = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.on = true;
+    // A pointer reads what it is over and opens it with a click. A finger reads with one tap, which stays until
+    // the page scrolls, and opens what it has read with another tap on the same spot.
+    var finger = false, again = false;
+    function point(e) {
+      var r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (e.type === "pointerdown") {
+        finger = e.pointerType !== "mouse";
+        again = finger && pointer.on && Math.abs(x - pointer.x) < 16 && Math.abs(y - pointer.y) < 16;
+      }
+      if (again) return;
+      pointer.x = x; pointer.y = y; pointer.on = true;
       schedule();
-    });
-    canvas.addEventListener("pointerdown", function (e) {
-      var r = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.on = true;
-      schedule();
-    });
-    canvas.addEventListener("pointerleave", function () { pointer.on = false; schedule(); });
+    }
+    canvas.addEventListener("pointermove", point);
+    canvas.addEventListener("pointerdown", point);
+    canvas.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { pointer.on = false; schedule(); } });
+    window.addEventListener("scroll", function () { if (finger && pointer.on) { pointer.on = again = false; schedule(); } }, { passive: true });
     canvas.addEventListener("click", function () {
+      if (finger && !again) return;
       var href = hover && hover.kind === "run" ? C.runHref(hover.run, !!hover.run.e) : null;
       if (href) window.location.href = href;
       else if (hover && hover.kind === "cell" && hover.value === C.WIN) {

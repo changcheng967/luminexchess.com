@@ -300,10 +300,19 @@
   };
   Odo.prototype.roll = function () {
     this.digits.forEach(function (d) { d.r.style.setProperty("--v", d.v); });
+    this.rest();
+  };
+  // once its digits stand a number shows them plainly, since the window a digit rolls in would cut the light around it
+  Odo.prototype.rest = function () {
+    var vis = this.vis;
+    clearTimeout(this.wait);
+    vis.classList.remove("is-rest");
+    this.wait = setTimeout(function () { vis.classList.add("is-rest"); }, 700 + 30 * this.digits.length);
   };
   // back to zero at once, then roll up again to the number shown
   Odo.prototype.replay = function () {
     var self = this;
+    this.rest();
     this.vis.classList.add("is-reset");
     this.digits.forEach(function (d) { d.r.style.setProperty("--v", 0); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { self.vis.classList.remove("is-reset"); self.roll(); }); });
@@ -330,6 +339,7 @@
       }
     }
     this.text = text;
+    this.rest();
   };
   Lux.odo = function (node) {
     if (node._odo) return node._odo;
@@ -383,10 +393,11 @@
     var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
     var s = (plat + " " + (navigator.userAgent || "")).toLowerCase();
     var os = null;
-    if (/android|iphone|ipad|ipod/.test(s)) os = null;
+    if (/iphone|ipad|ipod/.test(s)) os = null;
+    else if (/android/.test(s)) os = "arm";                       // one file serves Android and 64-bit ARM Linux
     else if (s.indexOf("win") !== -1) os = "windows";
     else if (s.indexOf("mac") !== -1) os = "mac";
-    else if (s.indexOf("linux") !== -1 || s.indexOf("x11") !== -1) os = "linux";
+    else if (s.indexOf("linux") !== -1 || s.indexOf("x11") !== -1) os = /aarch64|arm64|armv8/.test(s) ? "arm" : "linux";
     Lux.os = os;
     if (!os) return;
     $$('[data-os="' + os + '"]').forEach(function (card) { card.classList.add("is-recommended"); });
@@ -488,10 +499,17 @@
       });
     }
     // The development build is a pre-release that every push to main replaces. Its name changes
-    // with it, so the page links to the list of releases and only says which build is there now.
+    // with it, so the page's links go to the list of releases until this says which build is there now.
     function applyDev(rel) {
-      var date = rel && fmtDate(rel.published_at);
+      var date = rel && fmtDate(rel.published_at), byName = {};
       if (!rel || !rel.tag_name || !date) return;
+      (rel.assets || []).forEach(function (a) { byName[a.name] = a; });
+      $$("[data-dev-asset]").forEach(function (link) {
+        var a = byName[link.getAttribute("data-dev-asset")], size = $("[data-dev-size]", link);
+        if (!a) return;
+        link.href = a.browser_download_url;
+        if (size) size.textContent = fmtSize(a.size);
+      });
       $$("[data-dev-name]").forEach(function (n) { n.textContent = rel.tag_name; });
       $$("[data-dev-date]").forEach(function (n) { n.textContent = date; n.setAttribute("datetime", rel.published_at.slice(0, 10)); });
       $$("[data-dev]").forEach(function (n) { n.hidden = false; });

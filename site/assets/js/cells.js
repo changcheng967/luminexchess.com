@@ -45,6 +45,9 @@
     }
     return a;
   }
+  // of a match's lit cells, the one that stands for the j-th of the n games shown from it: the first for the first,
+  // the others spread over the field
+  function shownWin(wins, j, n) { return j < n && n <= wins.length ? wins[Math.floor(j * wins.length / n)] : -1; }
 
   /* ---------- colours, read from the stylesheet so both themes are its business ---------- */
   var probe = null;
@@ -267,7 +270,7 @@
 
   Lux.cells = {
     LOSS: LOSS, DRAW: DRAW, WIN: WIN, TUNE: TUNE, TUNE_DRAW: TUNE_DRAW, GONE: GONE,
-    rng: rng, scatter: scatter, rgba: rgba, palette: palette, fieldBitmap: fieldBitmap, Wall: Wall,
+    rng: rng, scatter: scatter, shownWin: shownWin, rgba: rgba, palette: palette, fieldBitmap: fieldBitmap, Wall: Wall,
     runLine: runLine, runHref: runHref
   };
   Lux.chess = { parseFen: parseFen, attacks: attacks, mask: mask, squareName: squareName, NAMES: NAMES, FILES: FILES };

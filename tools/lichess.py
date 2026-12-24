@@ -83,29 +83,34 @@ def player(p):
 
 def read():
     user = json.loads(get("/api/user/" + BOT))
-    hist = json.loads(get("/api/user/%s/rating-history" % BOT))
     raw = get("/api/games/user/%s?moves=false&opening=true&lastFen=true&clocks=false&evals=false" % BOT,
               accept="application/x-ndjson")
     games = [json.loads(line) for line in raw.splitlines() if line.strip()]
-    return user, hist, games
+    return user, games
 
 
-def build(user, hist, games):
+def build(user, games):
     now = datetime.datetime.now(datetime.timezone.utc)
-    history = {h["name"].lower(): h["points"] for h in hist}
+    # the games Lichess's profile counts: against other accounts, not against its own computer
+    played = [g for g in games if g.get("source") != "ai" and g.get("status") not in ("created", "started")]
+    played.sort(key=lambda g: g["createdAt"])
+
+    # A rating's history has a point a day, the rating after the day's last rated game, worked out from the
+    # games. Lichess has an address for it too (rating-history), but since 18 December 2026 it has answered an
+    # empty list for this account. Until then the two agreed.
+    history = {}
+    for g in sorted((g for g in played if g.get("rated")), key=lambda g: g.get("lastMoveAt") or g["createdAt"]):
+        us = g["players"]["white" if side(g) == "w" else "black"]
+        day = utc(g.get("lastMoveAt") or g["createdAt"]).strftime("%Y-%m-%d")
+        history.setdefault(g["speed"], {})[day] = us["rating"] + (us.get("ratingDiff") or 0)
     perfs = []
     for key, name in PERFS:
         p = (user.get("perfs") or {}).get(key) or {}
         if not p.get("games"):
             continue
-        points = [["%04d-%02d-%02d" % (y, m + 1, d), r] for y, m, d, r in history.get(key, [])]
         perfs.append({"key": key, "name": name, "rating": p["rating"], "rd": p.get("rd"), "prog": p.get("prog", 0),
-                      "games": p["games"], "prov": bool(p.get("prov")), "history": points,
+                      "games": p["games"], "prov": bool(p.get("prov")), "history": [list(q) for q in history.get(key, {}).items()],
                       "href": "%s/@/%s/perf/%s" % (API, BOT, key)})
-
-    # the games Lichess's profile counts: against other accounts, not against its own computer
-    played = [g for g in games if g.get("source") != "ai" and g.get("status") not in ("created", "started")]
-    played.sort(key=lambda g: g["createdAt"])
     rows = []
     for g in played:
         me = side(g)

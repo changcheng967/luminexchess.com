@@ -12,9 +12,9 @@ and depth, converted to White's point of view. Needs python-chess.
 The ranking was written for the 100-game match against Stash 37 of 10 November 2026
 (luminex_vs_stash37_20261110.pgn, in the engine repository's out/ folder), whose games
 57 and 33 the page showed until 18 November. The games shown since were not ranked by it.
-Since 19 December 2026 they are two of Luminex's six wins against Stockfish 19 in gauntlet
-12, chosen by hand (the most level start of the six, and the only win as Black), and
-export_games.py reads their PGN files directly through load() and export() below.
+Since 24 December 2026 they are three of Luminex's wins against Stockfish 19 in gauntlet
+14, chosen by hand from every win of the match, and export_games.py reads their PGN files
+directly through load() and export() below.
 """
 import json
 import re

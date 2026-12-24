@@ -1,7 +1,8 @@
 /* luminexchess.com: the wall on the tests page. Every game the bench has played,
    one cell each, in boards of 64. Point at a run to read it, select it to go to
-   its row in the record (or to its page on the bench). The record below is the
-   same information as text. */
+   its row in the record (or to its page on the bench). A finger reads a run with
+   one tap and goes there with the next. The record below is the same information
+   as text. */
 (function () {
   "use strict";
 
@@ -11,6 +12,7 @@
   var canvas = fig.querySelector(".wall-canvas"), read = fig.querySelector("[data-wall-read]");
   if (!canvas || !canvas.getContext || !read) return;
   var ctx = canvas.getContext("2d");
+  if (!Lux.finePointer) read.textContent = read.textContent.replace("Point at a run to read it.", "Touch a run to read it, and again to open it.");
   var start = read.textContent;
   var wall = null, pal = null, ink = {}, aspectFor = 0;
   var view = { w: 0, h: 0, s: 1, x: 0, y: 0 }, hover = null, pointer = { x: 0, y: 0, on: false }, raf = 0;
@@ -74,14 +76,20 @@
     ctx.strokeStyle = ink.line; ctx.lineWidth = 1.5; ctx.stroke();
   }
   function ask() { if (!raf) raf = requestAnimationFrame(draw); }
+  var firstTap = false;                        // a finger's tap that has just picked another run: it reads, and does not open
+  function at(dx, dy) { return wall.at((pointer.x + dx - view.x) / view.s, (pointer.y + dy - view.y) / view.s); }
   function pick(e) {
     var r = canvas.getBoundingClientRect();
     pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.on = true;
-    var hit = wall.at((pointer.x - view.x) / view.s, (pointer.y - view.y) / view.s);
+    var hit = at(0, 0);
+    // a finger that lands in a gap between runs gets the one beside it
+    if (!hit && e.pointerType !== "mouse") [[4, 0], [-4, 0], [0, 4], [0, -4], [8, 0], [-8, 0]].some(function (d) { return (hit = at(d[0], d[1])); });
     var was = hover ? hover.index : -1;
     hover = hit ? { index: hit.index, run: hit.run } : null;
     canvas.style.setProperty("cursor", hover && C.runHref(hover.run, rows[hover.run.id]) ? "pointer" : "default");
-    if ((hover ? hover.index : -1) !== was) read.textContent = hover ? C.runLine(hover.run) : start;
+    var other = (hover ? hover.index : -1) !== was;
+    if (other) read.textContent = hover ? C.runLine(hover.run) : start;
+    if (e.type === "pointerdown") firstTap = e.pointerType !== "mouse" && other;
     if (Lux.pointerAway) Lux.pointerAway(!!hover && Lux.finePointer);
     ask();
   }
@@ -96,13 +104,15 @@
       draw();
       canvas.addEventListener("pointermove", pick);
       canvas.addEventListener("pointerdown", pick);
-      canvas.addEventListener("pointerleave", function () {
+      canvas.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "mouse") return;           // the finger is gone, and what it picked stays
         pointer.on = false; hover = null; read.textContent = start;
         if (Lux.pointerAway) Lux.pointerAway(false);
         ask();
       });
       canvas.addEventListener("click", function () {
-        var href = hover ? C.runHref(hover.run, rows[hover.run.id]) : null;
+        var href = hover && !firstTap ? C.runHref(hover.run, rows[hover.run.id]) : null;
+        firstTap = false;
         if (href) window.location.href = href;
       });
       var t = 0;

@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/download/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=46"></script>
+  <script src="/assets/js/theme.js?v=47"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,10 +23,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=46">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=46">
-  <script src="/assets/js/site.js?v=46" defer></script>
-  <script src="/assets/js/term.js?v=46" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=47">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=47">
+  <script src="/assets/js/site.js?v=47" defer></script>
+  <script src="/assets/js/term.js?v=47" defer></script>
 </head>
 <body class="page-download">
   <!-- @sprite -->
@@ -156,7 +156,7 @@
         </div>
         <div class="builds">
           <h2 class="builds-title" id="builds-title">Every build of <span data-release-tag>v6.7.0</span></h2>
-          <p class="builds-lede">One binary a platform, built by clang 23. The Linux and Windows ones carry the network's kernels for every instruction set, from AVX-512 VNNI down to a baseline, and use the best the processor supports. Every binary has the network, gen768u_01q, built in and plays at full strength by itself.</p>
+          <p class="builds-lede">One binary a platform, built by clang 23. The Linux and Windows ones carry the network's kernels for every instruction set, from AVX-512 VNNI down to a baseline, and use the best the processor supports. Every binary has the network, gen768u_01q, built in and plays at full strength by itself. For ARM Linux and Android there is a file in the <a href="#dev">development build</a>, and there will be one in every release after this.</p>
           <table class="builds-table" aria-labelledby="builds-title">
             <thead>
               <tr><th scope="col">Platform</th><th scope="col">File</th><th scope="col">Processor</th><th scope="col">Needs</th></tr>
@@ -175,12 +175,18 @@
             <p class="devbuild-now mono" data-dev hidden>Now <span data-dev-name></span>, <time data-dev-date></time></p>
           </div>
           <div class="devbuild-text">
-            <p>Every push to main that passes its checks publishes a build, which replaces the one before, so there is only ever one. It carries whatever network is on main: at present gen768u_01q, the network inside v6.7.0, +7.49 +- 4.44 Elo over the one before it (<a href="https://bench.luminexchess.com/test/319/">test 319</a>). It is not a numbered release: for anything that needs a fixed version, take v6.7.0 above.</p>
-            <p class="devbuild-fine">Built as the release is: one binary a platform by clang 23, the network attached as a file of its own. The program names itself <code>Luminex dev-YYYYMMDD-</code> and the first eight characters of its commit.</p>
+            <p>Every push to main that passes its checks publishes a build, which replaces the one before, so there is only ever one. It carries whatever network is on main: at present gen1024w_02q, the first that reads pawn shapes, +25.47 +- 8.81 Elo over the one before it (<a href="https://bench.luminexchess.com/test/903/">test 903</a>). It is not a numbered release: for anything that needs a fixed version, take v6.7.0 above.</p>
+            <p class="devbuild-fine">Built as the release is: one binary a platform by clang 23, the network inside and attached as a file of its own. The program names itself <code>Luminex dev-YYYYMMDD-</code> and the first eight characters of its commit.</p>
           </div>
+          <ul class="dev-files" aria-label="The development build, a file a system">
+            <li><a class="dev-file" data-os="windows" data-dev-asset="luminex-windows-x86-64.exe" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">Windows</span><span class="dev-needs">x86-64 with POPCNT</span><span class="dev-size mono" data-dev-size>175 MB</span></a></li>
+            <li><a class="dev-file" data-os="linux" data-dev-asset="luminex-linux-x86-64" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">Linux</span><span class="dev-needs">x86-64-v2, glibc 2.35 or newer</span><span class="dev-size mono" data-dev-size>176 MB</span></a></li>
+            <li><a class="dev-file" data-os="mac" data-dev-asset="luminex-macos-arm64" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">macOS</span><span class="dev-needs">Apple silicon, macOS 13.3 or newer</span><span class="dev-size mono" data-dev-size>176 MB</span></a></li>
+            <li><a class="dev-file" data-os="arm" data-dev-asset="luminex-linux-arm64" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">ARM Linux and Android</span><span class="dev-needs">any 64-bit one, nothing to install</span><span class="dev-size mono" data-dev-size>176 MB</span></a></li>
+          </ul>
           <a class="btn btn-ghost devbuild-go" href="https://github.com/changcheng967/Luminex/releases">
             <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-            <span>Development build on GitHub</span>
+            <span>Its notes and network on GitHub</span>
           </a>
         </aside>
       </div>
@@ -245,11 +251,11 @@ cmake --build build --config Release</code></pre>
             </details>
             <details>
               <summary><span>Which download should I pick?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-              <p>There is one for each system. The Linux and Windows builds carry the network's kernels for every instruction set and use the best the processor supports: the Linux one needs SSE4.2 and POPCNT (x86-64-v2) and glibc 2.35 or newer (Ubuntu 22.04 or newer), the Windows one a processor with POPCNT and nothing installed. Macs need Apple silicon and macOS 13.3 or newer. <a href="#builds-title">The table</a> lists every build, and this page marks the one for your system.</p>
+              <p>There is one for each system. The Linux and Windows builds carry the network's kernels for every instruction set and use the best the processor supports: the Linux one needs SSE4.2 and POPCNT (x86-64-v2) and glibc 2.35 or newer (Ubuntu 22.04 or newer), the Windows one a processor with POPCNT and nothing installed. Macs need Apple silicon and macOS 13.3 or newer. For a 64-bit ARM Linux machine or an Android phone, take the <a href="#dev">development build</a>'s <code>luminex-linux-arm64</code>, a single static file for both (<a href="https://github.com/changcheng967/Luminex/pull/235">#235</a>), which v6.7.0 does not have yet. <a href="#builds-title">The table</a> lists every build of the release, and this page marks the one for your system.</p>
             </details>
             <details>
               <summary><span>Does it support Chess960 or endgame tablebases?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-              <p>Chess960, not yet: Luminex plays standard chess only. Syzygy tablebases, on main. v6.7.0 plays endgames with search and evaluation alone, and answers <code>SyzygyPath</code>, like any other option it does not use, with an <code>info string</code> line (<a href="https://github.com/changcheng967/Luminex/pull/145">#145</a>). Since 30 November main reads the tables with a reader of its own (<a href="https://github.com/changcheng967/Luminex/pull/160">#160</a>), and so does the <a href="#dev">development build</a>: set <code>SyzygyPath</code> to the folder that holds them, or to several, separated by <code>;</code> on Windows and <code>:</code> elsewhere. The tables are Ronald de Man's. The format was learned from the reader in python-chess, by Niklas Fiekas, and the ranking of the root's moves and the probes in the search follow Stockfish's.</p>
+              <p>Chess960, not yet: Luminex plays standard chess only. Syzygy tablebases, on main. v6.7.0 plays endgames with search and evaluation alone, and answers <code>SyzygyPath</code>, like any other option it does not use, with an <code>info string</code> line (<a href="https://github.com/changcheng967/Luminex/pull/145">#145</a>). Since 30 November main reads the tables (<a href="https://github.com/changcheng967/Luminex/pull/160">#160</a>), and so does the <a href="#dev">development build</a>: set <code>SyzygyPath</code> to the folder that holds them, or to several, separated by <code>;</code> on Windows and <code>:</code> elsewhere. The tables are Ronald de Man's. The steps from a table's entry to a position's value follow python-chess, by Niklas Fiekas, and de Man's own probing code (<a href="https://github.com/changcheng967/Luminex/pull/242">#242</a>), and the ranking of the root's moves and the probes in the search follow Stockfish's.</p>
             </details>
           </div>
           <div class="faq-col">
@@ -259,7 +265,7 @@ cmake --build build --config Release</code></pre>
             </details>
             <details>
               <summary><span>How strong is it, really?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-              <p>v6.7.0: 3662 +- 8 on the CCRL Blitz scale, from a gauntlet of 8,876 games of its search and network against eleven rated engines (<a href="https://bench.luminexchess.com/gauntlet/8/">gauntlet 8</a>), and +314.92 +- 14.52 Elo against v6.6.0 over 2,010 games of self-play. The development build has moved on: main of <!--@g:day-->18 December<!--/@g:day--> played twelve rated engines, Stockfish 19 among them, and was rated <!--@g:rating-->3719 +- 5<!--/@g:rating--> over <!--@g:games-->9,692<!--/@g:games--> games. All of it was measured on OpenBench and none of it is an entry on a rating list. See <a href="/#strength">Strength</a> for the numbers.</p>
+              <p>v6.7.0: 3662 +- 8 on the CCRL Blitz scale, from a gauntlet of 8,876 games of its search and network against eleven rated engines (<a href="https://bench.luminexchess.com/gauntlet/8/">gauntlet 8</a>), and +314.92 +- 14.52 Elo against v6.6.0 over 2,010 games of self-play. The development build has moved on: main of <!--@g:day-->24 December<!--/@g:day--> played twelve rated engines, Stockfish 19 among them, and was rated <!--@g:rating-->3771 +- 8<!--/@g:rating--> over <!--@g:games-->9,714<!--/@g:games--> games. All of that was measured on the project's own OpenBench. Two independent lists rate v6.7.0 too, CCRL 40/15 and the Computer Chess Index. See <a href="/#strength">Strength</a> for all the numbers.</p>
             </details>
             <details>
               <summary><span>How are changes tested?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -310,7 +316,7 @@ cmake --build build --config Release</code></pre>
         </div>
       </div>
       <div class="ftr-base">
-        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,692<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->18 December<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
+        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,714<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->24 December<!--/@g:day--> with the <!--@g:network-->gen1024w_02q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
         <p>Set in Schibsted Grotesk and Fragment Mono, both under the SIL Open Font License. The pieces and diagrams are drawn for this site.</p>
         <p>© 2025 to 2026 Chang Cheng</p>
       </div>

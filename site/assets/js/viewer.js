@@ -16,10 +16,22 @@
   var movesEl = $("moves"), chipsEl = $("chips"), plot = $("plot"), marksEl = $("marks"), drawEl = $("draw");
   var playBtn = root.querySelector('[data-act="play"]');
 
+  // beside the text there is room under the board, so the moves stand there. On one column they follow the key moments
+  var boardCol = root.querySelector(".viewer-board"), sideCol = root.querySelector(".viewer-side");
+  var twoCols = window.matchMedia("(min-width: 900.02px)");
+  function placeMoves() {
+    (twoCols.matches ? boardCol : sideCol).appendChild(movesEl);
+    if (game && ply >= 0) scrollMoveIntoView(moveButtons[ply]);      // a list that is moved starts at its top again
+  }
+  placeMoves();
+  if (twoCols.addEventListener) twoCols.addEventListener("change", placeMoves);
+
   var board = new Lux.Board(boardEl, { coords: true });
 
   /* ---------- the light a piece throws: the squares it attacks, under the pointer ---------- */
-  var hintEl = root.querySelector(".viewer-hint"), hintText = hintEl ? hintEl.textContent : "";
+  var hintEl = root.querySelector(".viewer-hint");
+  if (hintEl && !Lux.finePointer) hintEl.textContent = "Touch a piece to light the squares it attacks";    // no pointer, and mostly no keys
+  var hintText = hintEl ? hintEl.textContent : "";
   var atkLayer = el("div", "atk-layer"), atkFrom = el("span", "atk atk-from"), atkCells = [];
   atkLayer.setAttribute("aria-hidden", "true");
   atkLayer.appendChild(atkFrom);
@@ -164,11 +176,14 @@
     else if (bottom > movesEl.scrollTop + movesEl.clientHeight - 6) movesEl.scrollTop = bottom - movesEl.clientHeight + 6;
   }
   function showMove() {
+    var inList = movesEl.contains(document.activeElement);
     moveButtons.forEach(function (b, k) {
       var on = k === ply;
       b.classList.toggle("is-current", on);
+      b.tabIndex = k === Math.max(ply, 0) ? 0 : -1;        // Tab stops at the move on the board, the arrow keys go on from there
       if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
     });
+    if (inList) moveButtons[Math.max(ply, 0)].focus({ preventScroll: true });
     if (ply >= 0) scrollMoveIntoView(moveButtons[ply]); else movesEl.scrollTop = 0;
     boardEl.setAttribute("aria-label", ply < 0
       ? "Chess board, starting position after the opening moves"
@@ -453,7 +468,7 @@
           root.scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "start" });
         });
         frame.appendChild(btn);
-        return { btn: btn, win: j < wins.length ? wins[j] : -1 };
+        return { btn: btn, win: C.shownWin(wins, j, o.shown.length) };
       });
       var cap = el("p", "gf-cap");
       cap.appendChild(el("b", "", opp));
@@ -465,7 +480,7 @@
     });
     var hint = el("p", "try gf-try");
     hint.setAttribute("aria-hidden", "true");
-    [["try-n", "01"], ["try-n", "To try"], ["", "Find the two ringed lights. Each one opens its game"]]
+    [["try-n", "01"], ["try-n", "To try"], ["", "Find the " + (["", "one", "two", "three", "four", "five", "six"][games.length] || games.length) + " ringed lights. Each one opens its game"]]
       .forEach(function (h) { hint.appendChild(el("span", h[0], h[1])); });
     box.appendChild(hint);
 

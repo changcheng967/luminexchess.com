@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luminex, an open-source NNUE chess engine</title>
-  <meta name="description" content="Luminex is a free, open-source UCI chess engine written in C++23, with a 768-wide NNUE evaluation and a search whose changes are measured with SPRT before they ship.">
+  <meta name="description" content="Luminex is a free, open-source UCI chess engine written in C++23, with a neural network evaluation and a search whose changes are measured with SPRT before they ship.">
   <link rel="canonical" href="https://luminexchess.com/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=46"></script>
+  <script src="/assets/js/theme.js?v=47"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Luminex">
   <meta property="og:url" content="https://luminexchess.com/">
   <meta property="og:title" content="Luminex, an open-source NNUE chess engine">
-  <meta property="og:description" content="A free UCI chess engine in C++23: a 768-wide NNUE evaluation, a modern alpha-beta search, and changes measured with SPRT before they ship.">
+  <meta property="og:description" content="A free UCI chess engine in C++23: a neural network evaluation, an alpha-beta search, and changes measured with SPRT before they ship.">
   <meta property="og:image" content="https://luminexchess.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,15 +26,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=46">
-  <link rel="stylesheet" href="/assets/css/home.css?v=46">
-  <script src="/assets/js/site.js?v=46" defer></script>
-  <script src="/assets/js/cells.js?v=46" defer></script>
-  <script src="/assets/js/ride.js?v=46" defer></script>
-  <script src="/assets/js/knight.js?v=46" defer></script>
-  <script src="/assets/js/home.js?v=46" defer></script>
-  <script src="/assets/js/board.js?v=46" defer></script>
-  <script src="/assets/js/lichess.js?v=46" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=47">
+  <link rel="stylesheet" href="/assets/css/home.css?v=47">
+  <script src="/assets/js/site.js?v=47" defer></script>
+  <script src="/assets/js/cells.js?v=47" defer></script>
+  <script src="/assets/js/ride.js?v=47" defer></script>
+  <script src="/assets/js/knight.js?v=47" defer></script>
+  <script src="/assets/js/home.js?v=47" defer></script>
+  <script src="/assets/js/board.js?v=47" defer></script>
+  <script src="/assets/js/lichess.js?v=47" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -133,8 +133,8 @@
     <!-- the ride: one canvas that pulls back, as the page scrolls, from one position to every game
          the bench has played. The words beside it are the page, and the drawing needs scripts. -->
     <section class="ride" id="top" data-ride
-             data-src="/assets/data/games.json" data-gauntlet="/assets/data/gauntlet-12.json" data-wall="/assets/data/wall.json"
-             data-ply="28" data-test="576" data-at="0" aria-labelledby="hero-title">
+             data-src="/assets/data/games.json" data-gauntlet="/assets/data/gauntlet-14.json" data-wall="/assets/data/wall.json"
+             data-ply="102" data-test="944" data-at="0" aria-labelledby="hero-title">
       <div class="hero" data-hero>
         <div class="wrap">
           <div class="hero-copy">
@@ -160,7 +160,7 @@
               </a>
             </div>
             <dl class="proof">
-            <div><dt>The development build, CCRL Blitz scale<a class="fn-ref" href="#fn-elo" aria-describedby="fn-elo-label">*</a></dt><dd><span class="proof-n" data-odo><!--@g:n-->3719<!--/@g:n--></span><span class="u">+- <!--@g:e-->5<!--/@g:e--></span></dd></div>
+            <div><dt>The development build, CCRL Blitz scale<a class="fn-ref" href="#fn-elo" aria-describedby="fn-elo-label">*</a></dt><dd><span class="proof-n" data-odo><!--@g:n-->3771<!--/@g:n--></span><span class="u">+- <!--@g:e-->8<!--/@g:e--></span></dd></div>
             <div><dt>v6.7.0 over v6.6.0</dt><dd><span class="proof-n" data-odo>+314.92</span><span class="u">+- 14.52</span></dd></div>
             </dl>
           </div>
@@ -176,32 +176,32 @@
               <article class="scale scale-0" data-scale="0">
                 <p class="kicker">One position</p>
                 <h2 class="scale-n"><span class="scale-num">1</span> <span class="scale-unit">position</span></h2>
-                <p class="scale-text">Move 17 of a real game: Luminex against Stockfish 19, on 19 December 2026. Luminex's queen has just taken the rook on h8, deep in Black's corner, and for one move both engines score Black better. Touch a piece and the squares it attacks light up, the way the engine holds them: as sixty-four bits.</p>
+                <p class="scale-text">Move 54 of a real game: Luminex against Stockfish 19, on 24 December 2026. It is mate, with Black's pawn on g2 one step from becoming a queen. Touch the king, the rook or the pawn on h6 and the squares it guards light up, the way the engine holds them: as sixty-four bits.</p>
                 <div class="ride-still" data-still></div>
               </article>
               <article class="scale" data-scale="1">
                 <p class="kicker">One game</p>
-                <h2 class="scale-n"><span class="scale-num" data-count="plies">231</span> <span class="scale-unit">positions</span></h2>
-                <p class="scale-text">Pull back, and that position is one frame of a game. Under every frame is Luminex's own score for it. A move later it went from -0.55 to +1.97, and after sixty moves of a rook against two bishops, mate came on move 118.</p>
+                <h2 class="scale-n"><span class="scale-num" data-count="plies">103</span> <span class="scale-unit">positions</span></h2>
+                <p class="scale-text">Pull back, and that position is the last frame of a game. Under every frame is Luminex's own score for it. Seven moves before the end, with a knight and six pawns against a rook and three, Stockfish 19 still scored itself only -0.22.</p>
                 <a class="link" href="/games/"><span>Replay it move by move</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 <div class="ride-still" data-still></div>
               </article>
               <article class="scale" data-scale="2">
                 <p class="kicker">One match</p>
-                <h2 class="scale-n"><span class="scale-num" data-count="match">800</span> <span class="scale-unit">games</span></h2>
-                <p class="scale-text">That game is one of the six lit cells. Against Stockfish 19, rated 3792 on CCRL Blitz, Luminex won 6 games, drew 454 and lost 340. A lit cell is a win, a dim one a draw, a dark one a loss.</p>
+                <h2 class="scale-n"><span class="scale-num" data-count="match">808</span> <span class="scale-unit">games</span></h2>
+                <p class="scale-text">That game is one of the 25 lit cells. Against Stockfish 19, rated 3792 on CCRL Blitz, Luminex won 25 games, drew 623 and lost 160. A lit cell is a win, a dim one a draw, a dark one a loss.</p>
                 <div class="ride-still" data-still></div>
               </article>
               <article class="scale" data-scale="3">
                 <p class="kicker">One gauntlet</p>
-                <h2 class="scale-n"><span class="scale-num">9,692</span> <span class="scale-unit">games</span></h2>
-                <p class="scale-text">The gauntlet this game was played in, gauntlet 12: twelve engines that CCRL rates, about 800 games against each. The stronger the opponent, the darker its field.</p>
+                <h2 class="scale-n"><span class="scale-num">9,714</span> <span class="scale-unit">games</span></h2>
+                <p class="scale-text">The gauntlet this game was played in, gauntlet 14: twelve engines that CCRL rates, about 800 games against each. The stronger the opponent, the darker its field.</p>
                 <a class="link" href="#strength"><span>Where it stands today</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 <div class="ride-still" data-still></div>
               </article>
               <article class="scale" data-scale="4">
                 <p class="kicker">Every game</p>
-                <h2 class="scale-n"><span class="scale-num" data-wall-games>4,263,076</span> <span class="scale-unit">games</span></h2>
+                <h2 class="scale-n"><span class="scale-num" data-wall-games>6,298,850</span> <span class="scale-unit">games</span></h2>
                 <p class="scale-text">Every cell is one game the bench has played: each test of a change, each tuning run, each gauntlet, each game the engine played against itself for training data. No change to the engine's play ships until its games can tell a gain from noise.</p>
                 <a class="link" href="/tests/"><span>Every test, with its result</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 <div class="ride-still" data-still></div>
@@ -211,10 +211,10 @@
           <p class="ride-readout" data-readout aria-hidden="true"></p>
           <ol class="ride-steps" aria-label="The five scales of the drawing">
             <li><button type="button" data-go="0"><b>1</b><span>position</span></button></li>
-            <li><button type="button" data-go="1"><b data-count="plies">231</b><span>positions</span></button></li>
-            <li><button type="button" data-go="2"><b data-count="match">800</b><span>games</span></button></li>
-            <li><button type="button" data-go="3"><b>9,692</b><span>games</span></button></li>
-            <li><button type="button" data-go="4"><b data-wall-games>4,263,076</b><span>games</span></button></li>
+            <li><button type="button" data-go="1"><b data-count="plies">103</b><span>positions</span></button></li>
+            <li><button type="button" data-go="2"><b data-count="match">808</b><span>games</span></button></li>
+            <li><button type="button" data-go="3"><b>9,714</b><span>games</span></button></li>
+            <li><button type="button" data-go="4"><b data-wall-games>6,298,850</b><span>games</span></button></li>
           </ol>
         </div>
       </div>
@@ -225,153 +225,153 @@
         <header class="sec-head">
           <p class="kicker"><span class="kicker-n">1.</span> Strength</p>
           <h2 id="strength-title" class="h-l">Where it stands</h2>
-          <p class="lede">The development build, main of <!--@g:day-->18 December<!--/@g:day-->, is rated by a gauntlet: <!--@g:games-->9,692<!--/@g:games--> games against <!--@g:count-->twelve<!--/@g:count--> engines that CCRL rates put it at <!--@g:rating-->3719 +- 5<!--/@g:rating--> on the CCRL Blitz scale. Four of those engines are new to it, and every rating was read anew from the lists of 18 December. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8, against eleven engines of its day, and scored +314.92 +- 14.52 Elo against v6.6.0, the release before it.</p>
+          <p class="lede">The development build, main of <!--@g:day-->24 December<!--/@g:day-->, is rated by a gauntlet: <!--@g:games-->9,714<!--/@g:games--> games against <!--@g:count-->twelve<!--/@g:count--> engines that CCRL rates put it at <!--@g:rating-->3771 +- 8<!--/@g:rating--> on the CCRL Blitz scale. Of the twelve only Stockfish 19 took more than half of the points from it. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8, against eleven engines of its day, and scored +314.92 +- 14.52 Elo against v6.6.0, the release before it.</p>
         </header>
 
         <figure class="card gnt" id="gauntlet" data-gauntlet aria-labelledby="gauntlet-title">
           <!-- @gauntlet -->
             <figcaption class="gnt-head">
               <div class="gnt-score-box">
-                <p class="fact-label" id="gauntlet-title">The development build of 18 December, against twelve engines</p>
-                <p class="gnt-num num"><span data-odo>3719</span><span class="gnt-pm">+- 5</span></p>
+                <p class="fact-label" id="gauntlet-title">The development build of 24 December, against twelve engines</p>
+                <p class="gnt-num num"><span data-odo>3771</span><span class="gnt-pm">+- 8</span></p>
                 <p class="gnt-on">on the CCRL Blitz scale</p>
-                <p class="gnt-also"><span class="num">3582 +- 6</span> on the CCRL 40/15 scale, from the 8,878 games against the eleven opponents that list rates</p>
+                <p class="gnt-also"><span class="num">3620 +- 9</span> on the CCRL 40/15 scale, from the 8,904 games against the eleven opponents that list rates</p>
               </div>
               <div class="gnt-text">
-                <p>Main of 18 December at 304be3c, with the gen768u_01q network, played 800 games against each of twelve engines that CCRL rates, at 10+0.1 on one thread: 9,692 games, none lost on time and no crash. The rating is the one at which the points expected against all twelve equal the points scored.</p>
-                <p>The interval is mostly the opponents disagreeing. Taken alone, each implies a rating between 3708 and 3728, where the games by themselves would leave +- 2. More opponents near Luminex would narrow it, but more games would not.</p>
-                <a class="link" href="https://bench.luminexchess.com/gauntlet/12/"><span>Gauntlet 12 on OpenBench</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <p>Main of 24 December at 1a567ce, with the gen1024w_02q network, played 800 games against each of twelve engines that CCRL rates, at 10+0.1 on one thread: 9,714 games, none lost on time and no crash. The rating is the one at which the points expected against all twelve equal the points scored.</p>
+                <p>The interval is mostly the opponents disagreeing. Taken alone, each implies a rating between 3757 and 3787, where the games by themselves would leave +- 3. More opponents near Luminex would narrow it, but more games would not.</p>
+                <a class="link" href="https://bench.luminexchess.com/gauntlet/14/"><span>Gauntlet 14 on OpenBench</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div>
             </figcaption>
             <p class="legend gnt-legend"><span><i class="k-w"></i>Luminex wins</span><span><i class="k-d"></i>Draws</span><span><i class="k-l"></i>Opponent wins</span><span class="of-plot"><i class="k-dot"></i>The rating one opponent's games imply, with its 95% interval</span><span class="of-plot"><i class="k-band"></i>The fitted rating and its interval</span></p>
-            <div class="gnt-cols" aria-hidden="true"><span>Opponent (CCRL Blitz)</span><span>Results for Luminex</span><span>Score</span><svg class="gnt-axis" viewBox="0 0 200 14" focusable="false"><text x="33.33" y="10" text-anchor="middle">3700</text><text x="200" y="10" text-anchor="middle">3750</text></svg><span>Implies</span></div>
+            <div class="gnt-cols" aria-hidden="true"><span>Opponent (CCRL Blitz)</span><span>Results for Luminex</span><span>Score</span><svg class="gnt-axis" viewBox="0 0 200 14" focusable="false"><text x="33.33" y="10" text-anchor="middle">3750</text><text x="200" y="10" text-anchor="middle">3800</text></svg><span>Implies</span></div>
             <ol class="gnt-rows" aria-label="Results against twelve rated engines, strongest first, with Luminex where its rating puts it">
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/576/">Stockfish 19</a> <span class="gnt-rating num">3792</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/944/">Stockfish 19</a> <span class="gnt-rating num">3792</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 800 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="6" height="10"/><rect class="wdl-d" x="6" width="454" height="10"/><rect class="wdl-l" x="460" width="340" height="10"/></svg>
-                  <span class="gnt-games">+6 =454 -340<span class="gnt-n"> in 800 games</span></span>
-                </span>
-                <span class="gnt-score num">29.1%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="36.67" x2="83.33" y1="10" y2="10"/><circle class="gf-dot" cx="60" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3708 <span class="gnt-err">+- 7</span></span>
-              </li>
-              <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/577/">PlentyChess b-v8.0.0</a> <span class="gnt-rating num">3773</span></span>
-                <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 812 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="32" height="10"/><rect class="wdl-d" x="32" width="547" height="10"/><rect class="wdl-l" x="579" width="233" height="10"/></svg>
-                  <span class="gnt-games">+32 =547 -233<span class="gnt-n"> in 812 games</span></span>
-                </span>
-                <span class="gnt-score num">37.6%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="93.33" x2="140" y1="10" y2="10"/><circle class="gf-dot" cx="116.67" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3725 <span class="gnt-err">+- 7</span></span>
-              </li>
-              <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/578/">Caissa 2.0</a> <span class="gnt-rating num">3750</span></span>
-                <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 800 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="61" height="10"/><rect class="wdl-d" x="61" width="574" height="10"/><rect class="wdl-l" x="635" width="165" height="10"/></svg>
-                  <span class="gnt-games">+61 =574 -165<span class="gnt-n"> in 800 games</span></span>
-                </span>
-                <span class="gnt-score num">43.5%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="96.67" x2="136.67" y1="10" y2="10"/><circle class="gf-dot" cx="116.67" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3725 <span class="gnt-err">+- 6</span></span>
-              </li>
-              <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/579/">Obsidian v16.0</a> <span class="gnt-rating num">3749</span></span>
-                <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 814 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="27" height="10"/><rect class="wdl-d" x="27" width="594" height="10"/><rect class="wdl-l" x="621" width="193" height="10"/></svg>
-                  <span class="gnt-games">+27 =594 -193<span class="gnt-n"> in 814 games</span></span>
-                </span>
-                <span class="gnt-score num">39.8%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="46.67" x2="86.67" y1="10" y2="10"/><circle class="gf-dot" cx="66.67" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3710 <span class="gnt-err">+- 6</span></span>
-              </li>
-              <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/580/">Berserk 14</a> <span class="gnt-rating num">3742</span></span>
-                <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 812 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="58" height="10"/><rect class="wdl-d" x="58" width="560" height="10"/><rect class="wdl-l" x="618" width="194" height="10"/></svg>
-                  <span class="gnt-games">+58 =560 -194<span class="gnt-n"> in 812 games</span></span>
+                  <svg class="wdl" viewBox="0 0 808 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="25" height="10"/><rect class="wdl-d" x="25" width="623" height="10"/><rect class="wdl-l" x="648" width="160" height="10"/></svg>
+                  <span class="gnt-games">+25 =623 -160<span class="gnt-n"> in 808 games</span></span>
                 </span>
                 <span class="gnt-score num">41.6%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="43.33" x2="90" y1="10" y2="10"/><circle class="gf-dot" cx="66.67" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3710 <span class="gnt-err">+- 7</span></span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="50" x2="83.33" y1="10" y2="10"/><circle class="gf-dot" cx="66.67" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3760 <span class="gnt-err">+- 5</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/581/">Astra 7.0</a> <span class="gnt-rating num">3731</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/945/">PlentyChess b-v8.0.0</a> <span class="gnt-rating num">3773</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 804 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="116" height="10"/><rect class="wdl-d" x="116" width="561" height="10"/><rect class="wdl-l" x="677" width="127" height="10"/></svg>
-                  <span class="gnt-games">+116 =561 -127<span class="gnt-n"> in 804 games</span></span>
+                  <svg class="wdl" viewBox="0 0 806 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="101" height="10"/><rect class="wdl-d" x="101" width="616" height="10"/><rect class="wdl-l" x="717" width="89" height="10"/></svg>
+                  <span class="gnt-games">+101 =616 -89<span class="gnt-n"> in 806 games</span></span>
                 </span>
-                <span class="gnt-score num">49.3%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="103.33" x2="150" y1="10" y2="10"/><circle class="gf-dot" cx="126.67" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3728 <span class="gnt-err">+- 7</span></span>
-              </li>
-              <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/582/">Clover v9.1</a> <span class="gnt-rating num">3727</span></span>
-                <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 802 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="79" height="10"/><rect class="wdl-d" x="79" width="589" height="10"/><rect class="wdl-l" x="668" width="134" height="10"/></svg>
-                  <span class="gnt-games">+79 =589 -134<span class="gnt-n"> in 802 games</span></span>
-                </span>
-                <span class="gnt-score num">46.6%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="60" x2="100" y1="10" y2="10"/><circle class="gf-dot" cx="80" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3714 <span class="gnt-err">+- 6</span></span>
-              </li>
-              <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/583/">Halogen v16</a> <span class="gnt-rating num">3723</span></span>
-                <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 806 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="123" height="10"/><rect class="wdl-d" x="123" width="558" height="10"/><rect class="wdl-l" x="681" width="125" height="10"/></svg>
-                  <span class="gnt-games">+123 =558 -125<span class="gnt-n"> in 806 games</span></span>
-                </span>
-                <span class="gnt-score num">49.9%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="86.67" x2="133.33" y1="10" y2="10"/><circle class="gf-dot" cx="110" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3723 <span class="gnt-err">+- 7</span></span>
+                <span class="gnt-score num">50.7%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="100" x2="140" y1="10" y2="10"/><circle class="gf-dot" cx="120" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3776 <span class="gnt-err">+- 6</span></span>
               </li>
               <li class="gnt-row is-lum">
-                <span class="gnt-name">Luminex <span class="gnt-rating num">3719 +- 5</span></span>
+                <span class="gnt-name">Luminex <span class="gnt-rating num">3771 +- 8</span></span>
                 <span class="gnt-result"><span class="gnt-games">The rating that fits all twelve</span></span>
                 <span class="gnt-score"></span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="80" x2="113.33" y1="10" y2="10"/><path class="gf-pool" d="M91.17 10L96.67 4L102.17 10L96.67 16Z"/></svg>
-                <span class="gnt-implied num">3719 <span class="gnt-err">+- 5</span></span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="76.67" x2="130" y1="10" y2="10"/><path class="gf-pool" d="M97.83 10L103.33 4L108.83 10L103.33 16Z"/></svg>
+                <span class="gnt-implied num">3771 <span class="gnt-err">+- 8</span></span>
               </li>
               <li class="gnt-row is-under">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/584/">Quanticade Cronus-3.0</a> <span class="gnt-rating num">3718</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/946/">Caissa 2.0</a> <span class="gnt-rating num">3750</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 812 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="139" height="10"/><rect class="wdl-d" x="139" width="578" height="10"/><rect class="wdl-l" x="717" width="95" height="10"/></svg>
-                  <span class="gnt-games">+139 =578 -95<span class="gnt-n"> in 812 games</span></span>
+                  <svg class="wdl" viewBox="0 0 810 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="173" height="10"/><rect class="wdl-d" x="173" width="587" height="10"/><rect class="wdl-l" x="760" width="50" height="10"/></svg>
+                  <span class="gnt-games">+173 =587 -50<span class="gnt-n"> in 810 games</span></span>
                 </span>
-                <span class="gnt-score num">52.7%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="106.67" x2="146.67" y1="10" y2="10"/><circle class="gf-dot" cx="126.67" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3728 <span class="gnt-err">+- 6</span></span>
+                <span class="gnt-score num">57.6%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="110" x2="150" y1="10" y2="10"/><circle class="gf-dot" cx="130" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3779 <span class="gnt-err">+- 6</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/585/">Horsie v1.1</a> <span class="gnt-rating num">3710</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/947/">Obsidian v16.0</a> <span class="gnt-rating num">3749</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 814 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="170" height="10"/><rect class="wdl-d" x="170" width="548" height="10"/><rect class="wdl-l" x="718" width="96" height="10"/></svg>
-                  <span class="gnt-games">+170 =548 -96<span class="gnt-n"> in 814 games</span></span>
+                  <svg class="wdl" viewBox="0 0 806 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="130" height="10"/><rect class="wdl-d" x="130" width="599" height="10"/><rect class="wdl-l" x="729" width="77" height="10"/></svg>
+                  <span class="gnt-games">+130 =599 -77<span class="gnt-n"> in 806 games</span></span>
                 </span>
-                <span class="gnt-score num">54.5%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="100" x2="146.67" y1="10" y2="10"/><circle class="gf-dot" cx="123.33" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3727 <span class="gnt-err">+- 7</span></span>
+                <span class="gnt-score num">53.3%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="53.33" x2="93.33" y1="10" y2="10"/><circle class="gf-dot" cx="73.33" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3762 <span class="gnt-err">+- 6</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/586/">Renegade v1.3.0</a> <span class="gnt-rating num">3695</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/948/">Berserk 14</a> <span class="gnt-rating num">3742</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 814 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="152" height="10"/><rect class="wdl-d" x="152" width="586" height="10"/><rect class="wdl-l" x="738" width="76" height="10"/></svg>
-                  <span class="gnt-games">+152 =586 -76<span class="gnt-n"> in 814 games</span></span>
+                  <svg class="wdl" viewBox="0 0 816 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="126" height="10"/><rect class="wdl-d" x="126" width="629" height="10"/><rect class="wdl-l" x="755" width="61" height="10"/></svg>
+                  <span class="gnt-games">+126 =629 -61<span class="gnt-n"> in 816 games</span></span>
                 </span>
-                <span class="gnt-score num">54.7%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="56.67" x2="96.67" y1="10" y2="10"/><circle class="gf-dot" cx="76.67" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3713 <span class="gnt-err">+- 6</span></span>
+                <span class="gnt-score num">54%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="36.67" x2="76.67" y1="10" y2="10"/><circle class="gf-dot" cx="56.67" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3757 <span class="gnt-err">+- 6</span></span>
               </li>
               <li class="gnt-row">
-                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/587/">Altair v7.0.0</a> <span class="gnt-rating num">3579</span></span>
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/949/">Astra 7.0</a> <span class="gnt-rating num">3731</span></span>
                 <span class="gnt-result">
-                  <svg class="wdl" viewBox="0 0 802 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="508" height="10"/><rect class="wdl-d" x="508" width="278" height="10"/><rect class="wdl-l" x="786" width="16" height="10"/></svg>
-                  <span class="gnt-games">+508 =278 -16<span class="gnt-n"> in 802 games</span></span>
+                  <svg class="wdl" viewBox="0 0 806 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="233" height="10"/><rect class="wdl-d" x="233" width="525" height="10"/><rect class="wdl-l" x="758" width="48" height="10"/></svg>
+                  <span class="gnt-games">+233 =525 -48<span class="gnt-n"> in 806 games</span></span>
                 </span>
-                <span class="gnt-score num">80.7%</span>
-                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="80" width="33.33" height="20"/><line class="gf-fit" x1="96.67" x2="96.67" y2="20"/><line class="gf-whisk" x1="50" x2="116.67" y1="10" y2="10"/><circle class="gf-dot" cx="83.33" cy="10" r="4.5"/></svg>
-                <span class="gnt-implied num"><span class="gnt-says">implies </span>3715 <span class="gnt-err">+- 10</span></span>
+                <span class="gnt-score num">61.5%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="96.67" x2="143.33" y1="10" y2="10"/><circle class="gf-dot" cx="120" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3776 <span class="gnt-err">+- 7</span></span>
+              </li>
+              <li class="gnt-row">
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/950/">Clover v9.1</a> <span class="gnt-rating num">3727</span></span>
+                <span class="gnt-result">
+                  <svg class="wdl" viewBox="0 0 802 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="207" height="10"/><rect class="wdl-d" x="207" width="533" height="10"/><rect class="wdl-l" x="740" width="62" height="10"/></svg>
+                  <span class="gnt-games">+207 =533 -62<span class="gnt-n"> in 802 games</span></span>
+                </span>
+                <span class="gnt-score num">59%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="50" x2="96.67" y1="10" y2="10"/><circle class="gf-dot" cx="73.33" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3762 <span class="gnt-err">+- 7</span></span>
+              </li>
+              <li class="gnt-row">
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/951/">Halogen v16</a> <span class="gnt-rating num">3723</span></span>
+                <span class="gnt-result">
+                  <svg class="wdl" viewBox="0 0 806 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="284" height="10"/><rect class="wdl-d" x="284" width="477" height="10"/><rect class="wdl-l" x="761" width="45" height="10"/></svg>
+                  <span class="gnt-games">+284 =477 -45<span class="gnt-n"> in 806 games</span></span>
+                </span>
+                <span class="gnt-score num">64.8%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="113.33" x2="166.67" y1="10" y2="10"/><circle class="gf-dot" cx="140" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3782 <span class="gnt-err">+- 8</span></span>
+              </li>
+              <li class="gnt-row">
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/952/">Quanticade Cronus-3.0</a> <span class="gnt-rating num">3718</span></span>
+                <span class="gnt-result">
+                  <svg class="wdl" viewBox="0 0 814 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="303" height="10"/><rect class="wdl-d" x="303" width="490" height="10"/><rect class="wdl-l" x="793" width="21" height="10"/></svg>
+                  <span class="gnt-games">+303 =490 -21<span class="gnt-n"> in 814 games</span></span>
+                </span>
+                <span class="gnt-score num">67.3%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="133.33" x2="180" y1="10" y2="10"/><circle class="gf-dot" cx="156.67" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3787 <span class="gnt-err">+- 7</span></span>
+              </li>
+              <li class="gnt-row">
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/953/">Horsie v1.1</a> <span class="gnt-rating num">3710</span></span>
+                <span class="gnt-result">
+                  <svg class="wdl" viewBox="0 0 812 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="283" height="10"/><rect class="wdl-d" x="283" width="511" height="10"/><rect class="wdl-l" x="794" width="18" height="10"/></svg>
+                  <span class="gnt-games">+283 =511 -18<span class="gnt-n"> in 812 games</span></span>
+                </span>
+                <span class="gnt-score num">66.3%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="93.33" x2="140" y1="10" y2="10"/><circle class="gf-dot" cx="116.67" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3775 <span class="gnt-err">+- 7</span></span>
+              </li>
+              <li class="gnt-row">
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/954/">Renegade v1.3.0</a> <span class="gnt-rating num">3695</span></span>
+                <span class="gnt-result">
+                  <svg class="wdl" viewBox="0 0 810 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="333" height="10"/><rect class="wdl-d" x="333" width="449" height="10"/><rect class="wdl-l" x="782" width="28" height="10"/></svg>
+                  <span class="gnt-games">+333 =449 -28<span class="gnt-n"> in 810 games</span></span>
+                </span>
+                <span class="gnt-score num">68.8%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="76.67" x2="130" y1="10" y2="10"/><circle class="gf-dot" cx="103.33" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3771 <span class="gnt-err">+- 8</span></span>
+              </li>
+              <li class="gnt-row">
+                <span class="gnt-name"><a href="https://bench.luminexchess.com/test/955/">Altair v7.0.0</a> <span class="gnt-rating num">3579</span></span>
+                <span class="gnt-result">
+                  <svg class="wdl" viewBox="0 0 818 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="608" height="10"/><rect class="wdl-d" x="608" width="203" height="10"/><rect class="wdl-l" x="811" width="7" height="10"/></svg>
+                  <span class="gnt-games">+608 =203 -7<span class="gnt-n"> in 818 games</span></span>
+                </span>
+                <span class="gnt-score num">86.7%</span>
+                <svg class="gnt-forest" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><rect class="gf-band" x="76.67" width="53.33" height="20"/><line class="gf-fit" x1="103.33" x2="103.33" y2="20"/><line class="gf-whisk" x1="20" x2="106.67" y1="10" y2="10"/><circle class="gf-dot" cx="63.33" cy="10" r="4.5"/></svg>
+                <span class="gnt-implied num"><span class="gnt-says">implies </span>3759 <span class="gnt-err">+- 13</span></span>
               </li>
             </ol>
             <p class="note gnt-note">Opponent ratings are CCRL Blitz values for one CPU. The gaps in these games are wider than the list's: one Elo point here is worth 0.55 points of the list, which the fit measures from the same games.</p>
@@ -407,14 +407,14 @@
           <div class="cci-part" data-list="ccrl">
             <div class="cci-head">
               <h3 class="h-m">CCRL 40/15 rates v6.7.0</h3>
-              <p class="cci-sub">Its testers' games against other engines on one thread, the clock scaled on each tester's machine to match an Intel i7-4770K. Its list of 18 December. Gauntlet 8 put the same release at 3544 +- 11 on this list's scale.</p>
+              <p class="cci-sub">Its testers' games against other engines on one thread, the clock scaled on each tester's machine to match an Intel i7-4770K. Its list of 24 December. Gauntlet 8 put the same release at 3544 +- 11 on this list's scale.</p>
             </div>
             <ol class="cci-cells">
               <li class="cci-cell">
                 <p class="cci-tc mono">40 moves in 15 minutes</p>
-                <p class="cci-num num"><span class="cci-elo">3575</span><span class="cci-pm">+- 47</span></p>
-                <p class="cci-rank mono">9 wins, 68 draws and 1 loss</p>
-                <p class="cci-more mono">78 games, against 21 engines rated 3411 to 3630</p>
+                <p class="cci-num num"><span class="cci-elo">3571</span><span class="cci-pm">+- 35</span></p>
+                <p class="cci-rank mono">16 wins, 124 draws and 4 losses</p>
+                <p class="cci-more mono">144 games, against 40 engines rated 3409 to 3629</p>
               </li>
             </ol>
             <p class="cci-foot"><a class="link" href="https://computerchess.org.uk/4040/cgi/engine_details.cgi?print=Details&amp;each_game=0&amp;eng=Luminex%206.7.0%2064-bit#Luminex_6_7_0_64-bit"><span>Luminex on CCRL 40/15</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="https://computerchess.org.uk/4040/rating_list_all.html"><span>The whole CCRL 40/15 list</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
@@ -422,26 +422,26 @@
           <div class="cci-part" data-list="cci">
             <div class="cci-head">
               <h3 class="h-m">The Computer Chess Index rates v6.7.0</h3>
-              <p class="cci-sub">Its own games against other engines, on the E-cores of an Intel Core Ultra 7 265T, at three time controls, on a scale of its own: these figures compare with the other engines on its list, not with CCRL's. Its page of 19 December.</p>
+              <p class="cci-sub">Its own games against other engines, on the E-cores of an Intel Core Ultra 7 265T, at three time controls, on a scale of its own: these figures compare with the other engines on its list, not with CCRL's. Its page of 24 December.</p>
             </div>
             <ol class="cci-cells">
               <li class="cci-cell">
                 <p class="cci-tc mono">Short, 8+0.08</p>
-                <p class="cci-num num"><span class="cci-elo">3225</span><span class="cci-pm">+- 27</span></p>
+                <p class="cci-num num"><span class="cci-elo">3218</span><span class="cci-pm">+- 27</span></p>
                 <p class="cci-rank mono">#53 of 328 engines on the list</p>
-                <p class="cci-more mono">376 games, +430 over v6.6.0</p>
+                <p class="cci-more mono">392 games, +426 over v6.6.0</p>
               </li>
               <li class="cci-cell">
                 <p class="cci-tc mono">Long, 60+0.6</p>
-                <p class="cci-num num"><span class="cci-elo">3445</span><span class="cci-pm">+- 30</span></p>
-                <p class="cci-rank mono">#55 of 323 engines on the list</p>
-                <p class="cci-more mono">280 games, +298 over v6.6.0</p>
+                <p class="cci-num num"><span class="cci-elo">3441</span><span class="cci-pm">+- 29</span></p>
+                <p class="cci-rank mono">#54 of 323 engines on the list</p>
+                <p class="cci-more mono">296 games, +298 over v6.6.0</p>
               </li>
               <li class="cci-cell">
                 <p class="cci-tc mono">Very long, 144+1.12</p>
-                <p class="cci-num num"><span class="cci-elo">3552</span><span class="cci-pm">+- 42</span></p>
-                <p class="cci-rank mono">#42 of 314 engines on the list</p>
-                <p class="cci-more mono">144 games, +276 over v6.6.0</p>
+                <p class="cci-num num"><span class="cci-elo">3534</span><span class="cci-pm">+- 31</span></p>
+                <p class="cci-rank mono">#45 of 314 engines on the list</p>
+                <p class="cci-more mono">249 games, +262 over v6.6.0</p>
               </li>
             </ol>
             <p class="cci-foot"><a class="link" href="https://computer-chess-index.github.io/cci/Luminex.html"><span>Luminex on the CCI</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="https://github.com/computer-chess-index/cci/blob/main/lists/CCIRatings.csv"><span>The whole CCI list</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
@@ -457,35 +457,40 @@
           </figcaption>
           <div class="lch-grid">
             <div class="lch-game">
-              <p class="lch-state" data-l="state"><span class="lch-dot" aria-hidden="true"></span><span data-l="state-text">Its last game, 19 December at 14:37 UTC</span></p>
-              <p class="lch-player" data-l="top"><a class="lch-name" href="https://lichess.org/@/VoidedFish">VoidedFish</a><span class="lch-title">BOT</span><span class="lch-rating num">2751</span><span class="lch-diff num">+18</span><span class="lch-clock num" data-l="top-clock"></span></p>
+              <p class="lch-state" data-l="state"><span class="lch-dot" aria-hidden="true"></span><span data-l="state-text">Its last game, 24 December at 21:14 UTC</span></p>
+              <p class="lch-player" data-l="top"><a class="lch-name" href="https://lichess.org/@/MiccoEngine">MiccoEngine</a><span class="lch-title">BOT</span><span class="lch-rating num">2958</span><span class="lch-clock num" data-l="top-clock"></span></p>
               <div class="lch-frame">
-                <div class="board" data-l="board" role="img" aria-label="The last position of luminexbot against VoidedFish">
-                  <svg class="pc w x5 y1" data-p="wK" data-sq="c2" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
-                  <svg class="pc b x1 y1" data-p="bK" data-sq="g2" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
+                <div class="board" data-l="board" role="img" aria-label="The last position of luminexbot against MiccoEngine">
+                  <svg class="pc b x2 y4" data-p="bK" data-sq="f5" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
+                  <svg class="pc b x1 y4" data-p="bP" data-sq="g5" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
+                  <svg class="pc b x2 y3" data-p="bP" data-sq="f4" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
+                  <svg class="pc b x0 y3" data-p="bP" data-sq="h4" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
+                  <svg class="pc w x2 y2" data-p="wK" data-sq="f3" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-K"/></svg>
+                  <svg class="pc w x0 y2" data-p="wP" data-sq="h3" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
+                  <svg class="pc w x1 y1" data-p="wP" data-sq="g2" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><use href="#p-P"/></svg>
                 </div>
               </div>
-              <p class="lch-player is-bot" data-l="bottom"><a class="lch-name" href="https://lichess.org/@/luminexbot">luminexbot</a><span class="lch-title">BOT</span><span class="lch-rating num">2953</span><span class="lch-diff num is-down">-3</span><span class="lch-clock num" data-l="bottom-clock"></span></p>
-              <p class="lch-about" data-l="about">Blitz 3+2, rated, Ruy Lopez: Berlin Defense, Rio Gambit Accepted</p>
+              <p class="lch-player is-bot" data-l="bottom"><a class="lch-name" href="https://lichess.org/@/luminexbot">luminexbot</a><span class="lch-title">BOT</span><span class="lch-rating num">2950</span><span class="lch-clock num" data-l="bottom-clock"></span></p>
+              <p class="lch-about" data-l="about">Blitz 3+2, rated, Indian Defense: Normal Variation</p>
               <p class="lch-end" data-l="end">A draw</p>
-              <a class="link" data-l="watch" href="https://lichess.org/sAUqyl9y"><span>This game on Lichess</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="link" data-l="watch" href="https://lichess.org/EmxtMQjk"><span>This game on Lichess</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
             <div class="lch-side">
               <ol class="lch-perfs">
                 <li class="lch-perf" data-perf="bullet">
                   <p class="lch-tc mono">Bullet</p>
-                  <p class="lch-num num"><span class="lch-elo" data-l="rating">3023</span></p>
-                  <p class="lch-more mono"><span data-l="games">435</span> games</p>
+                  <p class="lch-num num"><span class="lch-elo" data-l="rating">3027</span></p>
+                  <p class="lch-more mono"><span data-l="games">482</span> games</p>
                 </li>
                 <li class="lch-perf" data-perf="blitz">
                   <p class="lch-tc mono">Blitz</p>
                   <p class="lch-num num"><span class="lch-elo" data-l="rating">2950</span></p>
-                  <p class="lch-more mono"><span data-l="games">1,217</span> games</p>
+                  <p class="lch-more mono"><span data-l="games">1,585</span> games</p>
                 </li>
                 <li class="lch-perf" data-perf="rapid">
                   <p class="lch-tc mono">Rapid</p>
-                  <p class="lch-num num"><span class="lch-elo" data-l="rating">2970</span></p>
-                  <p class="lch-more mono"><span data-l="games">143</span> games</p>
+                  <p class="lch-num num"><span class="lch-elo" data-l="rating">2959</span></p>
+                  <p class="lch-more mono"><span data-l="games">174</span> games</p>
                 </li>
                 <li class="lch-perf" data-perf="classical">
                   <p class="lch-tc mono">Classical</p>
@@ -494,12 +499,12 @@
                 </li>
               </ol>
               <div class="lch-record">
-                <p class="lch-rec"><b><span data-l="all">1,960</span> games</b> against other accounts: <span data-l="win">462</span> wins, <span data-l="draw">1,411</span> draws, <span data-l="loss">87</span> losses</p>
-                <svg class="wdl lch-wdl" viewBox="0 0 1960 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="462" height="10"/><rect class="wdl-d" x="462" width="1411" height="10"/><rect class="wdl-l" x="1873" width="87" height="10"/></svg>
+                <p class="lch-rec"><b><span data-l="all">2,459</span> games</b> against other accounts: <span data-l="win">557</span> wins, <span data-l="draw">1,805</span> draws, <span data-l="loss">97</span> losses</p>
+                <svg class="wdl lch-wdl" viewBox="0 0 2459 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="wdl-w" x="0" width="557" height="10"/><rect class="wdl-d" x="557" width="1805" height="10"/><rect class="wdl-l" x="2362" width="97" height="10"/></svg>
                 <div class="lch-field" data-l="field" hidden></div>
               </div>
               <p class="lch-foot"><a class="link" href="https://lichess.org/@/luminexbot"><span>luminexbot on Lichess</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="https://lichess.org/@/luminexbot/all"><span>Every game it has played</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-              <p class="lch-read mono" data-l="read">Read from Lichess on 19 December 2026, 15:00 UTC</p>
+              <p class="lch-read mono" data-l="read">Read from Lichess on 24 December 2026, 21:37 UTC</p>
             </div>
           </div>
         </figure>
@@ -529,7 +534,7 @@
           <li>
             <span class="pipe-n num" aria-hidden="true">3</span>
             <h3>SPRT</h3>
-            <p>Games at 10+0.1 against the current engine, until the test accepts a gain between 0 and 5 Elo or rejects it.</p>
+            <p>Games at 10+0.1 against the current engine, then at 40+0.4, until each test accepts a gain between 0 and 5 Elo or rejects it.</p>
           </li>
           <li>
             <span class="pipe-n num" aria-hidden="true">4</span>
@@ -539,32 +544,32 @@
         </ol>
 
         <dl class="totals totals-3">
-          <div><dt>SPRTs run</dt><dd class="num"><span data-odo>187</span></dd></div>
-          <div><dt>Passed</dt><dd class="num is-lit"><span data-odo>95</span></dd></div>
-          <div><dt>OpenBench games</dt><dd class="num"><span data-odo>4,263,076</span></dd></div>
+          <div><dt>SPRTs run</dt><dd class="num"><span data-odo>239</span></dd></div>
+          <div><dt>Passed</dt><dd class="num is-lit"><span data-odo>126</span></dd></div>
+          <div><dt>OpenBench games</dt><dd class="num"><span data-odo>6,298,850</span></dd></div>
         </dl>
 
         <figure class="card strip" data-strip>
           <figcaption class="fig-head">
             <span class="fig-title">Every test so far</span>
-            <span class="fig-sub">Elo against the engine each change would replace, oldest on the left, as of 19 December 2026. A test that passed is lit.</span>
+            <span class="fig-sub">Elo against the engine each change would replace, oldest on the left, as of 24 December 2026. A test that passed is lit.</span>
           </figcaption>
           <!-- @tests-strip -->
           <div class="strip-scroll">
-            <svg class="strip-svg" viewBox="0 0 4492 250" role="group" aria-label="Every SPRT, oldest first. Each bar links to its row in the full record.">
+            <svg class="strip-svg" viewBox="0 0 5716 250" role="group" aria-label="Every SPRT, oldest first. Each bar links to its row in the full record.">
               <g class="strip-grid" aria-hidden="true">
-                <line x1="44" x2="4484" y1="216" y2="216"/>
+                <line x1="44" x2="5708" y1="216" y2="216"/>
                 <text x="34" y="220" text-anchor="end">-40</text>
-                <line class="is-zero" x1="44" x2="4484" y1="165.5" y2="165.5"/>
+                <line class="is-zero" x1="44" x2="5708" y1="165.5" y2="165.5"/>
                 <text x="34" y="169.5" text-anchor="end">0</text>
-                <line x1="44" x2="4484" y1="115" y2="115"/>
+                <line x1="44" x2="5708" y1="115" y2="115"/>
                 <text x="34" y="119" text-anchor="end">+40</text>
-                <line x1="44" x2="4484" y1="64.5" y2="64.5"/>
+                <line x1="44" x2="5708" y1="64.5" y2="64.5"/>
                 <text x="34" y="68.5" text-anchor="end">+80</text>
-                <line x1="44" x2="4484" y1="14" y2="14"/>
+                <line x1="44" x2="5708" y1="14" y2="14"/>
                 <text x="34" y="18" text-anchor="end">+120</text>
                 <text class="strip-end is-first" x="44" y="242">Test 1</text>
-                <text class="strip-end is-last" x="4484" y="242" text-anchor="end">Test 573</text>
+                <text class="strip-end is-last" x="5708" y="242" text-anchor="end">Test 910</text>
               </g>
               <a class="sbar is-pass" href="/tests/#t1" aria-label="Test 1, Static exchange evaluation rewritten with exact x-rays: +127.32 +- 27.23 Elo over 570 games. Passed." data-test="1" data-title="Static exchange evaluation rewritten with exact x-rays" data-text="+127.32 +- 27.23" data-games="570" data-label="Passed">
                 <rect class="sbar-hit" x="44" y="14" width="24" height="202"/>
@@ -1492,6 +1497,261 @@
                 <line class="sbar-ci" x1="4472" x2="4472" y1="160.22" y2="164.92"/>
                 <path class="sbar-fill" d="M4465.5 165.5V165.5Q4465.5 162.57 4468.43 162.57H4475.57Q4478.5 162.57 4478.5 165.5V165.5Z"/>
               </a>
+              <a class="sbar is-pass" href="/tests/#t589" aria-label="Test 589, Keep the node&#x27;s label in the singular verification: +2.91 +- 2.33 Elo over 22,226 games. Passed." data-test="589" data-title="Keep the node&#x27;s label in the singular verification" data-text="+2.91 +- 2.33" data-games="22,226" data-label="Passed">
+                <rect class="sbar-hit" x="4484" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4496" x2="4496" y1="158.88" y2="164.77"/>
+                <path class="sbar-fill" d="M4489.5 165.5V165.5Q4489.5 161.83 4493.17 161.83H4498.83Q4502.5 161.83 4502.5 165.5V165.5Z"/>
+              </a>
+              <a class="sbar is-fail is-neg" href="/tests/#t590" aria-label="Test 590, Let the singular test read the depth a hash entry was written at: -3.18 +- 3.82 Elo over 8,080 games. Failed." data-test="590" data-title="Let the singular test read the depth a hash entry was written at" data-text="-3.18 +- 3.82" data-games="8,080" data-label="Failed">
+                <rect class="sbar-hit" x="4508" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4520" x2="4520" y1="164.69" y2="174.34"/>
+                <path class="sbar-fill" d="M4513.5 165.5V165.51Q4513.5 169.51 4517.5 169.51H4522.5Q4526.5 169.51 4526.5 165.51V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t591" aria-label="Test 591, Keep the node&#x27;s label in the singular verification, at 40+0.4: +12.20 +- 6.54 Elo over 2,622 games. Passed as no regression (bounds -5 to 0)." data-test="591" data-title="Keep the node&#x27;s label in the singular verification, at 40+0.4" data-text="+12.20 +- 6.54" data-games="2,622" data-label="Passed as no regression (bounds -5 to 0)">
+                <rect class="sbar-hit" x="4532" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4544" x2="4544" y1="141.84" y2="158.35"/>
+                <path class="sbar-fill" d="M4537.5 165.5V154.1Q4537.5 150.1 4541.5 150.1H4546.5Q4550.5 150.1 4550.5 154.1V165.5Z"/>
+              </a>
+              <a class="sbar is-fail" href="/tests/#t594" aria-label="Test 594, Verify singular moves at three eighths of the depth instead of half: +0.60 +- 1.49 Elo over 53,706 games. Failed." data-test="594" data-title="Verify singular moves at three eighths of the depth instead of half" data-text="+0.60 +- 1.49" data-games="53,706" data-label="Failed">
+                <rect class="sbar-hit" x="4556" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4568" x2="4568" y1="162.86" y2="166.62"/>
+                <path class="sbar-fill" d="M4561.5 165.5V165.5Q4561.5 164.74 4562.26 164.74H4573.74Q4574.5 164.74 4574.5 165.5V165.5Z"/>
+              </a>
+              <a class="sbar is-stop" href="/tests/#t596" aria-label="Test 596, The thirty settings on the factorials&#x27; own branch: +0.97 +- 3.09 Elo over 12,502 games. Stopped, unresolved. The clean version passed as test 597." data-test="596" data-title="The thirty settings on the factorials&#x27; own branch" data-text="+0.97 +- 3.09" data-games="12,502" data-label="Stopped, unresolved. The clean version passed as test 597">
+                <rect class="sbar-hit" x="4580" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4592" x2="4592" y1="160.37" y2="168.18"/>
+                <path class="sbar-fill" d="M4585.5 165.5V165.5Q4585.5 164.28 4586.72 164.28H4597.28Q4598.5 164.28 4598.5 165.5V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t597" aria-label="Test 597, Set thirty search settings from four more factorials: +13.67 +- 6.50 Elo over 3,052 games. Passed." data-test="597" data-title="Set thirty search settings from four more factorials" data-text="+13.67 +- 6.50" data-games="3,052" data-label="Passed">
+                <rect class="sbar-hit" x="4604" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4616" x2="4616" y1="140.04" y2="156.45"/>
+                <path class="sbar-fill" d="M4609.5 165.5V152.24Q4609.5 148.24 4613.5 148.24H4618.5Q4622.5 148.24 4622.5 152.24V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t598" aria-label="Test 598, Set thirty search settings from four more factorials, at 40+0.4: +8.22 +- 5.47 Elo over 3,722 games. Passed as no regression (bounds -5 to 0)." data-test="598" data-title="Set thirty search settings from four more factorials, at 40+0.4" data-text="+8.22 +- 5.47" data-games="3,722" data-label="Passed as no regression (bounds -5 to 0)">
+                <rect class="sbar-hit" x="4628" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4640" x2="4640" y1="148.22" y2="162.03"/>
+                <path class="sbar-fill" d="M4633.5 165.5V159.12Q4633.5 155.12 4637.5 155.12H4642.5Q4646.5 155.12 4646.5 159.12V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t601" aria-label="Test 601, Set twelve search settings from one more factorial: +9.65 +- 5.30 Elo over 4,538 games. Passed." data-test="601" data-title="Set twelve search settings from one more factorial" data-text="+9.65 +- 5.30" data-games="4,538" data-label="Passed">
+                <rect class="sbar-hit" x="4652" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4664" x2="4664" y1="146.63" y2="160.01"/>
+                <path class="sbar-fill" d="M4657.5 165.5V157.32Q4657.5 153.32 4661.5 153.32H4666.5Q4670.5 153.32 4670.5 157.32V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t602" aria-label="Test 602, Set twelve search settings from one more factorial, at 40+0.4: +4.84 +- 4.45 Elo over 5,888 games. Passed as no regression (bounds -5 to 0)." data-test="602" data-title="Set twelve search settings from one more factorial, at 40+0.4" data-text="+4.84 +- 4.45" data-games="5,888" data-label="Passed as no regression (bounds -5 to 0)">
+                <rect class="sbar-hit" x="4676" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4688" x2="4688" y1="153.77" y2="165.01"/>
+                <path class="sbar-fill" d="M4681.5 165.5V163.39Q4681.5 159.39 4685.5 159.39H4690.5Q4694.5 159.39 4694.5 163.39V165.5Z"/>
+              </a>
+              <a class="sbar is-stop" href="/tests/#t609" aria-label="Test 609, Prune and reduce by the depth a move will get, by switches: +17.68 +- 24.01 Elo over 236 games. Stopped, unresolved. The clean version passed as test 611." data-test="609" data-title="Prune and reduce by the depth a move will get, by switches" data-text="+17.68 +- 24.01" data-games="236" data-label="Stopped, unresolved. The clean version passed as test 611">
+                <rect class="sbar-hit" x="4700" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4712" x2="4712" y1="112.87" y2="173.49"/>
+                <path class="sbar-fill" d="M4705.5 165.5V147.18Q4705.5 143.18 4709.5 143.18H4714.5Q4718.5 143.18 4718.5 147.18V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t611" aria-label="Test 611, Prune and reduce by the depth a move will get: +14.91 +- 6.73 Elo over 2,728 games. Passed." data-test="611" data-title="Prune and reduce by the depth a move will get" data-text="+14.91 +- 6.73" data-games="2,728" data-label="Passed">
+                <rect class="sbar-hit" x="4724" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4736" x2="4736" y1="138.18" y2="155.17"/>
+                <path class="sbar-fill" d="M4729.5 165.5V150.68Q4729.5 146.68 4733.5 146.68H4738.5Q4742.5 146.68 4742.5 150.68V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t612" aria-label="Test 612, Prune and reduce by the depth a move will get, at 40+0.4: +18.68 +- 7.40 Elo over 2,048 games. Passed." data-test="612" data-title="Prune and reduce by the depth a move will get, at 40+0.4" data-text="+18.68 +- 7.40" data-games="2,048" data-label="Passed">
+                <rect class="sbar-hit" x="4748" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4760" x2="4760" y1="132.57" y2="151.26"/>
+                <path class="sbar-fill" d="M4753.5 165.5V145.92Q4753.5 141.92 4757.5 141.92H4762.5Q4766.5 141.92 4766.5 145.92V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t614" aria-label="Test 614, Complete the histories and order quiets by threats: +8.82 +- 4.94 Elo over 4,848 games. Passed." data-test="614" data-title="Complete the histories and order quiets by threats" data-text="+8.82 +- 4.94" data-games="4,848" data-label="Passed">
+                <rect class="sbar-hit" x="4772" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4784" x2="4784" y1="148.13" y2="160.6"/>
+                <path class="sbar-fill" d="M4777.5 165.5V158.36Q4777.5 154.36 4781.5 154.36H4786.5Q4790.5 154.36 4790.5 158.36V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t617" aria-label="Test 617, The rest of Stockfish&#x27;s lessons for the histories: -8.04 +- 6.45 Elo over 2,724 games. Stopped, unresolved." data-test="617" data-title="The rest of Stockfish&#x27;s lessons for the histories" data-text="-8.04 +- 6.45" data-games="2,724" data-label="Stopped, unresolved">
+                <rect class="sbar-hit" x="4796" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4808" x2="4808" y1="167.51" y2="183.79"/>
+                <path class="sbar-fill" d="M4801.5 165.5V171.65Q4801.5 175.65 4805.5 175.65H4810.5Q4814.5 175.65 4814.5 171.65V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t618" aria-label="Test 618, Complete the histories and order quiets by threats, at 40+0.4: +7.41 +- 4.44 Elo over 5,722 games. Passed." data-test="618" data-title="Complete the histories and order quiets by threats, at 40+0.4" data-text="+7.41 +- 4.44" data-games="5,722" data-label="Passed">
+                <rect class="sbar-hit" x="4820" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4832" x2="4832" y1="150.54" y2="161.75"/>
+                <path class="sbar-fill" d="M4825.5 165.5V160.14Q4825.5 156.14 4829.5 156.14H4834.5Q4838.5 156.14 4838.5 160.14V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t619" aria-label="Test 619, gen768u_14q: gen768u_01 trained 50,000 steps further with 3% of every batch from inside Stockfish&#x27;s search, against gen768u_01q: +17.23 +- 7.30 Elo over 2,422 games. Passed, later replaced by gen1024w_02q." data-test="619" data-title="gen768u_14q: gen768u_01 trained 50,000 steps further with 3% of every batch from inside Stockfish&#x27;s search, against gen768u_01q" data-text="+17.23 +- 7.30" data-games="2,422" data-label="Passed, later replaced by gen1024w_02q">
+                <rect class="sbar-hit" x="4844" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4856" x2="4856" y1="134.53" y2="152.96"/>
+                <path class="sbar-fill" d="M4849.5 165.5V147.75Q4849.5 143.75 4853.5 143.75H4858.5Q4862.5 143.75 4862.5 147.75V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t620" aria-label="Test 620, The rest of Stockfish&#x27;s lessons for the histories, a second try: -58.45 +- 69.31 Elo over 36 games. Stopped, unresolved." data-test="620" data-title="The rest of Stockfish&#x27;s lessons for the histories, a second try" data-text="-58.45 +- 69.31" data-games="36" data-label="Stopped, unresolved">
+                <rect class="sbar-hit" x="4868" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4880" x2="4880" y1="151.79" y2="216"/>
+                <path class="sbar-fill" d="M4873.5 165.5V212Q4873.5 216 4877.5 216H4882.5Q4886.5 216 4886.5 212V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t621" aria-label="Test 621, gen768u_14q against gen768u_01q, at 40+0.4: +7.27 +- 4.38 Elo over 5,782 games. Passed, later replaced by gen1024w_02q." data-test="621" data-title="gen768u_14q against gen768u_01q, at 40+0.4" data-text="+7.27 +- 4.38" data-games="5,782" data-label="Passed, later replaced by gen1024w_02q">
+                <rect class="sbar-hit" x="4892" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4904" x2="4904" y1="150.79" y2="161.85"/>
+                <path class="sbar-fill" d="M4897.5 165.5V160.32Q4897.5 156.32 4901.5 156.32H4906.5Q4910.5 156.32 4910.5 160.32V165.5Z"/>
+              </a>
+              <a class="sbar is-stop" href="/tests/#t622" aria-label="Test 622, Stockfish&#x27;s singular move rules, by an option: +4.37 +- 19.57 Elo over 318 games. Stopped, unresolved. The same change went on as test 624." data-test="622" data-title="Stockfish&#x27;s singular move rules, by an option" data-text="+4.37 +- 19.57" data-games="318" data-label="Stopped, unresolved. The same change went on as test 624">
+                <rect class="sbar-hit" x="4916" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4928" x2="4928" y1="135.28" y2="184.69"/>
+                <path class="sbar-fill" d="M4921.5 165.5V163.98Q4921.5 159.98 4925.5 159.98H4930.5Q4934.5 159.98 4934.5 163.98V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t624" aria-label="Test 624, Stockfish&#x27;s singular move rules, as clean code: -0.71 +- 14.46 Elo over 490 games. Stopped, unresolved. The same change went on as test 625." data-test="624" data-title="Stockfish&#x27;s singular move rules, as clean code" data-text="-0.71 +- 14.46" data-games="490" data-label="Stopped, unresolved. The same change went on as test 625">
+                <rect class="sbar-hit" x="4940" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4952" x2="4952" y1="148.14" y2="184.65"/>
+                <path class="sbar-fill" d="M4945.5 165.5V165.5Q4945.5 166.4 4946.4 166.4H4957.6Q4958.5 166.4 4958.5 165.5V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t625" aria-label="Test 625, Stockfish&#x27;s singular move rules, on a corrected clock: -1.79 +- 7.27 Elo over 2,134 games. Stopped, unresolved." data-test="625" data-title="Stockfish&#x27;s singular move rules, on a corrected clock" data-text="-1.79 +- 7.27" data-games="2,134" data-label="Stopped, unresolved">
+                <rect class="sbar-hit" x="4964" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="4976" x2="4976" y1="158.58" y2="176.94"/>
+                <path class="sbar-fill" d="M4969.5 165.5V165.5Q4969.5 167.76 4971.76 167.76H4980.24Q4982.5 167.76 4982.5 165.5V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t626" aria-label="Test 626, Seven small rules the same tune read as gains: -1.61 +- 6.92 Elo over 2,592 games. Stopped, unresolved." data-test="626" data-title="Seven small rules the same tune read as gains" data-text="-1.61 +- 6.92" data-games="2,592" data-label="Stopped, unresolved">
+                <rect class="sbar-hit" x="4988" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5000" x2="5000" y1="158.8" y2="176.27"/>
+                <path class="sbar-fill" d="M4993.5 165.5V165.5Q4993.5 167.53 4995.53 167.53H5004.47Q5006.5 167.53 5006.5 165.5V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t627" aria-label="Test 627, Thirteen constants of the move loop and the histories, from a tune: +9.43 +- 5.14 Elo over 4,348 games. Passed, and went in with #233." data-test="627" data-title="Thirteen constants of the move loop and the histories, from a tune" data-text="+9.43 +- 5.14" data-games="4,348" data-label="Passed, and went in with #233">
+                <rect class="sbar-hit" x="5012" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5024" x2="5024" y1="147.11" y2="160.08"/>
+                <path class="sbar-fill" d="M5017.5 165.5V157.59Q5017.5 153.59 5021.5 153.59H5026.5Q5030.5 153.59 5030.5 157.59V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t628" aria-label="Test 628, gen768w_00q, the first V8 network: rows for pawn shapes, the balance and passed pawns on gen768u_01&#x27;s training, against gen768u_14q: +11.65 +- 5.85 Elo over 3,520 games. Passed, and a wider V8 network shipped." data-test="628" data-title="gen768w_00q, the first V8 network: rows for pawn shapes, the balance and passed pawns on gen768u_01&#x27;s training, against gen768u_14q" data-text="+11.65 +- 5.85" data-games="3,520" data-label="Passed, and a wider V8 network shipped">
+                <rect class="sbar-hit" x="5036" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5048" x2="5048" y1="143.41" y2="158.18"/>
+                <path class="sbar-fill" d="M5041.5 165.5V154.79Q5041.5 150.79 5045.5 150.79H5050.5Q5054.5 150.79 5054.5 154.79V165.5Z"/>
+              </a>
+              <a class="sbar is-stop" href="/tests/#t648" aria-label="Test 648, gen768u_19q: gen768u_14q&#x27;s training with 3% more from positions Luminex&#x27;s own search evaluated, against gen768u_14q: +1.97 +- 7.41 Elo over 2,118 games. Stopped, unresolved." data-test="648" data-title="gen768u_19q: gen768u_14q&#x27;s training with 3% more from positions Luminex&#x27;s own search evaluated, against gen768u_14q" data-text="+1.97 +- 7.41" data-games="2,118" data-label="Stopped, unresolved">
+                <rect class="sbar-hit" x="5060" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5072" x2="5072" y1="153.66" y2="172.37"/>
+                <path class="sbar-fill" d="M5065.5 165.5V165.5Q5065.5 163.01 5067.99 163.01H5076.01Q5078.5 163.01 5078.5 165.5V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t650" aria-label="Test 650, gen768u_20q: gen768u_14q&#x27;s training with 30% of every batch from inside Stockfish&#x27;s search instead of 3%, against gen768u_14q: -10.35 +- 7.69 Elo over 2,116 games. Stopped, unresolved." data-test="650" data-title="gen768u_20q: gen768u_14q&#x27;s training with 30% of every batch from inside Stockfish&#x27;s search instead of 3%, against gen768u_14q" data-text="-10.35 +- 7.69" data-games="2,116" data-label="Stopped, unresolved">
+                <rect class="sbar-hit" x="5084" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5096" x2="5096" y1="168.86" y2="188.28"/>
+                <path class="sbar-fill" d="M5089.5 165.5V174.57Q5089.5 178.57 5093.5 178.57H5098.5Q5102.5 178.57 5102.5 174.57V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t661" aria-label="Test 661, gen768u_21q: gen768u_20q with a constant taken off each output layer, against gen768u_14q: -5.93 +- 6.56 Elo over 2,756 games. Stopped, unresolved." data-test="661" data-title="gen768u_21q: gen768u_20q with a constant taken off each output layer, against gen768u_14q" data-text="-5.93 +- 6.56" data-games="2,756" data-label="Stopped, unresolved">
+                <rect class="sbar-hit" x="5108" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5120" x2="5120" y1="164.7" y2="181.27"/>
+                <path class="sbar-fill" d="M5113.5 165.5V168.99Q5113.5 172.99 5117.5 172.99H5122.5Q5126.5 172.99 5126.5 168.99V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t666" aria-label="Test 666, All of Stockfish&#x27;s search rules in Luminex&#x27;s code, against main&#x27;s own: +17.79 +- 7.06 Elo over 2,248 games. Passed, and not merged." data-test="666" data-title="All of Stockfish&#x27;s search rules in Luminex&#x27;s code, against main&#x27;s own" data-text="+17.79 +- 7.06" data-games="2,248" data-label="Passed, and not merged">
+                <rect class="sbar-hit" x="5132" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5144" x2="5144" y1="134.13" y2="151.95"/>
+                <path class="sbar-fill" d="M5137.5 165.5V147.04Q5137.5 143.04 5141.5 143.04H5146.5Q5150.5 143.04 5150.5 147.04V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t667" aria-label="Test 667, Stockfish&#x27;s root window on top of its other search rules: -0.87 +- 6.22 Elo over 3,184 games. Stopped, unresolved." data-test="667" data-title="Stockfish&#x27;s root window on top of its other search rules" data-text="-0.87 +- 6.22" data-games="3,184" data-label="Stopped, unresolved">
+                <rect class="sbar-hit" x="5156" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5168" x2="5168" y1="158.75" y2="174.45"/>
+                <path class="sbar-fill" d="M5161.5 165.5V165.5Q5161.5 166.6 5162.6 166.6H5173.4Q5174.5 166.6 5174.5 165.5V165.5Z"/>
+              </a>
+              <a class="sbar is-fail is-neg" href="/tests/#t689" aria-label="Test 689, gen768w_01q: V8&#x27;s rows trained for 425,000 steps with 30% of every batch from inside Stockfish&#x27;s search, against gen768u_14q: -6.67 +- 5.02 Elo over 4,690 games. Failed, so gen768u_14q stayed on main." data-test="689" data-title="gen768w_01q: V8&#x27;s rows trained for 425,000 steps with 30% of every batch from inside Stockfish&#x27;s search, against gen768u_14q" data-text="-6.67 +- 5.02" data-games="4,690" data-label="Failed, so gen768u_14q stayed on main">
+                <rect class="sbar-hit" x="5180" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5192" x2="5192" y1="167.58" y2="180.26"/>
+                <path class="sbar-fill" d="M5185.5 165.5V169.92Q5185.5 173.92 5189.5 173.92H5194.5Q5198.5 173.92 5198.5 169.92V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t692" aria-label="Test 692, gen768w_01r: gen768w_01q with its output layers rescaled, against gen768u_14q: -15.10 +- 8.72 Elo over 1,566 games. Stopped, unresolved." data-test="692" data-title="gen768w_01r: gen768w_01q with its output layers rescaled, against gen768u_14q" data-text="-15.10 +- 8.72" data-games="1,566" data-label="Stopped, unresolved">
+                <rect class="sbar-hit" x="5204" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5216" x2="5216" y1="173.55" y2="195.57"/>
+                <path class="sbar-fill" d="M5209.5 165.5V180.56Q5209.5 184.56 5213.5 184.56H5218.5Q5222.5 184.56 5222.5 180.56V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t730" aria-label="Test 730, Order and prune quiet moves by a learned chance, the first form: +13.49 +- 6.24 Elo over 2,964 games. Passed, and a faster form passed as test 738." data-test="730" data-title="Order and prune quiet moves by a learned chance, the first form" data-text="+13.49 +- 6.24" data-games="2,964" data-label="Passed, and a faster form passed as test 738">
+                <rect class="sbar-hit" x="5228" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5240" x2="5240" y1="140.59" y2="156.35"/>
+                <path class="sbar-fill" d="M5233.5 165.5V152.47Q5233.5 148.47 5237.5 148.47H5242.5Q5246.5 148.47 5246.5 152.47V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t738" aria-label="Test 738, Order and prune quiet moves by a learned chance: +23.64 +- 8.47 Elo over 1,678 games. Passed." data-test="738" data-title="Order and prune quiet moves by a learned chance" data-text="+23.64 +- 8.47" data-games="1,678" data-label="Passed">
+                <rect class="sbar-hit" x="5252" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5264" x2="5264" y1="124.96" y2="146.35"/>
+                <path class="sbar-fill" d="M5257.5 165.5V139.65Q5257.5 135.65 5261.5 135.65H5266.5Q5270.5 135.65 5270.5 139.65V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t741" aria-label="Test 741, Balance the late move reduction by missed moves: +8.42 +- 4.77 Elo over 5,036 games. Passed." data-test="741" data-title="Balance the late move reduction by missed moves" data-text="+8.42 +- 4.77" data-games="5,036" data-label="Passed">
+                <rect class="sbar-hit" x="5276" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5288" x2="5288" y1="148.85" y2="160.89"/>
+                <path class="sbar-fill" d="M5281.5 165.5V158.87Q5281.5 154.87 5285.5 154.87H5290.5Q5294.5 154.87 5294.5 158.87V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t743" aria-label="Test 743, Order and prune quiet moves by a learned chance, at 40+0.4: +23.40 +- 8.42 Elo over 1,636 games. Passed." data-test="743" data-title="Order and prune quiet moves by a learned chance, at 40+0.4" data-text="+23.40 +- 8.42" data-games="1,636" data-label="Passed">
+                <rect class="sbar-hit" x="5300" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5312" x2="5312" y1="125.33" y2="146.59"/>
+                <path class="sbar-fill" d="M5305.5 165.5V139.96Q5305.5 135.96 5309.5 135.96H5314.5Q5318.5 135.96 5318.5 139.96V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t744" aria-label="Test 744, Balance the late move reduction by missed moves, at 40+0.4: +11.24 +- 5.56 Elo over 3,494 games. Passed." data-test="744" data-title="Balance the late move reduction by missed moves, at 40+0.4" data-text="+11.24 +- 5.56" data-games="3,494" data-label="Passed">
+                <rect class="sbar-hit" x="5324" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5336" x2="5336" y1="144.29" y2="158.33"/>
+                <path class="sbar-fill" d="M5329.5 165.5V155.31Q5329.5 151.31 5333.5 151.31H5338.5Q5342.5 151.31 5342.5 155.31V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t768" aria-label="Test 768, gen1024w_01q: V8 widened to 1,024 lanes and trained for 450,000 steps, against gen768w_00q: +5.43 +- 3.63 Elo over 9,026 games. Passed, and became the base of gen1024w_02q." data-test="768" data-title="gen1024w_01q: V8 widened to 1,024 lanes and trained for 450,000 steps, against gen768w_00q" data-text="+5.43 +- 3.63" data-games="9,026" data-label="Passed, and became the base of gen1024w_02q">
+                <rect class="sbar-hit" x="5348" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5360" x2="5360" y1="154.06" y2="163.23"/>
+                <path class="sbar-fill" d="M5353.5 165.5V162.64Q5353.5 158.64 5357.5 158.64H5362.5Q5366.5 158.64 5366.5 162.64V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t830" aria-label="Test 830, Share an eval&#x27;s miss by how sure each correction is, the first form: -5.46 +- 6.87 Elo over 2,544 games. Stopped, unresolved. A leaner form passed as test 833." data-test="830" data-title="Share an eval&#x27;s miss by how sure each correction is, the first form" data-text="-5.46 +- 6.87" data-games="2,544" data-label="Stopped, unresolved. A leaner form passed as test 833">
+                <rect class="sbar-hit" x="5372" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5384" x2="5384" y1="163.72" y2="181.07"/>
+                <path class="sbar-fill" d="M5377.5 165.5V168.39Q5377.5 172.39 5381.5 172.39H5386.5Q5390.5 172.39 5390.5 168.39V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t833" aria-label="Test 833, Share an eval&#x27;s miss by how sure each correction is: +6.11 +- 3.94 Elo over 7,340 games. Passed, and went in with #243." data-test="833" data-title="Share an eval&#x27;s miss by how sure each correction is" data-text="+6.11 +- 3.94" data-games="7,340" data-label="Passed, and went in with #243">
+                <rect class="sbar-hit" x="5396" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5408" x2="5408" y1="152.81" y2="162.76"/>
+                <path class="sbar-fill" d="M5401.5 165.5V161.79Q5401.5 157.79 5405.5 157.79H5410.5Q5414.5 157.79 5414.5 161.79V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t851" aria-label="Test 851, Read the hash value in reverse futility, razoring and the stand pat: +6.98 +- 4.33 Elo over 6,368 games. Passed, and went in with #243." data-test="851" data-title="Read the hash value in reverse futility, razoring and the stand pat" data-text="+6.98 +- 4.33" data-games="6,368" data-label="Passed, and went in with #243">
+                <rect class="sbar-hit" x="5420" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5432" x2="5432" y1="151.22" y2="162.15"/>
+                <path class="sbar-fill" d="M5425.5 165.5V160.69Q5425.5 156.69 5429.5 156.69H5434.5Q5438.5 156.69 5438.5 160.69V165.5Z"/>
+              </a>
+              <a class="sbar is-stop" href="/tests/#t857" aria-label="Test 857, Read the hash value in reverse futility, razoring and the stand pat, at 40+0.4: +2.02 +- 10.23 Elo over 1,030 games. Stopped, unresolved. It went in with #243, which passed at 40+0.4." data-test="857" data-title="Read the hash value in reverse futility, razoring and the stand pat, at 40+0.4" data-text="+2.02 +- 10.23" data-games="1,030" data-label="Stopped, unresolved. It went in with #243, which passed at 40+0.4">
+                <rect class="sbar-hit" x="5444" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5456" x2="5456" y1="150.03" y2="175.87"/>
+                <path class="sbar-fill" d="M5449.5 165.5V165.5Q5449.5 162.95 5452.05 162.95H5459.95Q5462.5 162.95 5462.5 165.5V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t871" aria-label="Test 871, gen1024w_02q against gen768u_14q on the main before #243: +18.07 +- 7.36 Elo over 2,194 games. Passed, and tested again on the newer main as test 903." data-test="871" data-title="gen1024w_02q against gen768u_14q on the main before #243" data-text="+18.07 +- 7.36" data-games="2,194" data-label="Passed, and tested again on the newer main as test 903">
+                <rect class="sbar-hit" x="5468" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5480" x2="5480" y1="133.39" y2="151.98"/>
+                <path class="sbar-fill" d="M5473.5 165.5V146.69Q5473.5 142.69 5477.5 142.69H5482.5Q5486.5 142.69 5486.5 146.69V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t873" aria-label="Test 873, gen1024w_02q against gen768u_14q on the main before #243, at 40+0.4: +18.57 +- 7.42 Elo over 2,060 games. Passed, and tested again on the newer main as test 905." data-test="873" data-title="gen1024w_02q against gen768u_14q on the main before #243, at 40+0.4" data-text="+18.57 +- 7.42" data-games="2,060" data-label="Passed, and tested again on the newer main as test 905">
+                <rect class="sbar-hit" x="5492" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5504" x2="5504" y1="132.69" y2="151.42"/>
+                <path class="sbar-fill" d="M5497.5 165.5V146.06Q5497.5 142.06 5501.5 142.06H5506.5Q5510.5 142.06 5510.5 146.06V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t882" aria-label="Test 882, Seven small changes picked from a factorial of 51 switches: +10.87 +- 5.58 Elo over 3,676 games. Passed, and went in with #243." data-test="882" data-title="Seven small changes picked from a factorial of 51 switches" data-text="+10.87 +- 5.58" data-games="3,676" data-label="Passed, and went in with #243">
+                <rect class="sbar-hit" x="5516" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5528" x2="5528" y1="144.73" y2="158.82"/>
+                <path class="sbar-fill" d="M5521.5 165.5V155.78Q5521.5 151.78 5525.5 151.78H5530.5Q5534.5 151.78 5534.5 155.78V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t883" aria-label="Test 883, Prune by the hash value and learn the eval&#x27;s misses by doubt: +18.00 +- 7.22 Elo over 2,222 games. Passed." data-test="883" data-title="Prune by the hash value and learn the eval&#x27;s misses by doubt" data-text="+18.00 +- 7.22" data-games="2,222" data-label="Passed">
+                <rect class="sbar-hit" x="5540" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5552" x2="5552" y1="133.66" y2="151.89"/>
+                <path class="sbar-fill" d="M5545.5 165.5V146.78Q5545.5 142.78 5549.5 142.78H5554.5Q5558.5 142.78 5558.5 146.78V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t884" aria-label="Test 884, Prune by the hash value and learn the eval&#x27;s misses by doubt, at 40+0.4: +12.48 +- 5.90 Elo over 3,092 games. Passed." data-test="884" data-title="Prune by the hash value and learn the eval&#x27;s misses by doubt, at 40+0.4" data-text="+12.48 +- 5.90" data-games="3,092" data-label="Passed">
+                <rect class="sbar-hit" x="5564" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5576" x2="5576" y1="142.3" y2="157.19"/>
+                <path class="sbar-fill" d="M5569.5 165.5V153.74Q5569.5 149.74 5573.5 149.74H5578.5Q5582.5 149.74 5582.5 153.74V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t885" aria-label="Test 885, Share an eval&#x27;s miss by how sure each correction is, at 40+0.4: -0.50 +- 3.11 Elo over 11,224 games. Stopped, unresolved. It went in with #243, which passed at 40+0.4." data-test="885" data-title="Share an eval&#x27;s miss by how sure each correction is, at 40+0.4" data-text="-0.50 +- 3.11" data-games="11,224" data-label="Stopped, unresolved. It went in with #243, which passed at 40+0.4">
+                <rect class="sbar-hit" x="5588" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5600" x2="5600" y1="162.2" y2="170.06"/>
+                <path class="sbar-fill" d="M5593.5 165.5V165.5Q5593.5 166.13 5594.13 166.13H5605.87Q5606.5 166.13 5606.5 165.5V165.5Z"/>
+              </a>
+              <a class="sbar is-stop is-neg" href="/tests/#t892" aria-label="Test 892, From depth 13, order quiet moves by what the captures search says after each move: -6.28 +- 6.52 Elo over 2,600 games. Stopped, unresolved." data-test="892" data-title="From depth 13, order quiet moves by what the captures search says after each move" data-text="-6.28 +- 6.52" data-games="2,600" data-label="Stopped, unresolved">
+                <rect class="sbar-hit" x="5612" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5624" x2="5624" y1="165.2" y2="181.66"/>
+                <path class="sbar-fill" d="M5617.5 165.5V169.43Q5617.5 173.43 5621.5 173.43H5626.5Q5630.5 173.43 5630.5 169.43V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t903" aria-label="Test 903, gen1024w_02q, the first V8 network to ship: 1,024 lanes and rows for pawn shapes, the balance and passed pawns, against gen768u_14q: +25.47 +- 8.81 Elo over 1,476 games. Passed, and on main." data-test="903" data-title="gen1024w_02q, the first V8 network to ship: 1,024 lanes and rows for pawn shapes, the balance and passed pawns, against gen768u_14q" data-text="+25.47 +- 8.81" data-games="1,476" data-label="Passed, and on main">
+                <rect class="sbar-hit" x="5636" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5648" x2="5648" y1="122.22" y2="144.47"/>
+                <path class="sbar-fill" d="M5641.5 165.5V137.34Q5641.5 133.34 5645.5 133.34H5650.5Q5654.5 133.34 5654.5 137.34V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t905" aria-label="Test 905, gen1024w_02q, the first V8 network to ship: 1,024 lanes and rows for pawn shapes, the balance and passed pawns, against gen768u_14q, at 40+0.4: +26.72 +- 8.86 Elo over 1,368 games. Passed, and on main." data-test="905" data-title="gen1024w_02q, the first V8 network to ship: 1,024 lanes and rows for pawn shapes, the balance and passed pawns, against gen768u_14q, at 40+0.4" data-text="+26.72 +- 8.86" data-games="1,368" data-label="Passed, and on main">
+                <rect class="sbar-hit" x="5660" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5672" x2="5672" y1="120.58" y2="142.95"/>
+                <path class="sbar-fill" d="M5665.5 165.5V135.77Q5665.5 131.77 5669.5 131.77H5674.5Q5678.5 131.77 5678.5 135.77V165.5Z"/>
+              </a>
+              <a class="sbar is-pass" href="/tests/#t910" aria-label="Test 910, Ten small rules picked from a factorial of 51 switches: +12.82 +- 6.12 Elo over 3,090 games. Passed, not on main. Test 941 repeats it at 40+0.4." data-test="910" data-title="Ten small rules picked from a factorial of 51 switches" data-text="+12.82 +- 6.12" data-games="3,090" data-label="Passed, not on main. Test 941 repeats it at 40+0.4">
+                <rect class="sbar-hit" x="5684" y="14" width="24" height="202"/>
+                <line class="sbar-ci" x1="5696" x2="5696" y1="141.59" y2="157.04"/>
+                <path class="sbar-fill" d="M5689.5 165.5V153.31Q5689.5 149.31 5693.5 149.31H5698.5Q5702.5 149.31 5702.5 153.31V165.5Z"/>
+              </a>
             </svg>
           </div>
           <p class="strip-legend"><span><i class="k-pass"></i>Passed</span><span><i class="k-rest"></i>Failed, stopped, or merged anyway</span><span><i class="k-ci"></i>95% confidence interval</span></p>
@@ -1517,9 +1777,9 @@
             <div class="trio-fig">
             <svg class="ill ill-net" viewBox="0 0 320 170" aria-hidden="true" focusable="false">
               <g class="net-links">
-                <path d="M46 30 150 46M46 58 150 46M46 86 150 78M46 114 150 110M46 142 150 126M46 58 150 94M46 114 150 62M46 86 150 126"/>
-                <path d="M150 46 222 38M150 62 222 62M150 78 222 86M150 94 222 110M150 110 222 134M150 126 222 110M150 46 222 86M150 94 222 62"/>
-                <path d="M222 38 292 86M222 62 292 86M222 86 292 86M222 110 292 86M222 134 292 86"/>
+                <path d="M46 30 150 62M46 58 150 62M46 86 150 78M46 114 150 94M46 142 150 110M46 58 150 94M46 114 150 78M46 86 150 110"/>
+                <path d="M150 62 222 38M150 62 222 54M150 78 222 70M150 78 222 86M150 94 222 86M150 94 222 102M150 110 222 118M150 110 222 134M150 62 222 86M150 110 222 102"/>
+                <path d="M222 38 292 86M222 54 292 86M222 70 292 86M222 86 292 86M222 102 292 86M222 118 292 86M222 134 292 86"/>
               </g>
               <g class="net-in">
                 <rect x="20" y="18" width="11" height="136" rx="3"/><rect x="36" y="18" width="11" height="136" rx="3"/>
@@ -1527,18 +1787,19 @@
                 <rect class="net-cell c3" x="20" y="98" width="11" height="7"/><rect class="net-cell c4" x="36" y="126" width="11" height="7"/>
               </g>
               <g class="net-a">
-                <circle cx="150" cy="46" r="5"/><circle cx="150" cy="62" r="5"/><circle cx="150" cy="78" r="5"/><circle cx="150" cy="94" r="5"/><circle cx="150" cy="110" r="5"/><circle cx="150" cy="126" r="5"/>
+                <circle cx="150" cy="62" r="5"/><circle cx="150" cy="78" r="5"/><circle cx="150" cy="94" r="5"/><circle cx="150" cy="110" r="5"/>
               </g>
               <g class="net-b">
-                <circle cx="222" cy="38" r="5"/><circle cx="222" cy="62" r="5"/><circle cx="222" cy="86" r="5"/><circle cx="222" cy="110" r="5"/><circle cx="222" cy="134" r="5"/>
+                <circle cx="222" cy="38" r="5"/><circle cx="222" cy="54" r="5"/><circle cx="222" cy="70" r="5"/><circle cx="222" cy="86" r="5"/><circle cx="222" cy="102" r="5"/><circle cx="222" cy="118" r="5"/><circle cx="222" cy="134" r="5"/>
               </g>
               <circle class="net-out" cx="292" cy="86" r="9"/>
             </svg>
-            <p class="trio-sizes mono" aria-hidden="true"><span>2 x 768</span><span>16</span><span>32</span><span>1</span></p>
+            <p class="trio-sizes mono" aria-hidden="true"><span>2 x 1,024</span><span>8</span><span>32</span><span>1</span></p>
             </div>
             <div class="trio-text">
               <h3 class="h-m">A network that follows the pieces</h3>
-              <p>A 768-wide neural network scores every position. A move changes only a few of its inputs, so the first layer is updated with a few additions instead of being computed again. In training, gen768u_01q, the network of v6.7.0, was shown about 1.83 trillion positions, in V5's six runs and V6's first.</p>
+              <p>A move changes only a few of its inputs, so the first layer is updated with a few additions. Since 24 December main's network also reads the exact pawns on every three neighbouring files, the balance of the whole position and each passed pawn. In training it was shown about 2.07 trillion positions.</p>
+              <a class="link" href="/engine/#network"><span>Move the pawns it reads</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </article>
 
@@ -1570,18 +1831,20 @@
             </div>
             <div class="trio-text">
               <h3 class="h-m">A search that knows where to look</h3>
-              <p>Alpha-beta search that orders its moves, searches the best guess in full, reduces the late ones and prunes what cannot matter, so the time goes where the game is decided.</p>
+              <p>Alpha-beta search that orders its moves, searches the best guess in full, reduces the late ones and prunes what cannot matter. On main every quiet move has a chance, learned from the searches before it, and that chance says which to try first and which to skip.</p>
+              <a class="link" href="/engine/#quiet"><span>Teach it a move yourself</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </article>
 
           <article class="trio-card">
             <div class="trio-fig">
-              <p class="speed-num num">1.74<span class="totals-u">million</span></p>
+              <p class="speed-num num">0.93<span class="totals-u">million</span></p>
               <p class="trio-sizes mono"><span>nodes a second in test games, one thread</span></p>
             </div>
             <div class="trio-text">
-              <h3 class="h-m">More than a million positions a second</h3>
-              <p>On one thread of an AMD EPYC 9655P, one of the test workers, in the games of gauntlet 12 at 10+0.1, every node counted once. Speed is strength at fast time controls.</p>
+              <h3 class="h-m">The same moves, sooner</h3>
+              <p>On one thread of an AMD EPYC 7702 from 2019 with all its cores busy, in the games of gauntlet 14 at 10+0.1. Speed is strength at fast time controls, and since v6.7.0 ten changes have made the same search faster, move for move.</p>
+              <a class="link" href="/engine/#speed"><span>What made it faster</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </article>
         </div>
@@ -1598,20 +1861,20 @@
       <div class="wrap">
         <header class="sec-head">
           <p class="kicker"><span class="kicker-n">4.</span> Chronicle</p>
-          <h2 id="history-title" class="h-l">From first commit to 3719</h2>
-          <p class="lede">Ten months and 1,835 commits, from a handcrafted engine to a neural one, and every step since November measured on OpenBench</p>
+          <h2 id="history-title" class="h-l">From first commit to 3771</h2>
+          <p class="lede">Eleven months and 1,861 commits, from a handcrafted engine to a neural one, and every step since November measured on OpenBench</p>
         </header>
 
         <div class="chron" data-chron>
-          <figure class="card climb" data-climb data-goal="3600" data-points="[{&quot;v&quot;: &quot;v5.16&quot;, &quot;d&quot;: &quot;Aug 2026&quot;, &quot;elo&quot;: 2500, &quot;t&quot;: &quot;The handcrafted peak: the classical evaluation, tuned by distillation&quot;}, {&quot;v&quot;: &quot;v6.1&quot;, &quot;d&quot;: &quot;Sep 2026&quot;, &quot;elo&quot;: 2800, &quot;t&quot;: &quot;A 768-wide network becomes the default and NNUE is on for everyone&quot;}, {&quot;v&quot;: &quot;v6.3&quot;, &quot;d&quot;: &quot;Oct 2026&quot;, &quot;elo&quot;: 3030, &quot;t&quot;: &quot;A network trained on Leela positions labeled by Stockfish&quot;}, {&quot;v&quot;: &quot;v6.4&quot;, &quot;d&quot;: &quot;5 Nov 2026&quot;, &quot;elo&quot;: 3030, &quot;t&quot;: &quot;OpenBench arrives: +78.64 +- 20.56 Elo over v6.3 in self-play, the ladder estimate unchanged&quot;}, {&quot;v&quot;: &quot;v6.5&quot;, &quot;d&quot;: &quot;6 Nov 2026&quot;, &quot;elo&quot;: 3255, &quot;t&quot;: &quot;A day of SPRT-tested search work: +145.35 +- 12.02 Elo over v6.4 and Stash 32 beaten&quot;}, {&quot;v&quot;: &quot;v6.6&quot;, &quot;d&quot;: &quot;14 Nov 2026&quot;, &quot;elo&quot;: 3471, &quot;pm&quot;: 16, &quot;t&quot;: &quot;Rated by a gauntlet of 9,602 games against twelve engines that CCRL rates, and +246.55 +- 13.37 Elo over v6.5.1&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;18 Nov 2026&quot;, &quot;elo&quot;: 3559, &quot;pm&quot;: 12, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,814 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;20 Nov 2026&quot;, &quot;elo&quot;: 3590, &quot;pm&quot;: 11, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,846 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;22 Nov 2026&quot;, &quot;elo&quot;: 3611, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,888 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;23 Nov 2026&quot;, &quot;elo&quot;: 3640, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,024 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;v6.7&quot;, &quot;d&quot;: &quot;27 Nov 2026&quot;, &quot;elo&quot;: 3662, &quot;pm&quot;: 8, &quot;t&quot;: &quot;Rated by a gauntlet of 8,876 games against eleven engines that CCRL rates, and +314.92 +- 14.52 Elo over v6.6.0&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;1 Dec 2026&quot;, &quot;elo&quot;: 3684, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,864 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;8 Dec 2026&quot;, &quot;elo&quot;: 3695, &quot;pm&quot;: 7, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,694 games against twelve engines that CCRL rates, Stockfish 19 among them&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;16 Dec 2026&quot;, &quot;elo&quot;: 3708, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,662 games against the same twelve engines, Stockfish 19 among them&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;18 Dec 2026&quot;, &quot;elo&quot;: 3719, &quot;pm&quot;: 5, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,692 games against twelve engines that CCRL rates, Stockfish 19 among them, four of them new and every rating read anew&quot;}]" aria-labelledby="climb-title">
+          <figure class="card climb" data-climb data-goal="3600" data-points="[{&quot;v&quot;: &quot;v5.16&quot;, &quot;d&quot;: &quot;Aug 2026&quot;, &quot;elo&quot;: 2500, &quot;t&quot;: &quot;The handcrafted peak: the classical evaluation, tuned by distillation&quot;}, {&quot;v&quot;: &quot;v6.1&quot;, &quot;d&quot;: &quot;Sep 2026&quot;, &quot;elo&quot;: 2800, &quot;t&quot;: &quot;A 768-wide network becomes the default and NNUE is on for everyone&quot;}, {&quot;v&quot;: &quot;v6.3&quot;, &quot;d&quot;: &quot;Oct 2026&quot;, &quot;elo&quot;: 3030, &quot;t&quot;: &quot;A network trained on Leela positions labeled by Stockfish&quot;}, {&quot;v&quot;: &quot;v6.4&quot;, &quot;d&quot;: &quot;5 Nov 2026&quot;, &quot;elo&quot;: 3030, &quot;t&quot;: &quot;OpenBench arrives: +78.64 +- 20.56 Elo over v6.3 in self-play, the ladder estimate unchanged&quot;}, {&quot;v&quot;: &quot;v6.5&quot;, &quot;d&quot;: &quot;6 Nov 2026&quot;, &quot;elo&quot;: 3255, &quot;t&quot;: &quot;A day of SPRT-tested search work: +145.35 +- 12.02 Elo over v6.4 and Stash 32 beaten&quot;}, {&quot;v&quot;: &quot;v6.6&quot;, &quot;d&quot;: &quot;14 Nov 2026&quot;, &quot;elo&quot;: 3471, &quot;pm&quot;: 16, &quot;t&quot;: &quot;Rated by a gauntlet of 9,602 games against twelve engines that CCRL rates, and +246.55 +- 13.37 Elo over v6.5.1&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;18 Nov 2026&quot;, &quot;elo&quot;: 3559, &quot;pm&quot;: 12, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,814 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;20 Nov 2026&quot;, &quot;elo&quot;: 3590, &quot;pm&quot;: 11, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,846 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;22 Nov 2026&quot;, &quot;elo&quot;: 3611, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,888 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;23 Nov 2026&quot;, &quot;elo&quot;: 3640, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,024 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;v6.7&quot;, &quot;d&quot;: &quot;27 Nov 2026&quot;, &quot;elo&quot;: 3662, &quot;pm&quot;: 8, &quot;t&quot;: &quot;Rated by a gauntlet of 8,876 games against eleven engines that CCRL rates, and +314.92 +- 14.52 Elo over v6.6.0&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;1 Dec 2026&quot;, &quot;elo&quot;: 3684, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 8,864 games against eleven engines that CCRL rates&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;8 Dec 2026&quot;, &quot;elo&quot;: 3695, &quot;pm&quot;: 7, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,694 games against twelve engines that CCRL rates, Stockfish 19 among them&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;16 Dec 2026&quot;, &quot;elo&quot;: 3708, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,662 games against the same twelve engines, Stockfish 19 among them&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;18 Dec 2026&quot;, &quot;elo&quot;: 3719, &quot;pm&quot;: 5, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,692 games against twelve engines that CCRL rates, Stockfish 19 among them, four of them new and every rating read anew&quot;}, {&quot;v&quot;: &quot;main&quot;, &quot;d&quot;: &quot;24 Dec 2026&quot;, &quot;elo&quot;: 3771, &quot;pm&quot;: 8, &quot;t&quot;: &quot;The development build, rated by a gauntlet of 9,714 games against the same twelve engines at the same ratings&quot;}]" aria-labelledby="climb-title">
             <figcaption class="fig-head">
               <span class="fig-title" id="climb-title">Rating by release</span>
               <span class="fig-sub">On the CCRL Blitz scale: the Stash ladder up to v6.5, gauntlets since v6.6, of the releases and of main between them. Past the goal of 3600 since 22 November</span>
             </figcaption>
-            <p class="climb-now"><span class="climb-num num" data-climb-odo>3719</span><span class="climb-pm num" data-climb-pm>+- 5</span><span class="climb-at" data-climb-at>main, 18 Dec 2026</span></p>
+            <p class="climb-now"><span class="climb-num num" data-climb-odo>3771</span><span class="climb-pm num" data-climb-pm>+- 8</span><span class="climb-at" data-climb-at>main, 24 Dec 2026</span></p>
             <div class="climb-plot" data-climb-plot></div>
-            <p class="climb-text" data-climb-text>The development build, rated by a gauntlet of 9,692 games against twelve engines that CCRL rates, Stockfish 19 among them, four of them new and every rating read anew</p>
-            <div class="sr-only"><table><caption>Blitz rating by release, and of main between releases</caption><thead><tr><th>Release</th><th>Date</th><th>Estimate</th></tr></thead><tbody><tr><td>v5.16</td><td>Aug 2026</td><td>about 2500</td></tr><tr><td>v6.1</td><td>Sep 2026</td><td>about 2800</td></tr><tr><td>v6.3</td><td>Oct 2026</td><td>about 3030</td></tr><tr><td>v6.4</td><td>5 Nov 2026</td><td>about 3030</td></tr><tr><td>v6.5</td><td>6 Nov 2026</td><td>about 3255</td></tr><tr><td>v6.6</td><td>14 Nov 2026</td><td>3471 +- 16, by a gauntlet</td></tr><tr><td>main</td><td>18 Nov 2026</td><td>3559 +- 12, by a gauntlet</td></tr><tr><td>main</td><td>20 Nov 2026</td><td>3590 +- 11, by a gauntlet</td></tr><tr><td>main</td><td>22 Nov 2026</td><td>3611 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>23 Nov 2026</td><td>3640 +- 8, by a gauntlet</td></tr><tr><td>v6.7</td><td>27 Nov 2026</td><td>3662 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>1 Dec 2026</td><td>3684 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>8 Dec 2026</td><td>3695 +- 7, by a gauntlet</td></tr><tr><td>main</td><td>16 Dec 2026</td><td>3708 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>18 Dec 2026</td><td>3719 +- 5, by a gauntlet</td></tr></tbody></table></div>
+            <p class="climb-text" data-climb-text>The development build, rated by a gauntlet of 9,714 games against the same twelve engines at the same ratings</p>
+            <div class="sr-only"><table><caption>Blitz rating by release, and of main between releases</caption><thead><tr><th>Release</th><th>Date</th><th>Estimate</th></tr></thead><tbody><tr><td>v5.16</td><td>Aug 2026</td><td>about 2500</td></tr><tr><td>v6.1</td><td>Sep 2026</td><td>about 2800</td></tr><tr><td>v6.3</td><td>Oct 2026</td><td>about 3030</td></tr><tr><td>v6.4</td><td>5 Nov 2026</td><td>about 3030</td></tr><tr><td>v6.5</td><td>6 Nov 2026</td><td>about 3255</td></tr><tr><td>v6.6</td><td>14 Nov 2026</td><td>3471 +- 16, by a gauntlet</td></tr><tr><td>main</td><td>18 Nov 2026</td><td>3559 +- 12, by a gauntlet</td></tr><tr><td>main</td><td>20 Nov 2026</td><td>3590 +- 11, by a gauntlet</td></tr><tr><td>main</td><td>22 Nov 2026</td><td>3611 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>23 Nov 2026</td><td>3640 +- 8, by a gauntlet</td></tr><tr><td>v6.7</td><td>27 Nov 2026</td><td>3662 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>1 Dec 2026</td><td>3684 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>8 Dec 2026</td><td>3695 +- 7, by a gauntlet</td></tr><tr><td>main</td><td>16 Dec 2026</td><td>3708 +- 8, by a gauntlet</td></tr><tr><td>main</td><td>18 Dec 2026</td><td>3719 +- 5, by a gauntlet</td></tr><tr><td>main</td><td>24 Dec 2026</td><td>3771 +- 8, by a gauntlet</td></tr></tbody></table></div>
           </figure>
 
           <ol class="timeline" data-timeline>
@@ -1693,7 +1956,7 @@
             </li>
             <li class="tl" data-pt="11">
               <time datetime="2026-12-01">Dec 2026</time>
-              <div class="tl-body"><h3>Main, 1 December <span class="tl-elo num">3684</span></h3><p>Main has moved on since v6.7.0. The same search runs 14% faster on the test workers, most of it because the move lists are no longer zeroed before each use: +15.75 +- 6.46 Elo (<a href="https://bench.luminexchess.com/test/342/">test 342</a>, <a href="https://github.com/changcheng967/Luminex/pull/161">#161</a>), and attack tables and a prefetch add 4% more (<a href="https://github.com/changcheng967/Luminex/pull/163">#163</a>). Late quiet moves and losing captures are pruned by static exchange, at thresholds measured on the engine's own trees: +8.28 +- 4.61 (<a href="https://bench.luminexchess.com/test/349/">test 349</a>, <a href="https://github.com/changcheng967/Luminex/pull/167">#167</a>) and +5.45 +- 3.56 (<a href="https://bench.luminexchess.com/test/352/">test 352</a>, <a href="https://github.com/changcheng967/Luminex/pull/168">#168</a>). Three changes of 29 November, a skip for late quiet moves that the child's futility test rejects, each node at the horizon counted once instead of twice, and four bookkeeping fixes, scored +13.02 +- 5.41 together at 60+0.6 (<a href="https://bench.luminexchess.com/test/340/">test 340</a>, <a href="https://github.com/changcheng967/Luminex/pull/157">#157</a>, <a href="https://github.com/changcheng967/Luminex/pull/158">#158</a>, <a href="https://github.com/changcheng967/Luminex/pull/159">#159</a>). Main also reads Syzygy endgame tables now, with a reader of its own (<a href="https://github.com/changcheng967/Luminex/pull/160">#160</a>): the tables are Ronald de Man's, the format was learned from the reader in python-chess by Niklas Fiekas, and the ranking of the root's moves and the probes in the search follow Stockfish's. The source is now split by concern into 28 files (<a href="https://github.com/changcheng967/Luminex/pull/172">#172</a>). Two rules that came from Stash are Luminex's own now: the correction history learns by least squares on its tables' sum (<a href="https://github.com/changcheng967/Luminex/pull/173">#173</a>), and history pruning stops at thresholds fitted to how often such moves raise alpha in Luminex's own trees (<a href="https://github.com/changcheng967/Luminex/pull/174">#174</a>). Together they passed as no regression, +6.20 +- 4.64 (<a href="https://bench.luminexchess.com/test/357/">test 357</a>). A gauntlet of 8,864 games against the eleven engines that rated v6.7.0 puts this build, main at 21c86e6 with gen768u_01q, at 3684 +- 8 (<a href="https://bench.luminexchess.com/gauntlet/9/">gauntlet 9</a>).</p></div>
+              <div class="tl-body"><h3>Main, 1 December <span class="tl-elo num">3684</span></h3><p>Main has moved on since v6.7.0. The same search runs 14% faster on the test workers, most of it because the move lists are no longer zeroed before each use: +15.75 +- 6.46 Elo (<a href="https://bench.luminexchess.com/test/342/">test 342</a>, <a href="https://github.com/changcheng967/Luminex/pull/161">#161</a>), and attack tables and a prefetch add 4% more (<a href="https://github.com/changcheng967/Luminex/pull/163">#163</a>). Late quiet moves and losing captures are pruned by static exchange, at thresholds measured on the engine's own trees: +8.28 +- 4.61 (<a href="https://bench.luminexchess.com/test/349/">test 349</a>, <a href="https://github.com/changcheng967/Luminex/pull/167">#167</a>) and +5.45 +- 3.56 (<a href="https://bench.luminexchess.com/test/352/">test 352</a>, <a href="https://github.com/changcheng967/Luminex/pull/168">#168</a>). Three changes of 29 November, a skip for late quiet moves that the child's futility test rejects, each node at the horizon counted once instead of twice, and four bookkeeping fixes, scored +13.02 +- 5.41 together at 60+0.6 (<a href="https://bench.luminexchess.com/test/340/">test 340</a>, <a href="https://github.com/changcheng967/Luminex/pull/157">#157</a>, <a href="https://github.com/changcheng967/Luminex/pull/158">#158</a>, <a href="https://github.com/changcheng967/Luminex/pull/159">#159</a>). Main also reads Syzygy endgame tables now (<a href="https://github.com/changcheng967/Luminex/pull/160">#160</a>): the tables are Ronald de Man's, the reader's steps follow python-chess by Niklas Fiekas and de Man's own probing code, and the ranking of the root's moves and the probes in the search follow Stockfish's. The source is now split by concern into 28 files (<a href="https://github.com/changcheng967/Luminex/pull/172">#172</a>). Two rules that came from Stash are Luminex's own now: the correction history learns by least squares on its tables' sum (<a href="https://github.com/changcheng967/Luminex/pull/173">#173</a>), and history pruning stops at thresholds fitted to how often such moves raise alpha in Luminex's own trees (<a href="https://github.com/changcheng967/Luminex/pull/174">#174</a>). Together they passed as no regression, +6.20 +- 4.64 (<a href="https://bench.luminexchess.com/test/357/">test 357</a>). A gauntlet of 8,864 games against the eleven engines that rated v6.7.0 puts this build, main at 21c86e6 with gen768u_01q, at 3684 +- 8 (<a href="https://bench.luminexchess.com/gauntlet/9/">gauntlet 9</a>).</p></div>
             </li>
             <li class="tl" data-pt="12">
               <time datetime="2026-12-05">Dec 2026</time>
@@ -1714,6 +1977,22 @@
             <li class="tl" data-pt="14">
               <time datetime="2026-12-18">Dec 2026</time>
               <div class="tl-body"><h3>Twenty settings from four factorials <span class="tl-elo num">3719</span></h3><p>Factorial rounds 12 to 15 located twenty search settings from about 216,000 games, and they moved together: +6.19 +- 4.06 Elo (<a href="https://bench.luminexchess.com/test/572/">test 572</a>) and +2.32 +- 1.86 at 40+0.4 (<a href="https://bench.luminexchess.com/test/573/">test 573</a>, <a href="https://github.com/changcheng967/Luminex/pull/215">#215</a>). Besides seventeen constants, quiescence search now tries quiet checks at its first ply, the chessprogramming wiki's idea, which Stockfish searched at that ply until 2024. With both queens on, late move pruning keeps one more move and ProbCut raises its bar. Round 15's whole bundle, with its quiet exchange thresholds stepped from one centre, had failed (<a href="https://bench.luminexchess.com/test/571/">test 571</a>). Printed scores now read on a scale fitted to Luminex's own games, where +1.00 means the side to move wins half its games (<a href="https://github.com/changcheng967/Luminex/pull/212">#212</a>), and the Windows release is built by clang++ with link-time optimization, about 2 to 3% faster (<a href="https://github.com/changcheng967/Luminex/pull/214">#214</a>). A gauntlet of 9,692 games puts this build, main at 304be3c with gen768u_01q, at 3719 +- 5 (<a href="https://bench.luminexchess.com/gauntlet/12/">gauntlet 12</a>). Four of its twelve engines are new, Halogen v16, Horsie v1.1, Astra 7.0 and Caissa 2.0 in place of the four weakest, and every rating was read anew from the lists of 18 December, so the 11 points over gauntlet 11 are not all the engine's.</p></div>
+            </li>
+            <li class="tl" data-pt="15">
+              <time datetime="2026-12-21">Dec 2026</time>
+              <div class="tl-body"><h3>Forty-two settings, and a label put right</h3><p>The test whether a hash move stands alone now searches its node under the node's own label, as Stockfish's does. Since April it had searched under the opposite one: +2.91 +- 2.33 Elo (<a href="https://bench.luminexchess.com/test/589/">test 589</a>) and +12.20 +- 6.54 at 40+0.4 as a non-regression test (<a href="https://bench.luminexchess.com/test/591/">test 591</a>, <a href="https://github.com/changcheng967/Luminex/pull/217">#217</a>). Four more factorial rounds located thirty settings, which went in with two rule changes the rounds had measured: +13.67 +- 6.50 (<a href="https://bench.luminexchess.com/test/597/">test 597</a>) and +8.22 +- 5.47 at 40+0.4 as a non-regression test (<a href="https://bench.luminexchess.com/test/598/">test 598</a>, <a href="https://github.com/changcheng967/Luminex/pull/219">#219</a>). One more round added twelve, among them the fail-high singular bound of Anantharaman, Campbell and Hsu (1988), a ply more for recaptures at PV nodes and quiet checks at quiescence search's second ply: +9.65 +- 5.30 (<a href="https://bench.luminexchess.com/test/601/">test 601</a>) and +4.84 +- 4.45 at 40+0.4 as a non-regression test (<a href="https://bench.luminexchess.com/test/602/">test 602</a>, <a href="https://github.com/changcheng967/Luminex/pull/220">#220</a>).</p></div>
+            </li>
+            <li class="tl" data-pt="15">
+              <time datetime="2026-12-22">Dec 2026</time>
+              <div class="tl-body"><h3>One depth for every move, and speed</h3><p>Every late move now has one number, the depth it will really get. One sum sets it, all pruning in the move loop reads it, and each history learns at its own rate to feed it: +14.91 +- 6.73 Elo (<a href="https://bench.luminexchess.com/test/611/">test 611</a>) and +18.68 +- 7.40 at 40+0.4 (<a href="https://bench.luminexchess.com/test/612/">test 612</a>, <a href="https://github.com/changcheng967/Luminex/pull/222">#222</a>). The rules have Stockfish's shape, their authors named beside each one in the code, with constants in Luminex's units. Each had lost here on its own, and moved together they gain. Quiet moves are then judged by more of their past, the replies three, four and six plies back and the pawn structure included, and ordered by the attacks of lesser pieces, in Stockfish's shape too: +8.82 +- 4.94 (<a href="https://bench.luminexchess.com/test/614/">test 614</a>) and +7.41 +- 4.44 at 40+0.4 (<a href="https://bench.luminexchess.com/test/618/">test 618</a>, <a href="https://github.com/changcheng967/Luminex/pull/225">#225</a>). Four changes made the same search faster on the test workers, each timed against the engine just before it: 6.2% (<a href="https://github.com/changcheng967/Luminex/pull/221">#221</a>), 5.2% (<a href="https://github.com/changcheng967/Luminex/pull/228">#228</a>), 13.2% (<a href="https://github.com/changcheng967/Luminex/pull/229">#229</a>) and 4.1% (<a href="https://github.com/changcheng967/Luminex/pull/230">#230</a>).</p></div>
+            </li>
+            <li class="tl" data-pt="15">
+              <time datetime="2026-12-23">Dec 2026</time>
+              <div class="tl-body"><h3>A learned chance, and misses weighed</h3><p>Two ideas of Luminex's own. Eight tables of the move and five of its node now add up to one number for every quiet move, the chance that it beats the best score so far, and after each search all of them learn from the same error, the outcome less that chance. The chance orders the quiet moves and says which to skip, and the first one skipped ends them, as in Ethereal: +23.64 +- 8.47 Elo (<a href="https://bench.luminexchess.com/test/738/">test 738</a>) and +23.40 +- 8.42 at 40+0.4 (<a href="https://bench.luminexchess.com/test/743/">test 743</a>, <a href="https://github.com/changcheng967/Luminex/pull/233">#233</a>). Tables that learn from the error of their sum are how processors predict branches, and a move's chance learned inside a search is known from Go. Then nine weights of the late move reductions moved two thirds of the way to where every kind of move misses equally often for a node searched, solved from 26,008 misses, moves searched too shallowly that would have beaten the best score: +8.42 +- 4.77 (<a href="https://bench.luminexchess.com/test/741/">test 741</a>) and +11.24 +- 5.56 at 40+0.4 (<a href="https://bench.luminexchess.com/test/744/">test 744</a>, <a href="https://github.com/changcheng967/Luminex/pull/234">#234</a>). The network gen768u_14q came the same day, gen768u_01 trained 50,000 steps further with 3% of every batch from positions inside Stockfish's search, valued by Leela: +17.23 +- 7.30 (<a href="https://bench.luminexchess.com/test/619/">test 619</a>) and +7.27 +- 4.38 at 40+0.4 (<a href="https://bench.luminexchess.com/test/621/">test 621</a>, <a href="https://github.com/changcheng967/Luminex/pull/238">#238</a>). One static file now runs on every 64-bit ARM Linux and on Android (<a href="https://github.com/changcheng967/Luminex/pull/235">#235</a>), and new ARM kernels run the same searches 1.47 times as fast on a Galaxy S26+ (<a href="https://github.com/changcheng967/Luminex/pull/237">#237</a>).</p></div>
+            </li>
+            <li class="tl" data-pt="15">
+              <time datetime="2026-12-24">Dec 2026</time>
+              <div class="tl-body"><h3>A network that reads pawn shapes <span class="tl-elo num">3771</span></h3><p>gen1024w_02q, the first network of V8, sees a position through 1,024 numbers a side in place of 768. It is told three things it had to work out before, in rows of Luminex's own design: the exact pawns on every three neighbouring files, the balance of the whole position, and each passed pawn with what stands in its way. One row for a whole local pattern is Michael Buro's idea, from his Othello program Logistello. A first small layer of 8 in place of 16 pays for most of the width, and the network costs 7% of the speed: +25.47 +- 8.81 Elo against gen768u_14q (<a href="https://bench.luminexchess.com/test/903/">test 903</a>) and +26.72 +- 8.86 at 40+0.4 (<a href="https://bench.luminexchess.com/test/905/">test 905</a>, <a href="https://github.com/changcheng967/Luminex/pull/244">#244</a>). Just before it, the search began to read a value of the hash table where it says more than the static eval, and the correction tables began to share each miss of the eval by how sure every entry is: +18.00 +- 7.22 (<a href="https://bench.luminexchess.com/test/883/">test 883</a>) and +12.48 +- 5.90 at 40+0.4 (<a href="https://bench.luminexchess.com/test/884/">test 884</a>, <a href="https://github.com/changcheng967/Luminex/pull/243">#243</a>). Fewer wrong guesses by the processor and a better layout of the hot code made the same search 2.8% faster (<a href="https://github.com/changcheng967/Luminex/pull/246">#246</a>). A gauntlet of 9,714 games against the same twelve engines, at the same ratings, puts this build, main at 1a567ce with gen1024w_02q, at 3771 +- 8 (<a href="https://bench.luminexchess.com/gauntlet/14/">gauntlet 14</a>). It scored more against every one of them than the build of 18 December had: against Stockfish 19 it took 41.6% of the points in place of 29.1%.</p></div>
             </li>
           </ol>
         </div>
@@ -1798,7 +2077,7 @@
         </div>
       </div>
       <div class="ftr-base">
-        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,692<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->18 December<!--/@g:day--> with the <!--@g:network-->gen768u_01q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
+        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,714<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->24 December<!--/@g:day--> with the <!--@g:network-->gen1024w_02q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
         <p>Set in Schibsted Grotesk and Fragment Mono, both under the SIL Open Font License. The pieces and diagrams are drawn for this site.</p>
         <p>© 2025 to 2026 Chang Cheng</p>
       </div>

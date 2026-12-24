@@ -337,7 +337,7 @@
     frame.appendChild(cv); frame.appendChild(now); frame.appendChild(pick); frame.appendChild(tip);
     var hint = el("p", "try lch-try");
     hint.setAttribute("aria-hidden", "true");
-    [["try-n", "02"], ["try-n", "To try"], ["", "Point at a square. Each one is a game, and opens it on Lichess"]]
+    [["try-n", "02"], ["try-n", "To try"], ["", Lux.finePointer ? "Point at a square. Each one is a game, and opens it on Lichess" : "Touch a square to read its game, and again to open it on Lichess"]]
       .forEach(function (h) { hint.appendChild(el("span", h[0], h[1])); });
     box.appendChild(frame); box.appendChild(hint); box.appendChild(help); box.appendChild(say);
     F = { box: box, frame: frame, cv: cv, pick: pick, now: now, tip: tip, say: say, L: null, active: -1, shown: 0, grown: !Lux.motion, live: false, touch: false };
@@ -374,16 +374,16 @@
     paint();
     aim(games.length - 1);
   }
+  // The field grows by a board every 64 games and keeps its height: its squares are the largest with which all
+  // boards stand within `most` pixels, and never under 5 px.
   function layout(n, w) {
-    var boards = Math.max(1, Math.ceil(n / 64)), per = boards, cs;
-    for (;;) {
-      cs = Math.floor(w / (per * B + per - 1));
-      if (cs >= 10 || per === 1) break;
-      per--;
+    var boards = Math.max(1, Math.ceil(n / 64)), most = w < 480 ? 440 : 280, L;
+    function across(per) { return Math.floor(w / (per * (B + 1) - 1)); }
+    for (var per = 1; ; per++) {
+      var rows = Math.ceil(boards / per), cs = Math.max(4, Math.min(across(per), 22));
+      L = { per: per, rows: rows, cs: cs, w: (per * (B + 1) - 1) * cs, h: (rows * (B + 1) - 1) * cs };
+      if (L.h <= most || across(per + 1) < 5) return L;
     }
-    cs = Math.max(4, Math.min(cs, 22));
-    var rows = Math.ceil(boards / per);
-    return { per: per, rows: rows, cs: cs, w: (per * B + per - 1) * cs, h: (rows * B + rows - 1) * cs };
   }
   function xy(k, L) {
     var b = (k / 64) | 0, r = k % 64, bx = b % L.per, by = (b / L.per) | 0;
