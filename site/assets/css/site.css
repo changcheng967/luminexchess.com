@@ -198,16 +198,16 @@ table { border-collapse: collapse; }
 .h-xl em, .h-l em { font-style: normal; font-weight: 800; letter-spacing: -0.048em; }
 .h-m { font: 600 1.3rem/1.25 var(--sans); letter-spacing: -0.012em; text-wrap: balance; }
 .lede { font-size: clamp(1.08rem, 1.5vw, 1.28rem); line-height: 1.52; color: var(--ink-2); max-width: 62ch; text-wrap: pretty; }
-.lede a, .prose a, .note a, .gnt-text a, .tl-body a {
+.lede a, .prose a, .note a, .gnt-text a, .tl-body a, .ftr-base a {
   color: var(--ink);
   background: linear-gradient(var(--lumen), var(--lumen)) 0 100% / 100% 1px no-repeat;
   transition: background-size 0.25s var(--ease), color 0.2s var(--ease);
 }
-.lede a:hover, .prose a:hover, .note a:hover, .gnt-text a:hover, .tl-body a:hover { background-size: 100% 100%; color: var(--on-lumen); }
+.lede a:hover, .prose a:hover, .note a:hover, .gnt-text a:hover, .tl-body a:hover, .ftr-base a:hover { background-size: 100% 100%; color: var(--on-lumen); }
 .mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .num { font-feature-settings: "zero" 0; }
 .note { font-size: 0.9rem; line-height: 1.55; color: var(--muted); max-width: 72ch; }
-.prose { display: grid; gap: 16px; color: var(--ink-2); max-width: 68ch; }
+.prose { display: grid; gap: 16px; align-content: start; color: var(--ink-2); max-width: 68ch; }
 .prose strong { color: var(--ink); font-weight: 600; }
 code { font: 0.9em var(--mono); padding: 2px 6px; border-radius: var(--r-s); background: var(--bg-3); }
 

@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/engine/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=47"></script>
+  <script src="/assets/js/theme.js?v=48"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,18 +23,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=47">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=47">
-  <script src="/assets/js/site.js?v=47" defer></script>
-  <script src="/assets/js/board.js?v=47" defer></script>
-  <script src="/assets/js/cells.js?v=47" defer></script>
-  <script src="/assets/js/rows.js?v=47" defer></script>
-  <script src="/assets/js/inputs.js?v=47" defer></script>
-  <script src="/assets/js/odds.js?v=47" defer></script>
-  <script src="/assets/js/engine.js?v=47" defer></script>
-  <script src="/assets/js/clock.js?v=47" defer></script>
-  <script src="/assets/js/think.js?v=47" defer></script>
-  <script src="/assets/js/tree.js?v=47" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=48">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=48">
+  <script src="/assets/js/site.js?v=48" defer></script>
+  <script src="/assets/js/board.js?v=48" defer></script>
+  <script src="/assets/js/cells.js?v=48" defer></script>
+  <script src="/assets/js/rows.js?v=48" defer></script>
+  <script src="/assets/js/inputs.js?v=48" defer></script>
+  <script src="/assets/js/odds.js?v=48" defer></script>
+  <script src="/assets/js/engine.js?v=48" defer></script>
+  <script src="/assets/js/clock.js?v=48" defer></script>
+  <script src="/assets/js/think.js?v=48" defer></script>
+  <script src="/assets/js/tree.js?v=48" defer></script>
 </head>
 <body class="page-engine">
   <!-- @sprite -->
@@ -204,7 +204,7 @@
             <dd>Load it in Cute Chess, Arena, Banksia, En Croissant or any other UCI interface. MultiPV, pondering, win/draw/loss output and Polyglot opening books are built in.</dd>
           </div>
         </dl>
-        <p class="note spec-origins">Many ideas come from other engines. <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a> gave the king-bucketed piece-squares and the small networks chosen by the men, the rules that skip and reduce moves and what the histories are told apart by, the singular test, null-move verification, ProbCut and razoring, and how the endgame tables rank the root's moves. <a href="https://github.com/mhouppin/stash-bot">Stash</a>, by Morgan Houppin, gave the correction history and its tables, the stop rule's stability and the hand-crafted evaluation's feature set. Both are free under the GPL v3, as Luminex is, and the <a href="https://github.com/changcheng967/Luminex/blob/main/LICENSE">LICENSE</a> credits them. NNUE itself is Yu Nasu's, made for computer shogi, and the correction tables learn by a simplified Kalman filter (1960). Tables of piece-squares by the men on the board were published by the Triumviratus engine, relations between pieces are the threat inputs that Stockfish (crediting Monty, Yukari and PlentyChess) and others had first, relations between pawns follow Stockfish's PP_3Wide, which is from Pawnocchio, and one row for a whole local pattern is Michael Buro's idea, from his Othello program Logistello. The endgame tables are Ronald de Man's <a href="https://github.com/syzygy1/tb">Syzygy</a> tables, and the reader's steps from a table's entry to a position's value follow <a href="https://github.com/niklasf/python-chess">python-chess</a>, by Niklas Fiekas, and de Man's own probing code. Made for Luminex: the network's rows for pawn shapes, the balance and passed pawns, the chance of a quiet move and how fast each table learns it, the weights of the reductions, the clock's schedule and the time a pondering search counts, the index tables of the endgame reader and the model behind the printed scores. The engine's own list, with the authors of each search rule, is in <a href="https://github.com/changcheng967/Luminex/blob/main/docs/ENGINE.md#credits">docs/ENGINE.md</a>.</p>
+        <p class="note spec-origins">Many ideas come from other engines. <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a> gave the king-bucketed piece-squares and the small networks chosen by the men, the rules that skip and reduce moves and what the histories are told apart by, the singular test, null-move verification, ProbCut and razoring, and how the endgame tables rank the root's moves. <a href="https://github.com/mhouppin/stash-bot">Stash</a>, by Morgan Houppin, gave the correction history and its tables, the stop rule's stability and the hand-crafted evaluation's feature set. Both are free under the GPL v3, as Luminex is, and the engine's <a href="https://github.com/changcheng967/Luminex/blob/main/NOTICE">NOTICE</a> file credits them. NNUE itself is Yu Nasu's, made for computer shogi, and the correction tables learn by a simplified Kalman filter (1960). Tables of piece-squares by the men on the board were published by the Triumviratus engine, relations between pieces are the threat inputs that Stockfish (crediting Monty, Yukari and PlentyChess) and others had first, relations between pawns follow Stockfish's PP_3Wide, which is from Pawnocchio, and one row for a whole local pattern is Michael Buro's idea, from his Othello program Logistello. The endgame tables are Ronald de Man's <a href="https://github.com/syzygy1/tb">Syzygy</a> tables, and the reader's steps from a table's entry to a position's value follow <a href="https://github.com/niklasf/python-chess">python-chess</a>, by Niklas Fiekas, and de Man's own probing code. Made for Luminex: the network's rows for pawn shapes, the balance and passed pawns, the chance of a quiet move and how fast each table learns it, the weights of the reductions, the clock's schedule and the time a pondering search counts, the index tables of the endgame reader and the model behind the printed scores. The engine's own list, with the authors of each search rule, is in <a href="https://github.com/changcheng967/Luminex/blob/main/docs/ENGINE.md#credits">docs/ENGINE.md</a>.</p>
       </div>
     </section>
 
@@ -851,7 +851,7 @@
       <div class="ftr-base">
         <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,714<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->24 December<!--/@g:day--> with the <!--@g:network-->gen1024w_02q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
         <p>Set in Schibsted Grotesk and Fragment Mono, both under the SIL Open Font License. The pieces and diagrams are drawn for this site.</p>
-        <p>© 2025 to 2026 Chang Cheng</p>
+        <p>© 2025 to 2026 Cheng Chang. The engine's copyright notices are in its <a href="https://github.com/changcheng967/Luminex/blob/main/NOTICE">NOTICE</a> file.</p>
       </div>
     </div>
   </footer>
