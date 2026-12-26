@@ -21,7 +21,7 @@
   if (rows.length !== 9 || sets.length !== 9 || !curve || !depthIn) return;
 
   /* ---------- the engine's constants (params.h) ---------- */
-  var RATE = [0.025, 0.110, 0.080, 0.080, 0.050, 0.040, 0.070, 0.070];   // LESSON_RATE: how far each table moves for a whole error
+  var RATE = [0.025, 0.110, 0.080, 0.080, 0.050, 0.070, 0.070, 0.070];   // LESSON_RATE: how far each table moves for a whole error
   var LIMIT = 4.545;                                                     // ODDS_LIMIT: no entry goes further from 0
   var EARLY = 3.5, EARLY_FADE = 5, LESSONS = 15;                         // LESSON_EARLY, _FADE, and the count an entry keeps
   var PLY = 0.05, PLY_MAX = 40, SUCCESS = 1.2, LEAST = 0.1;              // LESSON_PLY, _MAX, LESSON_SUCCESS, LESSON_LEAST
@@ -137,9 +137,9 @@
       " the most, by " + fmt(lesson.steps[big]) + "." + (state.n <= 3 ? " Its first lessons weigh the most." : "");
   }
   var TOLD = ["its own squares", "its answer to the last move", "its answer two plies back", "its answer three plies back",
-              "its answer four plies back", "its answer six plies back", "the pawns' table", "the table near the root"];
+              "its answer four plies back", "the pawns' table", "the table of its side's pieces", "the table near the root"];
   var SET = ["the table of its squares", "the table of the last move", "the table two plies back", "the table three plies back",
-             "the table four plies back", "the table six plies back", "the pawns' table", "the table near the root"];
+             "the table four plies back", "the pawns' table", "the table of its side's pieces", "the table near the root"];
   var hand = null;                                                       // the bar being dragged, which keeps its own value
   function tellSet(i) {
     if (!out.note) return;

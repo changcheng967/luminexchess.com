@@ -31,6 +31,10 @@ def parse_headers(path):
     return rules
 
 
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 128     # Python lets 5 connections wait and refuses the next, too few for browsers that start together
+
+
 def main():
     root, port = sys.argv[1], int(sys.argv[2])
     rules = parse_headers(os.path.join(root, "_headers"))
@@ -47,7 +51,7 @@ def main():
 
     handler = functools.partial(Handler, directory=root)
     print(f"serving {root} on http://127.0.0.1:{port}")
-    http.server.ThreadingHTTPServer(("127.0.0.1", port), handler).serve_forever()
+    Server(("127.0.0.1", port), handler).serve_forever()
 
 
 if __name__ == "__main__":

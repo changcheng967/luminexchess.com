@@ -70,6 +70,7 @@ By default the bench is fetched through `ssh -n oracle curl ...`, because not ev
 reach the domain. Pass --via "" to fetch from this machine.
 """
 import argparse
+import concurrent.futures
 import datetime
 import html
 import json
@@ -82,8 +83,9 @@ import urllib.parse
 import urllib.request
 
 BENCH = "https://bench.luminexchess.com"
-# Since 7 December 2026 CCI keeps each engine as JSON (engines/Luminex.json) and shows it at its GitHub Pages site
-CCI_PAGE = "https://computer-chess-index.github.io/cci/Luminex.html"
+# Since 7 December 2026 CCI keeps each engine as JSON (engines/Luminex.json) and shows it at its GitHub Pages site.
+# The page it had there first, cci/Luminex.html, still answers but has been an empty table since that day.
+CCI_PAGE = "https://computer-chess-index.github.io/cci/EngineDetails.html?engine=Luminex"
 CCI_RAW = "https://raw.githubusercontent.com/computer-chess-index/cci/main/engines/Luminex.json"
 CCI_LIST = "https://github.com/computer-chess-index/cci/blob/main/lists/CCIRatings.csv"
 CCI_LIST_RAW = "https://raw.githubusercontent.com/computer-chess-index/cci/main/lists/CCIRatings.csv"
@@ -177,29 +179,35 @@ def page_result(page):
     return (float(e.group(1)), float(e.group(2)), int(g.group(1))) if e and g else None
 
 
-def fetch_tests(ids, via):
-    """The pages of these tests, keyed by id. Through `via` they come back in one remote call, each
-    page followed by its curl's exit status. A page the call did not bring back whole is read again
+STREAMS = 2    # pages read at the same time. The bench runs on a small server, and its workers need it too
+
+
+def fetch_pages(urls, via):
+    """These pages, keyed by address, read in STREAMS streams. Through `via` a stream is one remote call,
+    each page followed by its curl's exit status. A page the call did not bring back whole is read again
     on its own (fetch tries a few times), and one that never comes is left out."""
-    ids = list(ids)
-    if not ids:
-        return {}
+    urls = list(urls)
     if not via:
-        return {i: fetch("%s/test/%d/" % (BENCH, i), via) for i in ids}
-    remote = ("for i in %s; do echo \"@@@PAGE $i\"; curl -sL --max-time 40 %s/test/$i/; rc=$?; echo; echo \"@@@END $i $rc\"; done"
-              % (" ".join(str(i) for i in ids), BENCH))
-    out = subprocess.run(via.split() + [remote], capture_output=True, timeout=900).stdout.decode("utf-8", "replace")
+        return {u: fetch(u, via) for u in urls}
+
+    def stream(part):
+        remote = ("for u in %s; do echo \"@@@PAGE $u\"; curl -sL --max-time 40 \"$u\"; rc=$?; echo; echo \"@@@END $u $rc\"; done"
+                  % " ".join("'%s'" % u for u in part))
+        return subprocess.run(via.split() + [remote], capture_output=True, timeout=900).stdout.decode("utf-8", "replace")
+
+    with concurrent.futures.ThreadPoolExecutor(STREAMS) as pool:
+        out = "".join(pool.map(stream, [urls[i::STREAMS] for i in range(STREAMS) if urls[i::STREAMS]]))
     pages = {}
     for chunk in out.split("@@@PAGE ")[1:]:
         head, _, body = chunk.partition("\n")
         body, end, status = body.rpartition("@@@END ")
-        if head.strip().isdigit() and end and status.split()[:2] == [head.strip(), "0"]:
-            pages[int(head.strip())] = body
-    for i in ids:
-        if i not in pages:
-            page = fetch("%s/test/%d/" % (BENCH, i), via)
+        if end and status.split()[:2] == [head.strip(), "0"]:
+            pages[head.strip()] = body
+    for u in urls:
+        if u not in pages:
+            page = fetch(u, via)
             if page:
-                pages[i] = page
+                pages[u] = page
     return pages
 
 
@@ -572,15 +580,13 @@ def main():
         users = open(os.path.join(a.src, "users.html"), encoding="utf-8", errors="replace").read()
     else:
         users = fetch(BENCH + "/users/", a.via)
-        seen = 0
-        for i in range(1, 40):
-            page = fetch(BENCH + "/index/%d" % i, a.via)
-            pages.append(page)
-            count = len(workloads(pages))
-            if count == seen:            # a page with nothing new: past the last one
-                pages.pop()
-                break
-            seen = count
+        first = fetch(BENCH + "/index/1/", a.via)
+        last = max((int(n) for n in re.findall(r'href="/index/(\d+)"', first)), default=1)      # its pager names the last page
+        later = ["%s/index/%d/" % (BENCH, i) for i in range(2, last + 1)]
+        got = fetch_pages(later, a.via)
+        if len(got) < len(later):
+            sys.exit("A page of the bench's list did not come back: run it again.")
+        pages = [first] + [got[u] for u in later]
         users_after = fetch(BENCH + "/users/", a.via)
     ws = workloads(pages)
     if not ws:
@@ -620,14 +626,15 @@ def main():
     have = {t["test"]: t for t in data["tests"]}
     left_off = set(data.get("leftOff", []))
     missing = [w for w in done if w["id"] not in have and w["id"] not in left_off]
+    # the list shows an SPRT's LLR but not its Elo: that is on the test's own page
+    wanted = [w["id"] for w in missing if w["elo"] is None] + ([] if a.no_pages else [t["test"] for t in data["tests"]])
+    test_pages = {} if a.src else fetch_pages([BENCH + "/test/%d/" % i for i in wanted], a.via)
     if missing:
         print("\nfinished SPRTs not in tests.json (write a title, check the label, then paste):")
         for w in sorted(missing, key=lambda w: -w["id"]):
-            # the list shows an SPRT's LLR but not its Elo: that is on the test's own page
-            if w["elo"] is None and not a.src:
-                mo = re.search(r"Elo \| (-?[\d.]+) \+- ([\d.]+)", text_of(fetch(BENCH + "/test/%d/" % w["id"], a.via)))
-                if mo:
-                    w["elo"], w["ci"] = float(mo.group(1)), float(mo.group(2))
+            got = page_result(test_pages.get(BENCH + "/test/%d/" % w["id"], ""))
+            if w["elo"] is None and got:
+                w["elo"], w["ci"] = got[:2]
             label = {"pass": "Passed", "fail": "Failed", "stop": "Stopped, unresolved"}[w["status"]]
             text = shown(w["elo"], w["ci"]) if w["elo"] is not None else "TODO: Elo +- interval from the test's page"
             print(json.dumps({"test": w["id"], "title": "TODO: what the change was, in one plain line", "href": BENCH + "/test/%d/" % w["id"],
@@ -649,9 +656,8 @@ def main():
     # an SPRT's LLR, not its Elo, and the bench's intervals have changed with its code before.)
     off = []
     if not a.src and not a.no_pages:
-        pages_by_id = fetch_tests([t["test"] for t in data["tests"]], a.via)
         for t in data["tests"]:
-            got = page_result(pages_by_id.get(t["test"], ""))
+            got = page_result(test_pages.get(BENCH + "/test/%d/" % t["test"], ""))
             if not got:
                 off.append((t, None))
             elif abs(got[0] - t["elo"]) > 0.004 or abs(got[1] - t["ci"]) > 0.004 or got[2] != t["games"] or t.get("text") != shown(got[0], got[1]):

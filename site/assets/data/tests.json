@@ -1,6 +1,6 @@
 {
  "note": "The SPRT record shown on luminexchess.com. Edit this file, then run: python -I tools/stamp.py site",
- "asOf": "24 December 2026",
+ "asOf": "26 December 2026",
  "leftOff": [
   59,
   348,
@@ -14,6 +14,90 @@
  },
  "tests": [
   {
+   "test": 1070,
+   "title": "Prune exchanges by node type, count late moves by depth and drop eight small rules, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/252",
+   "ref": "#252",
+   "games": 2944,
+   "elo": 12.99,
+   "ci": 5.99,
+   "text": "+12.99 +- 5.99",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1068,
+   "title": "Prune exchanges by node type, count late moves by depth and drop eight small rules",
+   "href": "https://github.com/changcheng967/Luminex/pull/252",
+   "ref": "#252",
+   "games": 2280,
+   "elo": 17.54,
+   "ci": 7.24,
+   "text": "+17.54 +- 7.24",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1060,
+   "title": "gen1024w_03q, gen1024w_02q trained 150,000 steps further, against gen1024w_02q",
+   "href": "https://bench.luminexchess.com/test/1060/",
+   "ref": "network",
+   "games": 8290,
+   "elo": 5.57,
+   "ci": 3.76,
+   "text": "+5.57 +- 3.76",
+   "status": "pass",
+   "label": "Passed, not on main. Test 1062 repeats it at 40+0.4"
+  },
+  {
+   "test": 1042,
+   "title": "Main's network with a share of what other trained networks learned, the shares tuned in games of 2,000 nodes a move",
+   "href": "https://bench.luminexchess.com/test/1042/",
+   "ref": "network",
+   "games": 3912,
+   "elo": -7.82,
+   "ci": 5.39,
+   "text": "-7.82 +- 5.39",
+   "status": "fail",
+   "label": "Failed"
+  },
+  {
+   "test": 1024,
+   "title": "Eighteen small rules picked from a factorial of 256,000 games, with five steps that only make the search faster",
+   "href": "https://bench.luminexchess.com/test/1024/",
+   "ref": "search",
+   "games": 2560,
+   "elo": 0.81,
+   "ci": 6.8,
+   "text": "+0.81 +- 6.80",
+   "status": "stop",
+   "label": "Stopped, unresolved"
+  },
+  {
+   "test": 975,
+   "title": "A V8 network with 3% of its training weight on positions a random quiet move away from a game, against gen1024w_02q",
+   "href": "https://bench.luminexchess.com/test/975/",
+   "ref": "network",
+   "games": 9314,
+   "elo": 0.63,
+   "ci": 3.53,
+   "text": "+0.63 +- 3.53",
+   "status": "stop",
+   "label": "Stopped, unresolved"
+  },
+  {
+   "test": 941,
+   "title": "Ten small rules picked from a factorial of 51 switches, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/247",
+   "ref": "#247",
+   "games": 5772,
+   "elo": 7.22,
+   "ci": 4.32,
+   "text": "+7.22 +- 4.32",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
    "test": 910,
    "title": "Ten small rules picked from a factorial of 51 switches",
    "href": "https://github.com/changcheng967/Luminex/pull/247",
@@ -23,7 +107,7 @@
    "ci": 6.12,
    "text": "+12.82 +- 6.12",
    "status": "pass",
-   "label": "Passed, not on main. Test 941 repeats it at 40+0.4"
+   "label": "Passed"
   },
   {
    "test": 905,
