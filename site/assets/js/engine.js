@@ -137,7 +137,7 @@
       small = wide < 640;
       W = Math.max(300, Math.min(1000, Math.round(wide))); L = R = small ? 4 : 18;
       base = small ? 184 : 150; H = base + 86;
-      var brief = W < 900;
+      var brief = W < 960;
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
       var stair = "M" + x(0) + " " + y(0);
       runs.forEach(function (r) {
