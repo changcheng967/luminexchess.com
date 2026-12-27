@@ -119,7 +119,7 @@
      (scroll-behavior: smooth, which the stylesheet keys on is-settled) starts only after that, so
      an arrival never flies over the whole page towards a place that is about to move. */
   (function arrival() {
-    var target = null, over = false, watch = null, timer = 0, lastY = 0, lastTop = 0;
+    var target = null, over = false, watch = null, timer = 0, lastY = 0, lastTop = 0, lastH = 0;
     var loaded = document.readyState === "complete", waits = 0;
     var inputs = ["wheel", "touchstart", "pointerdown", "keydown"];
     // the browser's own place for an anchor: its top below the page's scroll-padding and its scroll-margin
@@ -128,6 +128,7 @@
       target.scrollIntoView();
       lastY = window.scrollY;
       lastTop = target.getBoundingClientRect().top;
+      lastH = root.scrollHeight;
     }
     function end() {
       if (over) return;
@@ -140,9 +141,12 @@
     }
     // a scroll that is neither ours nor one of the browser's small corrections is the visitor's (a dragged
     // scrollbar). The browser also scrolls by itself when something above the target changes size (scroll
-    // anchoring), but then the target stays where it was on the screen. A dragged scrollbar moves it.
+    // anchoring), but then the target stays where it was on the screen. A dragged scrollbar moves it. And when the
+    // page's height is another one than at the last put, it was the browser too: texts above have folded, and the
+    // scroll event comes before the ResizeObserver's call.
     function moved() {
       if (Math.abs(window.scrollY - lastY) <= 48) return;
+      if (root.scrollHeight !== lastH) { put(); return; }
       if (target && Math.abs(target.getBoundingClientRect().top - lastTop) <= 48) { lastY = window.scrollY; return; }
       end();
     }
