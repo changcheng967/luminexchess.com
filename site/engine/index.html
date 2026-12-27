@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/engine/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=49"></script>
+  <script src="/assets/js/theme.js?v=50"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,18 +23,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=49">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=49">
-  <script src="/assets/js/site.js?v=49" defer></script>
-  <script src="/assets/js/board.js?v=49" defer></script>
-  <script src="/assets/js/cells.js?v=49" defer></script>
-  <script src="/assets/js/rows.js?v=49" defer></script>
-  <script src="/assets/js/inputs.js?v=49" defer></script>
-  <script src="/assets/js/odds.js?v=49" defer></script>
-  <script src="/assets/js/engine.js?v=49" defer></script>
-  <script src="/assets/js/clock.js?v=49" defer></script>
-  <script src="/assets/js/think.js?v=49" defer></script>
-  <script src="/assets/js/tree.js?v=49" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=50">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=50">
+  <script src="/assets/js/site.js?v=50" defer></script>
+  <script src="/assets/js/board.js?v=50" defer></script>
+  <script src="/assets/js/cells.js?v=50" defer></script>
+  <script src="/assets/js/rows.js?v=50" defer></script>
+  <script src="/assets/js/inputs.js?v=50" defer></script>
+  <script src="/assets/js/odds.js?v=50" defer></script>
+  <script src="/assets/js/engine.js?v=50" defer></script>
+  <script src="/assets/js/clock.js?v=50" defer></script>
+  <script src="/assets/js/think.js?v=50" defer></script>
+  <script src="/assets/js/tree.js?v=50" defer></script>
 </head>
 <body class="page-engine">
   <!-- @sprite -->
@@ -726,7 +726,6 @@
           <div><dt>Positions to draw from at once</dt><dd class="num"><span data-odo>31.3</span><span class="totals-u">billion</span></dd></div>
           <div><dt>Training steps</dt><dd class="num"><span data-odo>15.80</span><span class="totals-u">million</span></dd></div>
           <div><dt>Positions shown</dt><dd class="num is-lit"><span data-odo>2.07</span><span class="totals-u">trillion</span></dd></div>
-          <div><dt>Steps a second</dt><dd class="num"><span data-odo>110</span></dd></div>
         </dl>
         <figure class="lineage" data-lineage aria-hidden="true">
           <svg class="lineage-svg" viewBox="0 0 1000 236" focusable="false"></svg>
@@ -754,7 +753,7 @@
               <tr role="row"><th role="rowheader" scope="row">gen768u_01, V6's first run</th><td role="cell" data-th="Steps" class="n">12,029,034 to 13,929,034</td><td role="cell" data-th="Positions shown" class="n">249.04 billion</td><td role="cell" data-th="Drawn from">the same files, with t91's Chess960 games added (0.33 billion): 25.15 billion positions</td><td role="cell" data-th="Passes" class="n">9.9</td></tr>
               <tr role="row" data-group="V8" data-elo="gen1024w_02q" data-beside="gen768u_14q"><th role="rowheader" scope="row">gen768w_00, V8's three new kinds of inputs</th><td role="cell" data-th="Steps" class="n">13,929,034 to 13,979,034</td><td role="cell" data-th="Positions shown" class="n">6.55 billion</td><td role="cell" data-th="Drawn from">t91's eleven months and eight test80 files, of July 2023 to February 2024: 31.29 billion positions. From here on 3% of every batch come from inside Stockfish's search</td><td role="cell" data-th="Passes" class="n">0.2</td></tr>
               <tr role="row" data-group="V8"><th role="rowheader" scope="row">gen1024w_01, widened to 1,024 lanes</th><td role="cell" data-th="Steps" class="n">13,979,034 to 14,229,034</td><td role="cell" data-th="Positions shown" class="n">32.77 billion</td><td role="cell" data-th="Drawn from">the same 31.29 billion</td><td role="cell" data-th="Passes" class="n">1.0</td></tr>
-              <tr role="row" data-group="V8"><th role="rowheader" scope="row">gen1024w_01, its last 200,000 steps</th><td role="cell" data-th="Steps" class="n">14,229,034 to 14,429,034</td><td role="cell" data-th="Positions shown" class="n">26.21 billion</td><td role="cell" data-th="Drawn from">six files, on the next machine: 10.42 billion positions</td><td role="cell" data-th="Passes" class="n">2.4</td></tr>
+              <tr role="row" data-group="V8"><th role="rowheader" scope="row">gen1024w_01, its last 200,000 steps</th><td role="cell" data-th="Steps" class="n">14,229,034 to 14,429,034</td><td role="cell" data-th="Positions shown" class="n">26.21 billion</td><td role="cell" data-th="Drawn from">six files: 10.42 billion positions</td><td role="cell" data-th="Passes" class="n">2.4</td></tr>
               <tr role="row" data-group="V8"><th role="rowheader" scope="row">gen1024w_02, V8's full run, first part</th><td role="cell" data-th="Steps" class="n">14,429,034 to 15,154,034</td><td role="cell" data-th="Positions shown" class="n">95.03 billion</td><td role="cell" data-th="Drawn from">the 31.29 billion again</td><td role="cell" data-th="Passes" class="n">2.9</td></tr>
               <tr role="row" data-group="V8"><th role="rowheader" scope="row">gen1024w_02, second part</th><td role="cell" data-th="Steps" class="n">15,154,034 to 15,779,034</td><td role="cell" data-th="Positions shown" class="n">81.92 billion</td><td role="cell" data-th="Drawn from">t91's eleven months and test80 of January to June 2024, only files whose labels Leela gave with each game's last moves in view: 28.01 billion positions</td><td role="cell" data-th="Passes" class="n">2.8</td></tr>
               <tr role="row"><th role="rowheader" scope="row">gen1024w_02q, its small layers through the engine's rounding</th><td role="cell" data-th="Steps" class="n">15,779,034 to 15,799,034</td><td role="cell" data-th="Positions shown" class="n">2.62 billion</td><td role="cell" data-th="Drawn from">five of those files: 8.39 billion positions</td><td role="cell" data-th="Passes" class="n">0.3</td></tr>
@@ -773,8 +772,8 @@
             <p>v6.7.0's network, gen768u_01q, branched off the line above after 13.93 million steps. v6.6.0's, gen768r_06q, learned test91's own scores in 1.98 million steps. The network of v6.3 to v6.5.1 was trained by distillation: Leela positions relabeled with the score of a deep Stockfish search.</p>
           </div>
           <div class="prose">
-            <h3 class="h-m" id="machine">The training machine</h3>
-            <p>One RTX PRO 6000 Blackwell with 96 GB of memory a run. A machine lasts ten hours, and the longer runs were fitted to end inside them or to go on from a save point on the next. From gen768t_03 on, the trainer shuffles 2.4 billion positions on the card and keeps the rest of the data in the host's memory. gen768t_01 and 02 trained at 66.6 and 66.1 steps a second. Fused kernels for the relation lanes and the feature layer, and two changes shown to leave the loss as it was, took gen768t_03 and 04 to 92.8 and 95.5, and <a href="https://github.com/changcheng967/Luminex-NNUE/pull/6">Luminex-NNUE #6</a>, every value it computes the same, took gen768t_05 to 102.6. gen768u_01, with three blocks of the piece-square table to train, ran at about 95. V8's first runs fell to between 59 and 66, and its full run trained at about 110: its rows share one kernel with the attack rows, their gradient needs no sorting, and the shape of each kernel's tiles was chosen by timing them.</p>
+            <h3 class="h-m" id="trainer">The trainer</h3>
+            <p>The trainer is Luminex's own, and no change that makes it faster may cost the network anything. Such a change computes every value as before, as <a href="https://github.com/changcheng967/Luminex-NNUE/pull/6">Luminex-NNUE #6</a> does, or is shown to leave the loss as it was. Since gen768t_03 the trainer shuffles 2.4 billion positions at a time, so a batch mixes positions of many games. The relation lanes and the feature layer run in fused kernels, and V8's own rows share one with the attack rows, whose gradient needs no sorting.</p>
           </div>
         </div>
         <figure class="phases steps" id="next-network">

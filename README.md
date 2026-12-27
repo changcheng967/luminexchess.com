@@ -131,7 +131,7 @@ a range "2 to 4" and a negative number "-1.4".
   and the search's real end. The stories under each replay are in `think_json.py` and are checked
   against the recording by hand. Record with the release's own binary (its network inside), on
   the test box rather than this laptop, and name the machine in `about` and in the engine page's
-  lede. The replays since 28 November 2026 are v6.7.0's Linux build on one thread of mscope's
+  lede. The replays since 28 November 2026 are v6.7.0's Linux build on one thread of an Intel
   Xeon Platinum 8269CY. The positions come from v6.7.0's two wins in gauntlet 8 that the games page
   showed until 18 December 2026, so `GAMES.json` is the `games.json` of that time
   (`git show 978ca16:site/assets/data/games.json`), and the board turns to
@@ -326,7 +326,7 @@ In `site/assets/data/tests.json`, label its test "Passed, and on main" and the o
 in" its release). On `/engine/`: a row in the table of networks and the note under it. On the
 home page: the chronicle's "Next" entry. On `/download/`: the network the development build
 carries, with its test. Since 22 November 2026, at the owner's wish, the training section on
-`/engine/` follows main's network, not the release: its four counters, the table of its runs
+`/engine/` follows main's network, not the release: its three counters, the table of its runs
 (a step is 131,072 positions) and the text under it, with v6.6.0's network kept as one line of
 history. So do the sentence about positions shown on the home page and the `since` sentence in
 `gauntlet.json`.
