@@ -337,7 +337,10 @@ also changes the six layers, the parts list, the generation cards and the inputs
 
 The table of runs feeds the chart above it (`engine.js`): rows with the same `data-group` are
 the parts of one run, `data-elo` names its network in the table of networks, and `data-beside`
-a network trained next to it from the same start.
+a network trained next to it from the same start. A pass is one reading of a run's files. The
+trainer keeps about a third of the games' positions since gen1024w_04, so its passes are the
+positions read, which its feeder's log gives ("of N stay"), over those in the files, and no longer
+the positions shown over them.
 
 ### A change to the search
 

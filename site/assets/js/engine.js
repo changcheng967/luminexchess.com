@@ -129,12 +129,15 @@
       r.climbs.forEach(function (c) { c.gain = parseFloat(c.elo) || 0; total += c.gain; c.sum = total; });
     });
     function y(e) { return base - 22 - (base - 56) * e / total; }
-    // drawn to the width it gets, so that its words keep their size on a phone, with shorter ones there
+    // drawn to the width it gets, so that its words keep their size on a phone, with shorter ones there and more
+    // height, since the gains stand above each other where the runs are narrow
     function draw() {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       var wide = svg.clientWidth || 1000;
       small = wide < 640;
       W = Math.max(300, Math.min(1000, Math.round(wide))); L = R = small ? 4 : 18;
+      base = small ? 184 : 150; H = base + 86;
+      var brief = W < 900;
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
       var stair = "M" + x(0) + " " + y(0);
       runs.forEach(function (r) {
@@ -146,13 +149,15 @@
         g.style.setProperty("--i", i);
         make("rect", { x: x0 + 1, y: base, width: Math.max(2, x1 - x0 - 2), height: band, rx: small ? 2 : 4 }, "lg-band", g);
         r.parts.forEach(function (part) {
+          var pass = (x(part.b) - x(part.a)) / part.passes;
           for (var p = 1; p < part.passes; p++) {
-            var sx = x(part.a) + (x(part.b) - x(part.a)) * p / part.passes;
-            make("line", { x1: sx, x2: sx, y1: base + 6, y2: base + band - 6 }, "lg-seam", g);
+            var sx = x(part.a) + pass * p;
+            if (sx > x1 - 2) break;                                         // a pass that ends with the run ends at its edge
+            make("line", { x1: sx, x2: sx, y1: base + 6, y2: base + band - 6 }, "lg-seam", g).style.strokeWidth = Math.min(1.5, pass * 0.45);
           }
         });
         make("text", { x: (x0 + x1) / 2, y: base + band + 22, "text-anchor": "middle" }, "lg-name", g).textContent =
-          r.name.replace("gen768t_0", small ? "" : "run ").replace("gen768u_01", "V6");
+          r.name.replace("gen768t_0", brief ? "" : "run ").replace("gen768u_01", "V6").replace("V8 run 2", brief ? "2nd" : "V8 run 2");
         r.climbs.forEach(function (c) {
           // left of its step and above the line, or from the edge where there is no room. On a phone the first two of a kind go under it
           var at = x(c.at), to = c.first ? (small ? [W, 13, "end"] : [at + 6, -5, "start"]) : at > 60 ? [at - 4, -9, "end"] : small && at < 30 ? [at + 5, 13, "start"] : [0, -9, "start"];
@@ -162,7 +167,7 @@
       });
       var every = small ? 4e6 : 2e6;                                        // a mark every so many steps, as far as the line goes
       for (var s = 0; s <= end; s += every) {
-        make("text", { x: x(s), y: H - 2, "text-anchor": s ? "middle" : "start" }, "lg-axis").textContent = s ? (s / 1e6) + (small ? "M" : " million steps") : small ? "0" : "step 0";
+        make("text", { x: x(s), y: H - 2, "text-anchor": s ? "middle" : "start" }, "lg-axis").textContent = !s ? (small ? "0" : "step 0") : s / 1e6 + "M" + (small || s + every <= end ? "" : " steps");
       }
       $$(".lg-run", svg).forEach(function (g, i) {
         g.addEventListener("pointerenter", function () { say(i); });

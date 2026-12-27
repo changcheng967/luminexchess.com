@@ -1,7 +1,7 @@
 /* luminexchess.com: the clock, as the engine reads it (the engine page).
 
    The engine's own time manager, at its defaults (search.cpp on main: TimeSchedule 2,
-   TimeStability 1, TimeZeroInc 1, Move Overhead 30 ms, no clock lag measured yet), run on
+   TimeStability 1, TimeZeroInc 1, Move Overhead 30 ms) on a clock that shows no lag, run on
    a game the visitor sets: a time control, a move, and how long the best move has held.
    Every number is integer milliseconds computed as the C++ computes it. The game itself
    is a model: each move spends its average share, the plan divided by 1.16 (the stop
@@ -30,31 +30,27 @@
     for (var j = m; j <= m + 400 && s > 1e-4; j++) { h += s * value(j) / vm; s *= survive(j); }
     return Math.max(1, h);
   }
-  function movesHorizon(m) {
-    m = Math.max(1, m);
-    var h = 0, s = 1;
-    for (var j = m; j <= m + 400 && s > 1e-4; j++) { h += s; s *= survive(j); }
-    return h;
-  }
   var t = Math.trunc;
   function budget(clock, inc, move) {
-    var ideal, max, target, lag = 0;
+    var ideal, max, target;
+    // the clock above a floor of ten increments. It counts as less than nothing only when under a second is left
+    var above = Math.max(clock - OVERHEAD - 10 * inc, Math.min(0, clock - OVERHEAD - 1000));
     if (inc > 0) {                                       // the solved schedule
-      var excess = Math.max(0, clock - OVERHEAD - 10 * inc);
       var horizon = Math.max(1000, 4200 - 120 * move);
-      target = t(excess * 100 / horizon) + t(inc * 9 / 10);
-      var hard = t(excess / 2) + t(inc * 9 / 10);
+      target = t(above * 100 / horizon) + t(inc * 9 / 10);
+      var hard = t(above / 2) + t(inc * 9 / 10);
       ideal = Math.min(t(target * 116 / 100), hard);
       max = Math.min(hard, Math.max(ideal * 2, inc + 50));
     } else {                                             // no increment: the value-weighted horizon
-      var tail = Math.max(1000, 30 * OVERHEAD, t(1000 * (12 + lag) / 12));
-      var ex = Math.max(0, clock - OVERHEAD - tail - t(lag * movesHorizon(move)));
+      var tail = Math.max(1000, 30 * OVERHEAD);
+      var ex = Math.max(0, clock - OVERHEAD - tail);
       target = t(ex / valueHorizon(move));
       var h2 = t(ex / 2);
       ideal = Math.min(t(target * 116 / 100), h2);
       max = Math.min(h2, Math.max(ideal * 2, 50));
     }
-    ideal = Math.max(10, ideal);
+    // 10 ms at least, while the clock can pay for it
+    ideal = Math.max(Math.min(10, Math.max(1, t(inc * 9 / 10) + t(above / (above > 0 ? 40 : 10)))), ideal);
     max = Math.max(ideal, max);
     var cap = Math.max(1, clock - OVERHEAD);
     return { ideal: Math.min(ideal, cap), max: Math.min(max, cap), target: target };
@@ -67,7 +63,7 @@
   function game(base, inc) {
     var out = [], clock = base;
     for (var m = 1; m <= MOVES; m++) {
-      var b = budget(clock, inc, m), spend = Math.min(b.max, Math.max(10, t(b.ideal * 100 / 116)));
+      var b = budget(clock, inc, m), spend = Math.min(b.max, Math.max(Math.min(10, b.ideal), t(b.ideal * 100 / 116)));
       out.push({ move: m, clock: clock, ideal: b.ideal, max: b.max, spend: spend });
       clock = Math.max(0, clock - spend) + inc;
     }

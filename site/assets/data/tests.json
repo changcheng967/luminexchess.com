@@ -1,6 +1,6 @@
 {
  "note": "The SPRT record shown on luminexchess.com. Edit this file, then run: python -I tools/stamp.py site",
- "asOf": "26 December 2026",
+ "asOf": "27 December 2026",
  "leftOff": [
   59,
   348,
@@ -14,6 +14,66 @@
  },
  "tests": [
   {
+   "test": 1160,
+   "title": "gen1024w_04q, gen1024w_02q trained 1.2 million steps further, against gen1024w_02q, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/259",
+   "ref": "#259",
+   "games": 3254,
+   "elo": 11.96,
+   "ci": 5.85,
+   "text": "+11.96 +- 5.85",
+   "status": "pass",
+   "label": "Passed, and on main"
+  },
+  {
+   "test": 1156,
+   "title": "gen1024w_04q, gen1024w_02q trained 1.2 million steps further, against gen1024w_02q",
+   "href": "https://github.com/changcheng967/Luminex/pull/259",
+   "ref": "#259",
+   "games": 1776,
+   "elo": 20.96,
+   "ci": 7.85,
+   "text": "+20.96 +- 7.85",
+   "status": "pass",
+   "label": "Passed, and on main"
+  },
+  {
+   "test": 1139,
+   "title": "Subtract the clock's lag from the increment before a move gets its time",
+   "href": "https://github.com/changcheng967/Luminex/pull/258",
+   "ref": "#258",
+   "games": 19206,
+   "elo": 0.56,
+   "ci": 2.2,
+   "text": "+0.56 +- 2.20",
+   "status": "pass",
+   "label": "Passed as no regression (bounds -5 to 0)"
+  },
+  {
+   "test": 1092,
+   "title": "One bar in a quiet move's learned chance in place of four rules that skip it",
+   "href": "https://bench.luminexchess.com/test/1092/",
+   "ref": "search",
+   "games": 2584,
+   "elo": -9.55,
+   "ci": 6.63,
+   "text": "-9.55 +- 6.63",
+   "status": "stop",
+   "label": "Stopped, unresolved"
+  },
+  {
+   "test": 1082,
+   "title": "Let a quiet move's learned chance say what it may lose by exchange, in place of the depth",
+   "href": "https://bench.luminexchess.com/test/1082/",
+   "ref": "search",
+   "games": 7160,
+   "elo": 0.73,
+   "ci": 4.05,
+   "text": "+0.73 +- 4.05",
+   "status": "stop",
+   "label": "Stopped, unresolved"
+  },
+  {
    "test": 1070,
    "title": "Prune exchanges by node type, count late moves by depth and drop eight small rules, at 40+0.4",
    "href": "https://github.com/changcheng967/Luminex/pull/252",
@@ -24,6 +84,18 @@
    "text": "+12.99 +- 5.99",
    "status": "pass",
    "label": "Passed"
+  },
+  {
+   "test": 1069,
+   "title": "Eight rules at the better one of the two values that tune 1055 asked about",
+   "href": "https://bench.luminexchess.com/test/1069/",
+   "ref": "search",
+   "games": 2560,
+   "elo": 6.52,
+   "ci": 6.47,
+   "text": "+6.52 +- 6.47",
+   "status": "stop",
+   "label": "Stopped, unresolved"
   },
   {
    "test": 1068,
@@ -38,6 +110,18 @@
    "label": "Passed"
   },
   {
+   "test": 1062,
+   "title": "gen1024w_03q, gen1024w_02q trained 150,000 steps further, against gen1024w_02q, at 40+0.4",
+   "href": "https://bench.luminexchess.com/test/1062/",
+   "ref": "network",
+   "games": 1930,
+   "elo": -2.16,
+   "ci": 7.56,
+   "text": "-2.16 +- 7.56",
+   "status": "stop",
+   "label": "Stopped, unresolved. gen1024w_04q took its place as test 1160"
+  },
+  {
    "test": 1060,
    "title": "gen1024w_03q, gen1024w_02q trained 150,000 steps further, against gen1024w_02q",
    "href": "https://bench.luminexchess.com/test/1060/",
@@ -47,7 +131,7 @@
    "ci": 3.76,
    "text": "+5.57 +- 3.76",
    "status": "pass",
-   "label": "Passed, not on main. Test 1062 repeats it at 40+0.4"
+   "label": "Passed, and trained on to gen1024w_04q"
   },
   {
    "test": 1042,
@@ -119,7 +203,7 @@
    "ci": 8.86,
    "text": "+26.72 +- 8.86",
    "status": "pass",
-   "label": "Passed, and on main"
+   "label": "Passed, later replaced by gen1024w_04q"
   },
   {
    "test": 903,
@@ -131,7 +215,7 @@
    "ci": 8.81,
    "text": "+25.47 +- 8.81",
    "status": "pass",
-   "label": "Passed, and on main"
+   "label": "Passed, later replaced by gen1024w_04q"
   },
   {
    "test": 892,
@@ -192,6 +276,18 @@
    "text": "+10.87 +- 5.58",
    "status": "pass",
    "label": "Passed, and went in with #243"
+  },
+  {
+   "test": 874,
+   "title": "Use the wins and mates that the hash table has proven, and search no move past its depth once a game is decided",
+   "href": "https://bench.luminexchess.com/test/874/",
+   "ref": "search",
+   "games": 4338,
+   "elo": 2.96,
+   "ci": 5.13,
+   "text": "+2.96 +- 5.13",
+   "status": "stop",
+   "label": "Stopped, unresolved"
   },
   {
    "test": 873,

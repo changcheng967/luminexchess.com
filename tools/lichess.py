@@ -2,6 +2,7 @@
 
     python -I tools/lichess.py            read Lichess, write site/assets/data/lichess.json
     python -I tools/lichess.py --check    read Lichess and say what differs from lichess.json
+    python -I tools/lichess.py --all      read every game anew, not only those since lichess.json
 
 The bot account luminexbot plays on Lichess (https://lichess.org/@/luminexbot). The home page's
 card "In public, on Lichess" reads the account from Lichess's public API while a visitor looks at
@@ -17,7 +18,8 @@ Then run tools/stamp.py site, which writes the card's still form from it.
 
 Lichess asks API clients to make one request at a time and to wait a full minute after a 429,
 and this tool does both. The game export streams about 20 games a second to a client without a token,
-so a few hundred games take a few seconds.
+so the tool asks for the games since the copy and adds them to it. The counts on the profile say
+whether any is missing.
 """
 import argparse
 import datetime
@@ -81,15 +83,17 @@ def player(p):
             "rating": p.get("rating"), "diff": p.get("ratingDiff")}
 
 
-def read():
+def read(old):
+    """The account and its games, with an old copy only those that began after the copy's last one."""
     user = json.loads(get("/api/user/" + BOT))
-    raw = get("/api/games/user/%s?moves=false&opening=true&lastFen=true&clocks=false&evals=false" % BOT,
+    since = "&since=%d" % (old["since"] + 1) if old else ""
+    raw = get("/api/games/user/%s?moves=false&opening=true&lastFen=true&clocks=false&evals=false%s" % (BOT, since),
               accept="application/x-ndjson")
     games = [json.loads(line) for line in raw.splitlines() if line.strip()]
     return user, games
 
 
-def build(user, games):
+def build(user, games, old):
     now = datetime.datetime.now(datetime.timezone.utc)
     # the games Lichess's profile counts: against other accounts, not against its own computer
     played = [g for g in games if g.get("source") != "ai" and g.get("status") not in ("created", "started")]
@@ -98,7 +102,7 @@ def build(user, games):
     # A rating's history has a point a day, the rating after the day's last rated game, worked out from the
     # games. Lichess has an address for it too (rating-history), but since 18 December 2026 it has answered an
     # empty list for this account. Until then the two agreed.
-    history = {}
+    history = {p["key"]: dict(p["history"]) for p in old["perfs"]} if old else {}
     for g in sorted((g for g in played if g.get("rated")), key=lambda g: g.get("lastMoveAt") or g["createdAt"]):
         us = g["players"]["white" if side(g) == "w" else "black"]
         day = utc(g.get("lastMoveAt") or g["createdAt"]).strftime("%Y-%m-%d")
@@ -111,7 +115,7 @@ def build(user, games):
         perfs.append({"key": key, "name": name, "rating": p["rating"], "rd": p.get("rd"), "prog": p.get("prog", 0),
                       "games": p["games"], "prov": bool(p.get("prov")), "history": [list(q) for q in history.get(key, {}).items()],
                       "href": "%s/@/%s/perf/%s" % (API, BOT, key)})
-    rows = []
+    rows = list(old["games"]) if old else []
     for g in played:
         me = side(g)
         us = g["players"]["white" if me == "w" else "black"]
@@ -130,7 +134,7 @@ def build(user, games):
     profile = {k: count.get(k) for k in ("all", "win", "draw", "loss")}
     if counted != profile:
         raise SystemExit("the game list (%s) and the profile's counts (%s) differ: a game ended between the two "
-                         "reads, so run again" % (counted, profile))
+                         "reads, so run again, with --all if it stays so" % (counted, profile))
 
     last = played[-1] if played else None
     out = {
@@ -143,11 +147,11 @@ def build(user, games):
         "created": utc(user["createdAt"]).strftime("%Y-%m-%d"),
         "perfs": perfs,
         "count": counted,
-        "since": max(g["createdAt"] for g in played) if played else 0,
+        "since": played[-1]["createdAt"] if played else old["since"] if old else 0,
         "games": rows,
         "fields": ["id", "created", "speed", "clock", "side", "result", "rated", "opponent", "title",
                    "opponentRating", "rating", "ratingDiff", "status", "opening"],
-        "last": None,
+        "last": old["last"] if old else None,
     }
     if last:
         clock = last.get("clock") or {}
@@ -173,15 +177,19 @@ def summary(d):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="read Lichess and compare with lichess.json, writing nothing")
+    ap.add_argument("--all", action="store_true", help="read every game anew, not only those since lichess.json (minutes)")
     a = ap.parse_args()
-    d = build(*read())
-    print(summary(d))
-    if a.check:
-        if not os.path.exists(OUT):
-            print("lichess.json does not exist yet")
-            return
+    old = None
+    if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as fh:
             old = json.load(fh)
+    copy = None if a.all else old
+    d = build(*read(copy), copy)
+    print(summary(d))
+    if a.check:
+        if not old:
+            print("lichess.json does not exist yet")
+            return
         print("lichess.json:", summary(old))
         print("%d games since that copy" % (len(d["games"]) - len(old["games"])))
         return
