@@ -1,6 +1,6 @@
 {
  "note": "The SPRT record shown on luminexchess.com. Edit this file, then run: python -I tools/stamp.py site",
- "asOf": "27 December 2026",
+ "asOf": "29 December 2026",
  "leftOff": [
   59,
   348,
@@ -13,6 +13,102 @@
   "max": 120
  },
  "tests": [
+  {
+   "test": 1249,
+   "title": "Five small parts of the search out at once, among them the table of the first plies and the small ProbCut",
+   "href": "https://bench.luminexchess.com/test/1249/",
+   "ref": "search",
+   "games": 49552,
+   "elo": -1.93,
+   "ci": 1.5,
+   "text": "-1.93 +- 1.50",
+   "status": "fail",
+   "label": "Failed the no-regression bounds (-5 to 0), so all five stay"
+  },
+  {
+   "test": 1237,
+   "title": "The game's last moves read before a search, root moves reduced by their gap, and four more changes as one set, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/265",
+   "ref": "#265",
+   "games": 10736,
+   "elo": 4.4,
+   "ci": 3.16,
+   "text": "+4.40 +- 3.16",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1233,
+   "title": "The game's last moves read before a search, root moves reduced by their gap, and four more changes as one set",
+   "href": "https://github.com/changcheng967/Luminex/pull/265",
+   "ref": "#265",
+   "games": 4526,
+   "elo": 9.21,
+   "ci": 4.99,
+   "text": "+9.21 +- 4.99",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1216,
+   "title": "Seven repairs of the search, pins in exchanges first, with exact speedups of the same code, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/263",
+   "ref": "#263",
+   "games": 4676,
+   "elo": 8.55,
+   "ci": 4.8,
+   "text": "+8.55 +- 4.80",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1211,
+   "title": "Seven repairs of the search, pins in exchanges first, with exact speedups of the same code",
+   "href": "https://github.com/changcheng967/Luminex/pull/263",
+   "ref": "#263",
+   "games": 3110,
+   "elo": 12.63,
+   "ci": 5.95,
+   "text": "+12.63 +- 5.95",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1195,
+   "title": "Seven repairs of the search with exact speedups of the same code, the first form",
+   "href": "https://github.com/changcheng967/Luminex/pull/263",
+   "ref": "#263",
+   "games": 2488,
+   "elo": 15.23,
+   "ci": 6.65,
+   "text": "+15.23 +- 6.65",
+   "status": "pass",
+   "label": "Passed, and tested again as test 1211 with one more slip repaired"
+  },
+  {
+   "test": 1188,
+   "title": "The same repairs without the speedups, against an older and slower main",
+   "href": "https://bench.luminexchess.com/test/1188/",
+   "ref": "search",
+   "games": 7778,
+   "elo": 2.95,
+   "ci": 3.79,
+   "text": "+2.95 +- 3.79",
+   "status": "stop",
+   "label": "Stopped, unresolved. Test 1195 took its place"
+  },
+  {
+   "test": 1186,
+   "title": "Solve king and pawn against king when it comes up, in place of a table with 10,864 wrong entries",
+   "href": "https://github.com/changcheng967/Luminex/pull/260",
+   "ref": "#260",
+   "games": 11824,
+   "elo": 1.59,
+   "ci": 2.78,
+   "text": "+1.59 +- 2.78",
+   "status": "pass",
+   "label": "Passed as no regression (bounds -5 to 0)"
+  },
   {
    "test": 1160,
    "title": "gen1024w_04q, gen1024w_02q trained 1.2 million steps further, against gen1024w_02q, at 40+0.4",
@@ -71,7 +167,7 @@
    "ci": 4.05,
    "text": "+0.73 +- 4.05",
    "status": "stop",
-   "label": "Stopped, unresolved"
+   "label": "Stopped, unresolved, and later part of #265"
   },
   {
    "test": 1070,
@@ -287,7 +383,7 @@
    "ci": 5.13,
    "text": "+2.96 +- 5.13",
    "status": "stop",
-   "label": "Stopped, unresolved"
+   "label": "Stopped, unresolved, and in another form part of #265"
   },
   {
    "test": 873,

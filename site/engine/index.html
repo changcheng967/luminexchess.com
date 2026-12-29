@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/engine/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=51"></script>
+  <script src="/assets/js/theme.js?v=52"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,18 +23,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=51">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=51">
-  <script src="/assets/js/site.js?v=51" defer></script>
-  <script src="/assets/js/board.js?v=51" defer></script>
-  <script src="/assets/js/cells.js?v=51" defer></script>
-  <script src="/assets/js/rows.js?v=51" defer></script>
-  <script src="/assets/js/inputs.js?v=51" defer></script>
-  <script src="/assets/js/odds.js?v=51" defer></script>
-  <script src="/assets/js/engine.js?v=51" defer></script>
-  <script src="/assets/js/clock.js?v=51" defer></script>
-  <script src="/assets/js/think.js?v=51" defer></script>
-  <script src="/assets/js/tree.js?v=51" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=52">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=52">
+  <script src="/assets/js/site.js?v=52" defer></script>
+  <script src="/assets/js/board.js?v=52" defer></script>
+  <script src="/assets/js/cells.js?v=52" defer></script>
+  <script src="/assets/js/rows.js?v=52" defer></script>
+  <script src="/assets/js/inputs.js?v=52" defer></script>
+  <script src="/assets/js/odds.js?v=52" defer></script>
+  <script src="/assets/js/engine.js?v=52" defer></script>
+  <script src="/assets/js/clock.js?v=52" defer></script>
+  <script src="/assets/js/think.js?v=52" defer></script>
+  <script src="/assets/js/tree.js?v=52" defer></script>
 </head>
 <body class="page-engine">
   <!-- @sprite -->
@@ -115,8 +115,8 @@
       <canvas class="hero-tree" data-hero-tree aria-hidden="true"></canvas>
       <div class="wrap">
         <p class="kicker"><span class="kicker-n">Engine</span> Inside</p>
-        <h1 id="engine-title" class="h-xl">Two evaluations, one search</h1>
-        <p class="lede">Luminex pairs a quantized neural network with a hand-crafted fallback, behind an alpha-beta search that orders, reduces and prunes its moves.</p>
+        <h1 id="engine-title" class="h-xl">One network, one search</h1>
+        <p class="lede">Luminex pairs a quantized neural network, which judges a position, with an alpha-beta search that orders, reduces and prunes its moves.</p>
         <p class="hero-read mono" aria-hidden="true"><span class="hero-read-k">A real search, growing</span><span data-hero-read></span></p>
       </div>
       <div class="dissolve" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -186,7 +186,7 @@
           <div class="spec-row" data-rise>
             <svg class="spec-g g-order" viewBox="0 0 220 56" aria-hidden="true" focusable="false"><rect class="go-b go-b0" x="4" y="3" width="120" height="7" rx="2"/><rect class="go-b go-b1" x="4" y="14" width="60" height="7" rx="2"/><rect class="go-b go-b2" x="4" y="25" width="160" height="7" rx="2"/><rect class="go-b go-b3" x="4" y="36" width="90" height="7" rx="2"/><rect class="go-b go-b4" x="4" y="47" width="30" height="7" rx="2"/></svg>
             <dt><span class="spec-n num">03</span>Move ordering that learns</dt>
-            <dd>The hash move first, then captures that win material, the quiet moves, and captures that lose material last. Each quiet move goes by its chance to beat the best score so far, which eight tables of the move and five of its node add up to and learn together from every search (<a href="#quiet">Quiet moves</a>, <a href="https://github.com/changcheng967/Luminex/pull/233">#233</a>). At depth it also counts how much the move changes the evaluation (<a href="https://github.com/changcheng967/Luminex/pull/181">#181</a>), a cousin of the gain table Stockfish 2.0 kept by piece and square. Captures have a history of their own, and correction tables shift the static eval by what similar positions taught them (<a href="https://github.com/changcheng967/Luminex/pull/243">#243</a>).</dd>
+            <dd>The hash move first, then captures that win material, the quiet moves, and captures that lose material last. Each quiet move goes by its chance to beat the best score so far, which eight tables of the move and five of its node add up to and learn together from every search (<a href="#quiet">Quiet moves</a>, <a href="https://github.com/changcheng967/Luminex/pull/233">#233</a>). At depth it also counts how much the move changes the evaluation (<a href="https://github.com/changcheng967/Luminex/pull/181">#181</a>), a cousin of the gain table Stockfish 2.0 kept by piece and square. Captures have a history of their own, and correction tables shift the static eval by what similar positions taught them (<a href="https://github.com/changcheng967/Luminex/pull/243">#243</a>). Before a search main plays the game's last five moves again, so the tables know how the position came about (<a href="https://github.com/changcheng967/Luminex/pull/265">#265</a>).</dd>
           </div>
           <div class="spec-row" data-rise>
             <svg class="spec-g g-threads" viewBox="0 0 220 56" aria-hidden="true" focusable="false"><path class="gt-l" d="M6 10H150L178 28M6 28H178M6 46H150L178 28"/><rect class="gt-d gt-d0" x="2" y="7" width="7" height="7"/><rect class="gt-d gt-d1" x="2" y="25" width="7" height="7"/><rect class="gt-d gt-d2" x="2" y="43" width="7" height="7"/><g class="gt-tt"><rect x="182" y="12" width="9" height="9"/><rect x="193" y="12" width="9" height="9"/><rect x="204" y="12" width="9" height="9"/><rect x="182" y="23" width="9" height="9"/><rect x="193" y="23" width="9" height="9"/><rect x="204" y="23" width="9" height="9"/><rect x="182" y="34" width="9" height="9"/><rect x="193" y="34" width="9" height="9"/><rect x="204" y="34" width="9" height="9"/></g></svg>
@@ -194,17 +194,17 @@
             <dd>Lazy SMP: each search thread keeps its own network accumulators and shares one transposition table with the others.</dd>
           </div>
           <div class="spec-row" data-rise>
-            <svg class="spec-g g-fall" viewBox="0 0 220 56" aria-hidden="true" focusable="false"><g class="gf-net"><rect x="20" y="10" width="36" height="36" rx="18"/><path d="M30 22h16M30 28h16M30 34h16"/></g><path class="gf-wire" d="M60 28H96M124 28H160"/><rect class="gf-sw" x="98" y="20" width="24" height="16" rx="8"/><rect class="gf-knob" x="101" y="23" width="10" height="10" rx="5"/><g class="gf-hce"><rect x="164" y="10" width="36" height="36" rx="4"/><path d="M172 22h20M172 28h12M172 34h16"/></g></svg>
-            <dt><span class="spec-n num">05</span>Always a fallback</dt>
-            <dd>Every release since v6.5.1 has its network inside. If no network loads, a hand-crafted evaluation plays instead: material, piece-square tables, mobility, passed pawns and king safety, a feature set that follows Stash's, with values fitted for Luminex. The engine says so in an info line rather than switching quietly.</dd>
+            <svg class="spec-g g-file" viewBox="0 0 220 56" aria-hidden="true" focusable="false"><rect class="gf-box" x="96" y="3" width="104" height="50" rx="6"/><path class="gf-code" d="M160 18h28M160 28h18M160 38h24"/><g class="gf-net"><rect x="108" y="10" width="36" height="36" rx="18"/><path d="M118 22h16M118 28h16M118 34h16"/></g></svg>
+            <dt><span class="spec-n num">05</span>The network inside</dt>
+            <dd>Every release since v6.5.1 has its network inside, so a download is one file and needs no other. Main does not play without a network: it names the file that is missing and ends (<a href="https://github.com/changcheng967/Luminex/pull/264">#264</a>). v6.7.0 would go on with an evaluation written by hand, and say so in an info line.</dd>
           </div>
           <div class="spec-row" data-rise>
             <svg class="spec-g g-uci" viewBox="0 0 220 56" aria-hidden="true" focusable="false"><text class="gu-t gu-t0" x="2" y="12">go movetime 10000</text><text class="gu-t gu-t1" x="2" y="30">info depth 34 score cp 523</text><text class="gu-t gu-t2" x="2" y="48">bestmove d4e6</text></svg>
             <dt><span class="spec-n num">06</span>Speaks UCI</dt>
-            <dd>Load it in Cute Chess, Arena, Banksia, En Croissant or any other UCI interface. MultiPV, pondering, win/draw/loss output and Polyglot opening books are built in.</dd>
+            <dd>Load it in Cute Chess, Arena, Banksia, En Croissant or any other UCI interface. MultiPV, pondering and win/draw/loss output are built in. Openings are the interface's part: v6.7.0 still reads Polyglot books, main no longer does.</dd>
           </div>
         </dl>
-        <p class="note spec-origins">Many ideas come from other engines. <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a> gave the king-bucketed piece-squares and the small networks chosen by the men, the rules that skip and reduce moves and what the histories are told apart by, the singular test, null-move verification, ProbCut and razoring, and how the endgame tables rank the root's moves. <a href="https://github.com/mhouppin/stash-bot">Stash</a>, by Morgan Houppin, gave the correction history and its tables, the stop rule's stability and the hand-crafted evaluation's feature set. Both are free under the GPL v3, as Luminex is, and the engine's <a href="https://github.com/changcheng967/Luminex/blob/main/NOTICE">NOTICE</a> file credits them. NNUE itself is Yu Nasu's, made for computer shogi, and the correction tables learn by a simplified Kalman filter (1960). Tables of piece-squares by the men on the board were published by the Triumviratus engine, relations between pieces are the threat inputs that Stockfish (crediting Monty, Yukari and PlentyChess) and others had first, relations between pawns follow Stockfish's PP_3Wide, which is from Pawnocchio, and one row for a whole local pattern is Michael Buro's idea, from his Othello program Logistello. The endgame tables are Ronald de Man's <a href="https://github.com/syzygy1/tb">Syzygy</a> tables, and the reader's steps from a table's entry to a position's value follow <a href="https://github.com/niklasf/python-chess">python-chess</a>, by Niklas Fiekas, and de Man's own probing code. Made for Luminex: the network's rows for pawn shapes, the balance and passed pawns, the chance of a quiet move, how fast each table learns it and the table by its side's own pieces, what a quiet move may lose by exchange at each kind of node, the weights of the reductions, the clock's schedule and the time a pondering search counts, the index tables of the endgame reader and the model behind the printed scores. The engine's own list, with the authors of each search rule, is in <a href="https://github.com/changcheng967/Luminex/blob/main/docs/ENGINE.md#credits">docs/ENGINE.md</a>.</p>
+        <p class="note spec-origins">Many ideas come from other engines. <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a> gave the king-bucketed piece-squares and the small networks chosen by the men, the rules that skip and reduce moves and what the histories are told apart by, the singular test, null-move verification, ProbCut and razoring, and how the endgame tables rank the root's moves. <a href="https://github.com/mhouppin/stash-bot">Stash</a>, by Morgan Houppin, gave the correction history and its tables and the stop rule's stability, and to v6.7.0 the features of its evaluation written by hand. Both are free under the GPL v3, as Luminex is, and the engine's <a href="https://github.com/changcheng967/Luminex/blob/main/NOTICE">NOTICE</a> file credits them. NNUE itself is Yu Nasu's, made for computer shogi, and the correction tables learn by a simplified Kalman filter (1960). Tables of piece-squares by the men on the board were published by the Triumviratus engine, relations between pieces are the threat inputs that Stockfish (crediting Monty, Yukari and PlentyChess) and others had first, relations between pawns follow Stockfish's PP_3Wide, which is from Pawnocchio, and one row for a whole local pattern is Michael Buro's idea, from his Othello program Logistello. The endgame tables are Ronald de Man's <a href="https://github.com/syzygy1/tb">Syzygy</a> tables, and the reader's steps from a table's entry to a position's value follow <a href="https://github.com/niklasf/python-chess">python-chess</a>, by Niklas Fiekas, and de Man's own probing code. Made for Luminex: the network's rows for pawn shapes, the balance and passed pawns, the chance of a quiet move, how fast each table learns it and the table by its side's own pieces, what a quiet move may lose by exchange for its chance, the weights of the reductions, the root's late moves reduced by how far they fell short, the game's last moves read before a search, the clock's schedule and the time a pondering search counts, the index tables of the endgame reader and the model behind the printed scores. The engine's own list, with the authors of each search rule, is in <a href="https://github.com/changcheng967/Luminex/blob/main/docs/ENGINE.md#credits">docs/ENGINE.md</a>.</p>
       </div>
     </section>
 
@@ -290,7 +290,7 @@
             <li class="step" id="step-5" data-step="5">
               <span class="step-n num" aria-hidden="true">5</span>
               <h3>Prune what cannot matter</h3>
-              <p>A node ends when passing the move or its static eval already beats the window. In the list, the first quiet move whose chance is too small for the depth ends the quiet moves.</p>
+              <p>A node ends when passing the move or its static eval already beats the window. In the list, the quiet moves end at the first one whose eval and chance cannot reach the best score.</p>
             </li>
             <li class="step" id="step-6" data-step="6">
               <span class="step-n num" aria-hidden="true">6</span>
@@ -315,7 +315,7 @@
         <figure data-rise class="card odds" data-odds aria-labelledby="odds-title">
           <figcaption class="fig-head">
             <span class="fig-title" id="odds-title">Teach it yourself</span>
-            <span class="fig-sub">Eight tables speak for a quiet move, and five small ones for the node it stands in. Their entries are log odds and add up to its chance. Say what the search of the move found, and every table learns from the same error, the outcome less that chance. Or drag a bar: a table has met the same move at many other nodes, so it may already know it. The bars run from -2 to +2, and an entry may go to 4.5 either way. The rule and its constants are the engine's own, as search.cpp and params.h on main have them. There the change a move makes to the static eval teaches the same tables too, before its search does.</span>
+            <span class="fig-sub">Eight tables speak for a quiet move, and five small ones for the node it stands in. Their entries are log odds and add up to its chance. Say what the search of the move found, and every table learns from the same error, the outcome less that chance. Or drag a bar: a table has met the same move at many other nodes, so it may already know it. The bars run from -2 to +2, and an entry may go to 4.5 either way. The chance also says how much the move may lose by exchange before it is skipped, most where the node is expected to fail low, since nobody looks again at what is skipped there (<a href="https://github.com/changcheng967/Luminex/pull/265">#265</a>). The rules and their constants are the engine's own, as search.cpp and params.h on main have them. There the change a move makes to the static eval teaches the same tables too, before its search does.</span>
           </figcaption>
           <div class="odds-grid">
             <div class="odds-read">
@@ -324,6 +324,7 @@
               <p class="odds-verdict" data-odds-out="verdict" aria-live="polite">A move no table has met yet. The tables start at 0 and the node at -1.5, so its chance is 18%.</p>
               <div class="odds-controls">
                 <label class="cs-field odds-depth"><span class="cs-label">Plies left at the node</span><output class="cs-val mono" data-odds-out="depth">4</output><input type="range" min="1" max="16" step="1" value="4" data-odds-depth aria-label="Plies left at the node"></label>
+                <div class="cs-field cs-held" role="group" aria-label="What the node is expected to do"><span class="cs-label">The node is expected to</span><span class="cs-seg"><button type="button" data-odds-node="low" aria-pressed="true">fail low</button><button type="button" data-odds-node="cut" aria-pressed="false">cut</button></span></div>
                 <div class="odds-do" role="group" aria-label="What the search of the move found">
                   <button type="button" class="odds-btn is-win" data-odds-do="win">It beat the best score</button>
                   <button type="button" class="odds-btn is-loss" data-odds-do="loss">It failed</button>
@@ -390,6 +391,8 @@
           </figcaption>
           <h3 class="speed-when mono">On main since v6.7.0</h3>
           <ul class="bars">
+            <li class="bar"><details><summary><span class="bar-label">Exchanges at a glance</span><svg class="bar-track" viewBox="0 0 15 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="2.2" height="12"/></svg><span class="bar-value num">2.2%</span></summary><p class="bar-meta">On main since 28 December. An exchange is played out only where a glance at the two pieces does not settle it, pins are looked for among the pieces that take back alone, and one look finds the checks and the pieces that shield a king. 2.2% in 1,286 games of equal searches on the test workers (<a href="https://github.com/changcheng967/Luminex/pull/263">#263</a>, <a href="https://bench.luminexchess.com/test/1194/">test 1194</a>).</p></details></li>
+            <li class="bar"><details><summary><span class="bar-label">2,100 lines fewer</span><svg class="bar-track" viewBox="0 0 15 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="1.4" height="12"/></svg><span class="bar-value num">1.4%</span></summary><p class="bar-meta">On main since 27 December. Code that was written twice is one function now, and branches that no build and no default reached are gone. That was done to make the source simpler, and it is faster too: 1.4% in 1,286 games of equal searches on the test workers (<a href="https://github.com/changcheng967/Luminex/pull/261">#261</a>, <a href="https://bench.luminexchess.com/test/1185/">test 1185</a>).</p></details></li>
             <li class="bar"><details><summary><span class="bar-label">King refreshes in 16 bits</span><svg class="bar-track" viewBox="0 0 15 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="1.3" height="12"/></svg><span class="bar-value num">1.3%</span></summary><p class="bar-meta">On main since 26 December. For each square of a king the engine remembers the first layer's sums for the last board it saw with the king there. They now stand in 16 bits, as in the accumulators, and no longer in 32, so a piece's row goes in with half the instructions and a thread's table takes 0.8 MB, not 1.6. 1.3% in 1,294 games of equal searches on the test workers (<a href="https://github.com/changcheng967/Luminex/pull/245">#245</a>, <a href="https://bench.luminexchess.com/test/1081/">test 1081</a>).</p></details></li>
             <li class="bar"><details><summary><span class="bar-label">Sums in larger groups</span><svg class="bar-track" viewBox="0 0 15 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="0.7" height="12"/></svg><span class="bar-value num">0.7%</span></summary><p class="bar-meta">On main since 26 December. The network's second layer adds up more of its products in 16 bits before it widens them, and its lanes lie in memory so that no store shares its low address bits with a load just ahead. 0.4% and 0.3% on the test workers, each timed alone in about 1,300 games of equal searches (<a href="https://github.com/changcheng967/Luminex/pull/252">#252</a>, <a href="https://bench.luminexchess.com/test/1040/">test 1040</a>, <a href="https://bench.luminexchess.com/test/1058/">test 1058</a>). One multiply a lane in place of two came with them and gives 1.3% more. It rounds a few values one step differently, so it is not counted here (<a href="https://bench.luminexchess.com/test/1023/">test 1023</a>).</p></details></li>
             <li class="bar"><details><summary><span class="bar-label">Quiet moves in one loop</span><svg class="bar-track" viewBox="0 0 15 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="1.4" height="12"/></svg><span class="bar-value num">1.4%</span></summary><p class="bar-meta">On main since 25 December. The generator writes each quiet move's place in the tables beside the move, so one loop without a jump adds up the scores of the whole list. Only the rows of the pieces on the board are loaded ahead, an exchange on a square that nothing attacks is answered from a map of the attacked squares, and with AVX2 the eight entries of a move learn in one step. 1.4% in 1,668 games of equal searches on the test workers (<a href="https://github.com/changcheng967/Luminex/pull/251">#251</a>, <a href="https://bench.luminexchess.com/test/976/">test 976</a>).</p></details></li>
@@ -417,11 +420,11 @@
         <figure data-rise class="card speed">
           <figcaption class="fig-head">
             <span class="fig-title">Speed in test games</span>
-            <span class="fig-sub">Nodes a second on one thread of an AMD EPYC 7702, the test workers' processor, with all its cores busy, in 9,664 games of gauntlet 14 at 10+0.1, by main of 24 December</span>
+            <span class="fig-sub">Nodes a second on one thread of an AMD EPYC 7702, the test workers' processor, with all its cores busy, in the 9,718 games of gauntlet 15 at 10+0.1, by main of 28 December</span>
           </figcaption>
-          <p class="speed-fig num">0.93<span class="totals-u">million</span></p>
+          <p class="speed-fig num">1.00<span class="totals-u">million</span></p>
           <p class="speed-live" data-live hidden><span class="speed-live-n num" data-live-nodes>0</span><span class="speed-live-t">nodes at that pace since you opened this page</span></p>
-          <p class="note">That processor is from 2019. On one core of a newer EPYC 9655P main of the same day, before #246, reached 1.6 million in test games (<a href="https://bench.luminexchess.com/test/910/">test 910</a>). v6.7.0 searched about 0.77 million nodes a second on the same EPYC 7702s in <a href="https://bench.luminexchess.com/gauntlet/8/">gauntlet 8</a>. It reported 0.98 million, because until 29 November the engine counted each node at the search's horizon twice (<a href="https://github.com/changcheng967/Luminex/pull/157">#157</a>). The networks have grown all the while and take their share: the relation inputs about a fifth of the speed, the piece-square table held three times 2% (<a href="https://github.com/changcheng967/Luminex/pull/152">#152</a>), and V8's wider first layer with its new rows 7% (<a href="https://github.com/changcheng967/Luminex/pull/244">#244</a>). In Elo each more than made up for it.</p>
+          <p class="note">That processor is from 2019. On one core of a newer EPYC 9655P main of 24 December, before #246, reached 1.6 million in test games (<a href="https://bench.luminexchess.com/test/910/">test 910</a>). v6.7.0 searched about 0.77 million nodes a second on the same EPYC 7702s in <a href="https://bench.luminexchess.com/gauntlet/8/">gauntlet 8</a>. It reported 0.98 million, because until 29 November the engine counted each node at the search's horizon twice (<a href="https://github.com/changcheng967/Luminex/pull/157">#157</a>). The networks have grown all the while and take their share: the relation inputs about a fifth of the speed, the piece-square table held three times 2% (<a href="https://github.com/changcheng967/Luminex/pull/152">#152</a>), and V8's wider first layer with its new rows 7% (<a href="https://github.com/changcheng967/Luminex/pull/244">#244</a>). In Elo each more than made up for it.</p>
         </figure>
         <figure data-rise class="card arm" aria-labelledby="arm-title">
           <figcaption class="fig-head">
@@ -828,7 +831,7 @@
       <div class="ftr-grid">
         <div class="ftr-brand">
           <p class="ftr-name"><img class="brand-mark" src="/assets/img/mark-256.png" alt="" width="56" height="56" loading="lazy" decoding="async">Luminex</p>
-          <p>Free software under the GNU General Public License v3. Parts of its foundation derive from Stockfish, and some search and evaluation code from Stash, by Morgan Houppin. Its networks learn from positions scored by Leela Chess Zero's networks.</p>
+          <p>Free software under the GNU General Public License v3. Parts of its foundation derive from Stockfish, and some of its code from Stash, by Morgan Houppin. Its networks learn from positions scored by Leela Chess Zero's networks.</p>
           <button class="motion-switch" type="button" data-motion-switch aria-pressed="false" hidden>
             <span class="motion-switch-track" aria-hidden="true"><i></i></span>
             <span>Reduce motion</span>
@@ -857,7 +860,7 @@
         </div>
       </div>
       <div class="ftr-base">
-        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,714<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->24 December<!--/@g:day--> with the <!--@g:network-->gen1024w_02q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
+        <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,718<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->28 December<!--/@g:day--> with the <!--@g:network-->gen1024w_04q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
         <p>Set in Schibsted Grotesk and Fragment Mono, both under the SIL Open Font License. The pieces and diagrams are drawn for this site.</p>
         <p>© 2025 to 2026 Cheng Chang. The engine's copyright notices are in its <a href="https://github.com/changcheng967/Luminex/blob/main/NOTICE">NOTICE</a> file.</p>
       </div>

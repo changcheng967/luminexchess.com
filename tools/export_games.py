@@ -12,19 +12,20 @@ one's of its last), or say "its next score". Needs python-chess.
 The first game is also the one the home page's ride starts from and the one the engine
 page's network inputs step through.
 
-The current games are five of Luminex's 25 wins against Stockfish 19 in gauntlet 14 (24
-December 2026), in the 808 games of test 944: games 196, 342 and 540 of the bench's PGN
-archive 944.2715.1 and games 148 and 94 of 944.2725.321, counted from 0. The bench counts 25
+The current games are five of Luminex's 25 wins against Stockfish 19 in gauntlet 15 (28
+December 2026), in the 818 games of test 1251: games 400, 389, 151 and 53 of the bench's PGN
+archive 1251.3489.1 and game 22 of 1251.3497.321, counted from 0. The bench counts 25
 wins and the archive holds exactly 25, so all five are games it counted. The archives are
 /opt/openbench/Media/PGNs/<test>.pgn.tar on the bench server, whose last few games of each
 file can be ones the bench did not count. Each game was cut out into its own file:
 
     python -X utf8 -I tools/export_games.py site/assets/data/games.json \
-        site/assets/data/luminex-gauntlet-wins.pgn 2715_196.pgn 2715_342.pgn \
-        2725_148.pgn 2715_540.pgn 2725_94.pgn
+        site/assets/data/luminex-gauntlet-wins.pgn 3489_400.pgn 3497_22.pgn \
+        3489_389.pgn 3489_151.pgn 3489_53.pgn
 
-Before them the page showed two of the six wins against Stockfish 19 in gauntlet 12 (test 576,
-commit ea4273e), before those the only two in gauntlet 11 (test 557, commit ccba9c7), before
+Before them the page showed five of the 25 wins against Stockfish 19 in gauntlet 14 (test 944,
+commit 20dbd76), before those two of the six in gauntlet 12 (test 576, commit ea4273e), before
+those the only two in gauntlet 11 (test 557, commit ccba9c7), before
 those two of v6.7.0's wins in gauntlet 8, against Obsidian v16.0 and PlentyChess b-v8.0.0
 (tests 323 and 322, commit 978ca16 and earlier), before those Luminex's only wins against
 Obsidian v16.0 and Berserk 14 in gauntlet 3 (tests 116 and 117, commit ebe5588 and earlier),
@@ -38,133 +39,140 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import select_games  # noqa: E402
 
 # what the games share, in the words the PGN and the pages use
-BUILD = "the development build: main of 24 December 2026 at 1a567ce with gen1024w_02q"
+BUILD = "the development build: main of 28 December 2026 at acb0bda with gen1024w_04q"
 CLOCK = "10+0.1"          # the bench's time control, which a worker scales to its own speed
-GAUNTLET = 14
-MATCH = {"opponent": "Stockfish 19", "test": 944, "games": 808, "wins": 25, "draws": 623, "losses": 160}
+GAUNTLET = 15
+MATCH = {"opponent": "Stockfish 19", "test": 1251, "games": 818, "wins": 25, "draws": 672, "losses": 121}
 
 SHOWCASE = [
     {
         "id": 0, **MATCH,
-        "title": "Mate, one step before a queen",
-        "opening": "a two-move book opening (a4 and b3 against ...a5 and ...Ra7)",
+        "title": "The bishop on b1",
+        "opening": "a two-move book opening (d4 and f3 against ...a6 and ...d6)",
         "story": "One of Luminex's {wins} wins in {games} games against Stockfish 19, rated 3792 on CCRL Blitz: "
-                 "{wins} wins, {draws} draws, {losses} losses. The book gave White a start worth about a pawn, and "
-                 "until move 47 Luminex's score stayed between +0.59 and +1.39. At move 19 it pushed a pawn to h6 and "
-                 "left it there. The queens came off, then a pair of rooks, and with a knight and six pawns against a rook "
-                 "and three Stockfish 19 scored itself only -0.22. Then 48.b4 opened the queenside, Luminex's king "
-                 "walked to e6, and Stockfish's own score fell to -4.15 in three moves. 54.Rc8# is mate with the "
-                 "black pawn on g2, one step from becoming a queen.",
+                 "{wins} wins, {draws} draws, {losses} losses. A bishop went to b1 on move 9 and stood there for "
+                 "thirty-five moves. From move 20 to move 34 Stockfish 19 scored the game within 0.15 of level. Then "
+                 "Luminex gave a rook for the knight on h7 and stepped aside with its king, so that the queen could "
+                 "reach h1. Stockfish took a pawn, still at 0.00, and after 35.Qh1+ its own score was -5.28. Its queen "
+                 "fell two moves later. The bishop left b1 on move 44, came straight back to take a new queen there, "
+                 "and from a2 it guards the square on which Luminex's queen gives mate.",
         "moments": {
-            10: "8.O-O-O: the king castles long. Luminex +0.85.",
-            32: "19.h6: the pawn goes to h6, where it stays to the end. Luminex +0.79.",
-            64: "35.Qxc3: the queens come off, two rooks and three pawns against a rook, a knight and six pawns. "
-                "Luminex +0.78.",
-            80: "43.Rxg7: a rook and three pawns against a knight and six pawns. Luminex +1.33, Stockfish 19 -0.47.",
-            89: "47...f4: Stockfish 19 scores itself only -0.22.",
-            90: "48.b4: the pawn that opens the queenside. Stockfish 19's next score is -1.26.",
-            94: "50.Ke4: the king walks in. Luminex +2.54, and Stockfish 19's next score is -4.15.",
-            96: "51.Kxe5: Luminex scores the game a known win.",
-            101: "53...g2: one step from becoming a queen.",
-            102: "54.Rc8#: checkmate. The king guards f7, the pawn on h6 guards g7, and the rook has the back rank.",
+            12: "9.Bb1: the bishop goes to b1, where it stays for thirty-five moves. Luminex +0.30.",
+            34: "20.h5: Luminex's lowest score of the game, -0.04.",
+            60: "33.Rxh7: a rook for the knight on h7. Luminex +0.11.",
+            62: "34.Kg2: the king leaves h1 to the queen.",
+            63: "34...Bxg4: Stockfish 19 takes a pawn and scores the game level, 0.00.",
+            64: "35.Qh1+: Luminex +2.97, and Stockfish 19's next score is -5.28.",
+            66: "36.Nc3: the knight attacks the queen and opens the bishop's diagonal towards the king. Luminex +3.06.",
+            69: "37...Rxb5: a queen, two bishops and two pawns against a rook, two bishops and four pawns. "
+                "Luminex +3.19, Stockfish 19 -6.09.",
+            82: "44.Bxg6: after thirty-five moves the bishop leaves b1. Luminex +2.98.",
+            83: "44...b1=Q+: a new queen, on the square the bishop has just left. Stockfish 19 -8.68.",
+            84: "45.Bxb1: the bishop comes back and takes it. Luminex scores the game a known win.",
+            86: "46.Ba2: the bishop takes the long diagonal to g8.",
+            98: "52.Qg8#: checkmate. The bishop on a2 guards the queen along the whole diagonal, and the one on e3 "
+                "keeps the king from h6.",
         },
     },
     {
         "id": 1, **MATCH,
-        "title": "A queen it could not take",
-        "opening": "a two-move book opening (e3 and Ke2 against ...c5 and ...f6)",
-        "story": "A win as Black from a level start. For twenty moves neither engine scored the game further than "
-                 "0.62 from even, and after 23.Kd2 Stockfish 19 had itself at -0.01. Then 23...Qa5+ offered the "
-                 "queen. Taking it, or putting White's own queen in the way on b4, allows ...R8c2 mate, so Stockfish "
-                 "played its one other move and lost the queen for a rook and a bishop. Its own score went from "
-                 "-0.01 to -4.69 in that one move. Mate came on move 59, with two queens on the board.",
+        "title": "The rook that went to a7",
+        "opening": "a two-move book opening (a4 and c3 against ...d6 and ...Nd7)",
+        "story": "A win as Black from a level start. Until move 23 neither engine scored the game further than 0.22 "
+                 "from even. On move 22 Stockfish 19's rook went to a7, and five moves later it was gone, for a bishop "
+                 "and a pawn one step from queening. Luminex took a knight on b2, and on move 37 that pawn. After "
+                 "40...Ne5 Stockfish's own score fell from -2.15 to -5.85. The queens came off, the e-pawn became a "
+                 "queen on move 54, and mate came on move 61.",
         "moments": {
-            11: "8...g6: Luminex scores the game dead level, 0.00.",
-            39: "22...Rc1+: the rook goes in to c1 with check. Luminex +0.62.",
-            40: "23.Kd2: Stockfish 19 scores itself level, -0.01.",
-            41: "23...Qa5+: a queen it cannot take, since 24.Qxa5 allows R8c2 mate. Luminex +3.00.",
-            42: "24.Rb4: the only move that stops the mate. Stockfish 19 -4.69.",
-            51: "28...dxe5: a queen and seven pawns against a rook, a bishop and six. "
-                "Luminex +3.19, Stockfish 19 -5.02.",
-            91: "48...Qxa7: two checks have won the last rook.",
-            109: "57...h1=Q: a second queen.",
-            113: "59...Qhf1#: checkmate.",
+            38: "22.Ra7: the rook goes to a7. Stockfish 19 -0.09.",
+            43: "24...c5: Luminex's score jumps from +0.22 to +0.73.",
+            47: "26...Bb8: the bishop steps back and attacks the rook. Luminex +0.83, Stockfish 19 -0.90.",
+            49: "27...Bxa7: the rook falls, and the pawn that takes back will stand one step from queening. Luminex +1.42.",
+            59: "32...Qxb2: the queen takes the knight on b2. Luminex +1.18, Stockfish 19 -1.38.",
+            69: "37...Rxa7: the pawn on a7 is gone. Luminex +1.16, Stockfish 19 -1.10.",
+            75: "40...Ne5: the knight heads for f3. Luminex +2.59, and Stockfish 19's next score is -5.85.",
+            79: "42...Nf3+: the knight arrives beside the king. Luminex +4.12, Stockfish 19 -6.20.",
+            85: "45...Nxe1+: the queens are off, a rook, a knight and three pawns against a bishop and five pawns. "
+                "Luminex +3.64.",
+            99: "52...Rxg2: the rook takes the bishop to let the e-pawn through. Luminex +3.75.",
+            103: "54...e1=Q: the pawn becomes a queen.",
+            117: "61...Qh2#: checkmate.",
         },
     },
     {
         "id": 2, **MATCH,
-        "title": "A bishop on g6, a rook on d7",
-        "opening": "a two-move book opening (h4 and h5 against ...e5 and ...d6)",
-        "story": "Luminex came out of the opening a pawn behind. At move 23 it scored itself -0.75, and Stockfish 19 "
-                 "had itself at +0.94 at its best. Then 41.Re7 turned Luminex's score from -0.23 to +0.88. 42.Bxg6 "
-                 "gave a bishop for the pawn on g6, and one check later Stockfish's own score fell from +0.10 to "
-                 "-2.67. 44.Rd7 offered a rook to pull the queen away from the knight on f6. The queen and the last "
-                 "rook drove the king from h7 to f7 and took the rook on a8, the d-pawn became a queen on move 87, "
-                 "and mate came on move 97.",
+        "title": "A queen for two rooks",
+        "opening": "a two-move book opening (a4 and Na3 against ...b6 and ...h5)",
+        "story": "The book left Luminex, as Black, about half a pawn behind, and at move 26 Stockfish 19 scored itself "
+                 "+0.99. It pushed its pawns on the king's side, doubled its rooks on the h-file and walked its king "
+                 "from f2 to d1 and back to e1. Then 35.Qc2 allowed 35...Nxb4, and Luminex's score went from +0.08 to "
+                 "+2.69 in one move. By move 40 it had taken a bishop, both rooks and two pawns for a knight and its "
+                 "queen. On move 53 one of its rooks pinned the queen to the king, and while the queen took it, the "
+                 "d-pawn became a queen. Mate came on move 71.",
         "moments": {
-            7: "6...Bxh5: the pawn on h5 falls, and Luminex is a pawn behind. Stockfish 19 +0.15.",
-            40: "23.Nh5: Luminex's lowest score of the game, -0.75.",
-            76: "41.Re7: the rook goes in to e7, and Luminex's score jumps from -0.23 to +0.88.",
-            78: "42.Bxg6: a bishop for the pawn on g6. Luminex +0.88, Stockfish 19 -0.01.",
-            80: "43.Rg1+: the other rook arrives with check. Luminex +1.34, and Stockfish 19's next score is -2.67.",
-            82: "44.Rd7: a rook offered to pull the queen away from the knight on f6. "
-                "Luminex +1.78, Stockfish 19 -2.67.",
-            84: "45.Qxf6: a rook behind, with Black's king in the open. Luminex +1.90.",
-            88: "47.Rxh5+: the last rook joins the queen. Luminex +1.62, Stockfish 19 -2.78.",
-            94: "50.Qxa8: the queen takes the rook in the far corner, and Luminex is a pawn ahead.",
-            96: "51.Qxe8+: the queens come off, a rook and six pawns against a rook and five. "
-                "Luminex +1.68, Stockfish 19 -3.09.",
-            166: "86.Kd2: Luminex scores the game a known win.",
-            168: "87.d8=Q: the d-pawn becomes a queen.",
-            188: "97.Qf3#: checkmate.",
+            46: "26.hxg4: Stockfish 19 scores itself +0.99, its best of the game.",
+            55: "30...Rdd8: Luminex -0.68, as low as at any point of the game.",
+            64: "35.Qc2: the queen leaves d2. Stockfish 19 +0.08.",
+            65: "35...Nxb4: Luminex's score jumps from +0.08 to +2.69, and Stockfish 19's next score is -2.74.",
+            67: "36...Nxd3+: the bishop falls with check. Luminex +2.97.",
+            73: "39...Qxh1+: the queen goes for both rooks. Luminex +2.92, Stockfish 19 -3.88.",
+            75: "40...Rxh1+: two rooks, a knight and six pawns against a queen, a knight and four pawns. Luminex +2.84.",
+            85: "45...d3+: the d-pawn begins to run. Luminex +2.93.",
+            101: "53...Rh3: the rook pins the queen to the king. Luminex +3.50, and Stockfish 19's next score is -10.07.",
+            103: "54...d1=Q: the queen has taken the rook, and the pawn becomes a queen. Luminex +3.23.",
+            113: "59...Re5: Luminex scores the game a known win.",
+            137: "71...Ra1#: checkmate.",
         },
     },
     {
         "id": 3, **MATCH,
-        "title": "A rook for eight checks",
-        "opening": "a two-move book opening (h4 and Rh3 against ...Nh6 and ...c5)",
-        "story": "Luminex, as Black, had a rook for a knight and a pawn by move 16 and took a pawn on b3 at move 21. "
-                 "On move 40 it left its rook on a6 to White's queen and brought the other one to h5. From move 42 on "
-                 "it gave check eight times in a row, drove the king from g2 to e4, and took the queen that stepped "
-                 "in the way. What was left was a rook against a knight with four pawns each. The b-pawn became a "
-                 "queen on move 69, and mate came on move 90.",
+        "title": "Caught on h4",
+        "opening": "a two-move book opening (d3 and h4 against ...Nf6 and ...g6)",
+        "story": "At move 38 Luminex was behind by two pawns and a rook for a knight, and Stockfish 19 had scored itself "
+                 "+1.07 at its best. A knight on e6 won a rook back, and a pawn went to f7, one step from queening, "
+                 "while two black pawns ran on the queen's side. On move 50 Stockfish's queen took the pawn on h4, and "
+                 "51.Rh5 caught it: it took the rook and was taken. Luminex's queen went back to h1, held both pawns "
+                 "one step from queening and took them on moves 57 and 58. Mate came on move 80, against a bare king.",
         "moments": {
-            23: "14...Nxd3+: the knight takes the rook on d3. Luminex +0.35.",
-            37: "21...Qxb3: the queen takes the pawn on b3. Luminex +1.88, and Stockfish 19's next score is -2.79.",
-            75: "40...Kh7: the rook on a6 is left to White's queen. Luminex +1.97.",
-            77: "41...Rh5: a knight behind for a pawn, with queen and rook beside the king. "
-                "Luminex +2.08, Stockfish 19 -2.35.",
-            79: "42...Qh1+: the first of eight checks in a row. Luminex +1.64, Stockfish 19 -2.77.",
-            89: "47...Qh1+: the king has been driven to e4. Luminex +2.05.",
-            93: "49...Qxd3+: the eighth check takes the queen.",
-            95: "50...Rxa2: a rook against a knight, four pawns each. Luminex +2.07, Stockfish 19 -3.58.",
-            133: "69...b1=Q+: the b-pawn becomes a queen with check.",
-            175: "90...Qd7#: checkmate.",
+            63: "34...Qc3: Stockfish 19 scores itself +1.07, its best of the game.",
+            70: "38.Ng4: Luminex's lowest score of the game, -0.90.",
+            76: "41.Nxf8: a knight for a rook. Luminex -0.41.",
+            80: "43.f7: a pawn one step from queening. Luminex -0.42, Stockfish 19 +0.90.",
+            94: "50.Bg4: Luminex scores the game level, 0.00.",
+            95: "50...Qxh4: the queen takes the pawn on h4. Stockfish 19 +0.37.",
+            96: "51.Rh5: the rook attacks the queen, and Stockfish 19's next score is -1.45.",
+            98: "52.Qxh5: a queen for a rook, with black pawns on a3 and c3. Luminex +1.62.",
+            101: "53...a2: both pawns stand one step from queening, and the queen on h1 holds them. "
+                 "Luminex +2.06, Stockfish 19 -2.47.",
+            108: "57.Qxc2: the first of the two falls. Luminex +2.85.",
+            110: "58.Qxa2: and the second. Luminex +2.76, Stockfish 19 -5.29.",
+            132: "69.Qxe7: the last bishop falls. Luminex +2.34, Stockfish 19 -5.33.",
+            136: "71.Qxa6+: the rook falls too. Luminex scores the game a known win.",
+            154: "80.Qd2#: checkmate.",
         },
     },
     {
         "id": 4, **MATCH,
-        "title": "Three pawns abreast",
-        "opening": "a two-move book opening (b3 and Nf3 against ...f6 and ...Nh6)",
-        "story": "The book left Luminex, as Black, about a pawn behind, and at move 17 Stockfish 19 scored itself "
-                 "+1.59. Luminex kept its pieces behind its pawns and brought them forward, until b4, c4 and d4 stood "
-                 "abreast on move 32. There its own score went from -0.10 to +0.81, and Stockfish's from +0.10 to "
-                 "-0.37. The a-pawn became a queen on move 56 and cost White a bishop, the h-pawn became the next on "
-                 "move 76, and mate came on move 81.",
+        "title": "An attack that ran out",
+        "opening": "a two-move book opening (c3 and f4 against ...a6 and ...Nc6)",
+        "story": "Stockfish 19 attacked first. With Luminex's king still on e8 it brought its queen to h5, gave a knight "
+                 "for two pawns and scored the game level all the while. Then 16...Be6 covered f7, and in five moves "
+                 "Stockfish's own score went from 0.00 to -2.29. The queens came off on move 26, and by move 33 it was "
+                 "a knight and a bishop against a rook with three pawns each. The knight took the last three white "
+                 "pawns, the h-pawn became a queen on move 78, and mate came on move 85.",
         "moments": {
-            28: "17.f4: Stockfish 19 scores itself +1.59, its best of the game.",
-            29: "17...Nd7: Luminex's lowest score of the game, -1.30.",
-            41: "23...b5: the pawns begin to move. Luminex -0.64, Stockfish 19 +1.10.",
-            57: "31...d4: the d-pawn steps forward. Luminex -0.10, Stockfish 19 +0.75.",
-            59: "32...c4: three pawns abreast on b4, c4 and d4. Luminex +0.81, and Stockfish 19's next score is -0.37.",
-            67: "36...Nxa4: the knight takes the pawn on a4, and the a-pawn is free. "
-                "Luminex +0.73, Stockfish 19 -0.60.",
-            91: "48...a2: one step from becoming a queen. Luminex +3.67.",
-            107: "56...a1=Q: the pawn becomes a queen, and White has to give a bishop for it.",
-            117: "61...Nxb5+: the other bishop falls, two knights and three pawns against three pawns.",
-            129: "67...Nxh4: White's last pawn, and Luminex scores the game a known win.",
-            147: "76...h1=Q: a queen and two knights against a bare king.",
-            157: "81...Qf1#: checkmate.",
+            22: "14.Qh5: the queen joins the attack. Stockfish 19 scores the game level, 0.00.",
+            24: "15.Nxf7: a knight for the pawn on f7. Stockfish 19 +0.02.",
+            27: "16...Be6: the bishop covers f7. Luminex +0.54, and Stockfish 19's next score is -0.92.",
+            35: "20...Nd7: the knight goes for the pawn on e5. Luminex +1.80, and Stockfish 19's next score is -2.29.",
+            39: "22...Ndxf7: the attack is over, and Luminex has two knights for a rook. Luminex +1.85.",
+            47: "26...Kxd7: the queens are off. Luminex +1.81, Stockfish 19 -2.52.",
+            61: "33...Bxa2: a knight and a bishop against a rook, three pawns each. Luminex +1.99.",
+            113: "59...Nxc4+: the knight takes the first of the last three pawns. Luminex +2.66.",
+            131: "68...Nxh4: and the last of them. Luminex +2.33.",
+            147: "76...h3: Luminex scores the game a known win.",
+            151: "78...h1=Q: the h-pawn becomes a queen.",
+            165: "85...Qb3#: checkmate.",
         },
     },
 ]

@@ -3,8 +3,8 @@
    The engine's own rule, src/search.cpp on main (find_voices, teach_by_search, the pruning of quiet moves), with its
    constants from src/params.h. Eight tables of the move and five of its node hold log odds. Their sum gives the chance
    that the move beats alpha, and after its search each entry moves by its rate times the outcome less that chance. The
-   move's own tables also decide whether it is searched at all: below a floor of one unit for the node and one for each
-   ply left it is skipped, and the quiet moves behind it with it.
+   sum also says how much the move may lose by exchange before it is skipped: 110 centipawns for each unit it stands over
+   a bar, which falls with the plies left and lies lowest where the node is expected to fail low.
 
    Here the visitor plays the search: every button is the outcome of one search of the same move, and every bar can be
    dragged, since a table's entry is shared by all the nodes that lead to it and may know the move from there. Units are
@@ -16,7 +16,7 @@
   if (!Lux || !fig) return;
   var $ = Lux.$, $$ = Lux.$$, motion = Lux.motion, SVGNS = "http://www.w3.org/2000/svg";
   var rows = $$("[data-odds-rows] .odds-row", fig), curve = $("[data-odds-curve]", fig), log = $("[data-odds-log]", fig);
-  var out = {}, depthIn = $("[data-odds-depth]", fig), sets = $$("[data-odds-set]", fig);
+  var out = {}, depthIn = $("[data-odds-depth]", fig), sets = $$("[data-odds-set]", fig), kinds = $$("[data-odds-node]", fig);
   $$("[data-odds-out]", fig).forEach(function (n) { out[n.getAttribute("data-odds-out")] = n; });
   if (rows.length !== 9 || sets.length !== 9 || !curve || !depthIn) return;
 
@@ -26,7 +26,10 @@
   var EARLY = 3.5, EARLY_FADE = 5, LESSONS = 15;                         // LESSON_EARLY, _FADE, and the count an entry keeps
   var PLY = 0.05, PLY_MAX = 40, SUCCESS = 1.2, LEAST = 0.1;              // LESSON_PLY, _MAX, LESSON_SUCCESS, LESSON_LEAST
   var NODE = 0.025, NODE_START = -1.5;                                   // LESSON_NODE a table of the node, NODE_START
-  var FLOOR = 1, FLOOR_PLY = 1;                                          // QUIET_ODDS_FLOOR and _PLY
+  var LOSS = 110, BAR = { low: 4, cut: 1.75 }, BAR_PLY = 0.44;           // QUIET_LOSS, _BAR_ALL, _BAR_CUT and _BAR_PLY
+  // the most a piece can lose, PIECE_VALUE of types.h
+  var PIECES = [[1000, "even the queen may go"], [500, "a rook may go, the queen may not"],
+                [330, "a knight or a bishop may go, a rook may not"], [100, "a pawn may go, a knight may not"], [0, "not even a pawn may go"]];
 
   function chance(o) { return 1 / (1 + Math.exp(-o)); }
   function early(n) { return 1 + EARLY * (EARLY_FADE / (EARLY_FADE + n) - EARLY_FADE / (EARLY_FADE + LESSONS)); }
@@ -61,7 +64,12 @@
     return Math.round(p * 100) + "%";
   }
   function depth() { return +depthIn.value; }
-  function floor() { return -(FLOOR + FLOOR_PLY * depth()); }            // of the move's own tables
+  var kind = "low";                                                      // what the node is expected to do: fail low, or cut
+  function bar() { return -(BAR[kind] + BAR_PLY * depth()); }
+  function mayLose() {                                                   // centipawns, rounded as the engine's integers do
+    var spare = Math.trunc(sum() * 65536) - Math.trunc(bar() * 65536);
+    return Math.trunc(LOSS * Math.max(0, Math.trunc(spare / 1024)) / 64);
+  }
   var SPAN = 2;                                                          // the bars run this far either way
   var W = 560, H = 210, L = 8, R = 8, T = 16, B = 30, X0 = -7, X1 = 7;
   function frame() {                                                     // a narrow curve on a phone, so its labels keep their size
@@ -81,7 +89,7 @@
   }
   function drawCurve() {
     while (curve.firstChild) curve.removeChild(curve.firstChild);
-    var cut = floor() + state.node, at = sum(), i, d = "";
+    var cut = bar(), at = sum(), i, d = "";
     if (cut > X0) node("rect", { x: X(X0), y: T, width: X(cut) - X(X0), height: H - T - B }, "oc-skip");
     [0, 0.5, 1].forEach(function (p) {
       node("line", { x1: L, x2: W - R, y1: Y(p), y2: Y(p) }, "oc-grid");
@@ -90,10 +98,10 @@
     node("path", { d: d }, "oc-line");
     if (cut > X0) {
       node("line", { x1: X(cut), x2: X(cut), y1: T, y2: H - B }, "oc-cut");
-      node("text", { x: X(cut) + 8, y: T + 14 }, "oc-lab", "skipped left of here");
+      ["may lose nothing", "left of here"].forEach(function (words, line) { node("text", { x: X(cut) + 8, y: T + 14 + 15 * line }, "oc-lab", words); });
     }
     node("line", { x1: X(at), x2: X(at), y1: Y(chance(at)), y2: H - B }, "oc-drop");
-    node("circle", { cx: X(at), cy: Y(chance(at)), r: 7 }, "oc-dot" + (own() < floor() ? " is-out" : ""));
+    node("circle", { cx: X(at), cy: Y(chance(at)), r: 7 }, "oc-dot" + (at < cut ? " is-out" : ""));
     [-6, -4, -2, 0, 2, 4, 6].forEach(function (o) { node("text", { x: X(o), y: H - 9, "text-anchor": "middle" }, "oc-axis", o > 0 ? "+" + o : String(o)); });
     node("text", { x: W - R, y: Y(1) - 5, "text-anchor": "end" }, "oc-axis", "certain");
   }
@@ -114,11 +122,12 @@
     });
     if (out.chance) out.chance.textContent = pct(chance(sum()));
     if (out.depth) out.depth.textContent = String(depth());
-    var skipped = own() < floor();
-    fig.classList.toggle("is-skipped", skipped);
-    if (out.verdict) out.verdict.textContent = skipped
-      ? "Skipped. With " + depth() + (depth() === 1 ? " ply" : " plies") + " left the move's own tables may not say less than " + fmt(floor(), 0) + ", and they say " + fmt(own()) + ". The quiet moves behind it are skipped with it."
-      : "Searched. With " + depth() + (depth() === 1 ? " ply" : " plies") + " left it would be skipped if its own tables said less than " + fmt(floor(), 0) + ", and they say " + fmt(own()) + ".";
+    var most = mayLose();
+    fig.classList.toggle("is-tight", most === 0);
+    if (out.verdict) out.verdict.textContent = most === 0
+      ? "It may lose nothing by exchange. All tables together say " + fmt(sum()) + ", under the bar of " + fmt(bar()) + " for " + depth() + (depth() === 1 ? " ply" : " plies") + " left at this kind of node."
+      : "It may lose " + most + " centipawns by exchange before it is skipped: " + PIECES.find(function (p) { return most >= p[0]; })[1] +
+        ". That is " + LOSS + " for each unit that all tables together, " + fmt(sum()) + ", stand over a bar of " + fmt(bar()) + ".";
     drawCurve();
   }
   function tell(lesson, win, before) {
@@ -169,6 +178,13 @@
     });
   });
   depthIn.addEventListener("input", function () { show(null); });
+  kinds.forEach(function (b) {
+    b.addEventListener("click", function () {
+      kind = b.getAttribute("data-odds-node");
+      kinds.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      show(null);
+    });
+  });
   sets.forEach(function (input, i) {
     input.addEventListener("input", function () {
       if (i === 8) state.node = +input.value; else state.v[i] = +input.value;

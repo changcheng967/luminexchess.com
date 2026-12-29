@@ -1,8 +1,8 @@
 /* luminexchess.com: the clock, as the engine reads it (the engine page).
 
-   The engine's own time manager, at its defaults (search.cpp on main: TimeSchedule 2,
-   TimeStability 1, TimeZeroInc 1, Move Overhead 30 ms) on a clock that shows no lag, run on
-   a game the visitor sets: a time control, a move, and how long the best move has held.
+   The engine's own time manager (search.cpp on main, with a Move Overhead of 30 ms) on a
+   clock that shows no lag, run on a game the visitor sets: a time control, a move, and how
+   long the best move has held.
    Every number is integer milliseconds computed as the C++ computes it. The game itself
    is a model: each move spends its average share, the plan divided by 1.16 (the stop
    rule spends about 0.86 of the plan on average), and the increment comes back. */

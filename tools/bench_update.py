@@ -43,9 +43,9 @@ What --gauntlet N changes
       the file as "previous": the figure compares the two. The chronicle's chart point and its
       entry on the home page are written by hand, and the script lists every line that still
       quotes the gauntlet before.
-      One field of that file is hand-written and kept: "since", a sentence the figure shows
-      about what main has become after the gauntlet (a newer network, say). Remove it when a
-      new gauntlet makes it untrue.
+      Some fields of that file are hand-written and kept (HAND_WRITTEN below), among them "since",
+      a sentence the figure shows about what main has become after the gauntlet (a newer network,
+      say). Remove it when a new gauntlet makes it untrue.
 
 What --ccrl [VERSION] changes
     - site/assets/data/ccrl.json: what CCRL 40/15, an independent rating list, says about one version
@@ -102,7 +102,8 @@ KINDS = ("sprt", "fixed", "gauntlet", "tune", "datagen")
 #   release  the release whose search and network the gauntlet rated, e.g. "v6.7.0": the figure's text says so
 #   since    a sentence shown after the figure's text: what the engine has become since the gauntlet
 #   noteEnd  a sentence added to the note under the rows
-HAND_WRITTEN = ("title", "release", "since", "noteEnd")
+#   main     the commit on main that holds the rated files, when a pull request's head played the games before its merge
+HAND_WRITTEN = ("title", "release", "since", "noteEnd", "main")
 
 
 TRIES = 4      # Oracle's sshd turns away a burst of connections now and then, and a dropped one cuts a page short

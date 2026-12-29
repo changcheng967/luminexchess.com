@@ -317,11 +317,12 @@ def region_gauntlet(g, indent):
     ] if other else []) + [
         '  </div>',
         '  <div class="gnt-text">',
-        # the commit too: main moves on the same day, and the rating belongs to this one build. A gauntlet of a
+        # the commit too: main moves on the same day, and the rating belongs to this one build. When a pull request's
+        # head played, "main" in the data file is the commit that brought the same files to main. A gauntlet of a
         # release's search and network ("release" in the data file) says so
         '    <p>Main of %s at %s, with the %s network%s, played %d games against each of %s engines that CCRL rates, at %s on one thread: '
         '%s games%s. The rating is the one at which the points expected against all %s equal the points scored.</p>'
-        % (day, esc(g["sha"][:7]), esc(g["network"]), (", the search and network %s was released with" % esc(g["release"])) if g.get("release") else "",
+        % (day, esc((g.get("main") or g["sha"])[:7]), esc(g["network"]), (", the search and network %s was released with" % esc(g["release"])) if g.get("release") else "",
            g["each"], count, esc(g["tc"]), "{:,}".format(g["games"]), clean, count),
         '    <p>The interval is mostly the opponents disagreeing. Taken alone, each implies a rating between %d and %d, '
         'where the games by themselves would leave +- %d. More opponents near Luminex would narrow it, but more games would not.</p>'

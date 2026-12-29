@@ -13,7 +13,7 @@ is on screen (the card carries a copy of everything it shows, taken at the last 
 | Address | File | What it holds |
 |---|---|---|
 | `/` | `site/index.html` | The ride (a real position pulled back to every game the bench has played), the strength (the newest gauntlet, the release against the one before it, the independent lists CCRL 40/15 and the Computer Chess Index, and the bot luminexbot live on Lichess), the method, three scenes from inside the engine, the chronicle with the rating chart, downloads |
-| `/games/` | `site/games/index.html` | The game viewer: five of Luminex's wins against Stockfish 19 in gauntlet 14, with both engines' scores |
+| `/games/` | `site/games/index.html` | The game viewer: five of Luminex's wins against Stockfish 19 in gauntlet 15, with both engines' scores |
 | `/tests/` | `site/tests/index.html` | The record of every SPRT, and what is not in it |
 | `/engine/` | `site/engine/index.html` | A search growing in light behind the title, real searches replayed live, the six parts (each a moving glyph), the search explained step by step, the chance of a quiet move to teach by hand, speed, the clock with a simulator of the engine's own time manager, the network with its inputs, its relations and V8's rows lit on a board whose pawns can be moved, its generations, and training, its runs drawn as a lineage |
 | `/download/` | `site/download/index.html` | Every build of the release, the development build with a link to each of its files, how to run and build it, questions |
@@ -170,13 +170,15 @@ a range "2 to 4" and a negative number "-1.4".
   default (`--via ""` fetches from this machine). The count of games is the bench's own
   (its Users page), which includes games of workloads deleted later, where the sum over the
   listed workloads does not.
-  The home page's ride does not read `gauntlet.json`: it zooms out from a game of gauntlet 14 to
-  that gauntlet's twelve matches, so it draws `site/assets/data/gauntlet-14.json`, a copy kept as
+  The home page's ride does not read `gauntlet.json`: it zooms out from a game of gauntlet 15 to
+  that gauntlet's twelve matches, so it draws `site/assets/data/gauntlet-15.json`, a copy kept as
   it was. A new gauntlet changes the strength figure, the footnote and every `@g` value, not the
   ride. New showcase games change the ride too (its first game, `data-ply`, `data-test`, the
   copy of their gauntlet and the five scales' words), and the games page's hero holds the
-  place of their fields in `pages.css` (`.gf-hold`). Before writing a new gauntlet, drop `previous` from the file if the figure should not set
-  the older rating beside the new one (it did not on 19 November).
+  place of their fields in `pages.css` (`.gf-hold`). After writing a new gauntlet, drop `previous`
+  from the file if the figure should not set the older rating beside the new one (it does not
+  since 19 November). When a pull request's head played the games before its merge, write the
+  commit on main that holds the same files into the field `main`, and the figure names that one.
 - `tools/serve.py site 8137` serves the site locally with the headers from `site/_headers`.
 - `tools/logo_assets.py ../Luminex/luminex.jpg site` draws the marks, icons, favicon, the
   light-only knight that `knight.js` builds the living logo from, and the link-preview card,
@@ -200,8 +202,8 @@ a range "2 to 4" and a negative number "-1.4".
   Python on 6,000 positions, and every row was the same.
 - `tools/select_games.py` and `tools/export_games.py` choose and write the games in
   `site/assets/data/` (`games.json` and the PGN), and their docstrings name the archive the
-  current games come from. Since 24 December 2026 they are five of Luminex's 25 wins against
-  Stockfish 19 in gauntlet 14 (test 944), two as White and three as Black. The viewer takes any
+  current games come from. Since 28 December 2026 they are five of Luminex's 25 wins against
+  Stockfish 19 in gauntlet 15 (test 1251), two as White and three as Black. The viewer takes any
   number of games, and `cells.js` (`shownWin`) says which of a match's lit cells stands for
   which. The first game is also the home page's ride and the engine page's network inputs. The
   replays search positions of v6.7.0's wins in gauntlet 8, the games the page showed until
@@ -345,8 +347,9 @@ the positions shown over them.
 ### A change to the search
 
 The section on quiet moves works with the constants of `src/params.h` (`LESSON_RATE` and what
-follows it, `QUIET_ODDS_FLOOR`, `NODE_START`), copied into `odds.js`. When a tune moves them on
-main, copy them again, and read `teach_by_search` in `src/search.cpp` for a change of the rule.
+follows it, `QUIET_LOSS` and its bars, `NODE_START`), copied into `odds.js`. When a tune moves
+them on main, copy them again, and read `teach_by_search` and the use of `QUIET_LOSS` in
+`src/search.cpp` for a change of the rules.
 
 ### CCRL 40/15
 

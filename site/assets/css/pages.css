@@ -696,14 +696,14 @@ html:not(.js) .wall-fig .wall-key { display: none; }
 .odds-chance { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
 .odds-pct { font: 800 clamp(3rem, 6.4vw, 5rem)/1 var(--display); letter-spacing: -0.03em; }
 .odds-pct.is-lit { color: var(--lit-text); text-shadow: 0 0 34px rgba(var(--lumen-rgb), var(--lit-glow)); }
-.odds.is-skipped .odds-pct { color: var(--muted); text-shadow: none; }
+.odds.is-tight .odds-pct { color: var(--muted); text-shadow: none; }
 .odds-lab { font-size: 0.95rem; color: var(--muted); }
 .odds-curve { display: block; width: 100%; height: auto; overflow: visible; }
 .oc-grid { stroke: var(--line); stroke-width: 1; }
 .oc-line { fill: none; stroke: var(--lumen); stroke-width: 2.5; stroke-linejoin: round; }
 .oc-skip { fill: var(--line); opacity: 0.6; }
 .oc-cut { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 5; }
-.oc-lab { font: 500 12px var(--mono); fill: var(--ink-2); }
+.oc-lab { font: 500 12px var(--mono); fill: var(--ink-2); stroke: var(--bg-2); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }      /* its edge keeps the curve off the words */
 .oc-axis { font: 500 11px var(--mono); fill: var(--faint); }
 .oc-drop { stroke: var(--line-2); stroke-width: 1; }
 .oc-dot { fill: var(--lumen); stroke: var(--bg); stroke-width: 2.5; filter: drop-shadow(0 0 7px rgba(var(--lumen-rgb), 0.95)); }
@@ -736,7 +736,7 @@ html:not(.js) .wall-fig .wall-key { display: none; }
   .odds-val { grid-column: 2; grid-row: 1; }
   .odds-by { grid-column: 1 / -1; }
   .odds-bar { grid-column: 1 / -1; grid-row: 3; margin-block: 14px 8px; }
-  .odds-verdict { min-height: 6.2em; }
+  .odds-verdict { min-height: 7.8em; }
   .odds-note { min-height: 9.6em; }
   .misses .bar { grid-template-columns: 1fr auto; }
 }
@@ -853,14 +853,9 @@ html:not(.js) .wall-fig .wall-key { display: none; }
 .gt-l { fill: none; stroke: var(--line-2); stroke-width: 1.2; }
 .gt-d { fill: var(--lumen); }
 .gt-tt rect { fill: rgba(var(--lumen-rgb), 0.18); stroke: rgba(var(--lumen-rgb), 0.5); stroke-width: 0.8; }
-.gf-net rect, .gf-hce rect { fill: none; stroke-width: 1.6; }
-.gf-net rect { stroke: var(--lumen); }
+.gf-net rect { fill: none; stroke: var(--lumen); stroke-width: 1.6; }
 .gf-net path { stroke: var(--lumen); stroke-width: 1.4; }
-.gf-hce rect { stroke: var(--line-2); }
-.gf-hce path { stroke: var(--line-2); stroke-width: 1.4; }
-.gf-wire { fill: none; stroke: var(--line-2); stroke-width: 1.2; }
-.gf-sw { fill: none; stroke: var(--line-2); stroke-width: 1.2; }
-.gf-knob { fill: var(--lumen); }
+.gf-box, .gf-code { fill: none; stroke: var(--line-2); stroke-width: 1.4; }
 .gu-t { font: 500 11px var(--mono); fill: var(--muted); }
 .gu-t1 { fill: var(--ink-2); }
 .gu-t2 { fill: var(--accent); }
@@ -881,12 +876,8 @@ html:not(.js) .wall-fig .wall-key { display: none; }
 .motion .gt-tt rect { animation: g-tt 1.3s steps(2) infinite; }
 .motion .gt-tt rect:nth-child(3n+1) { animation-delay: 0.4s; } .motion .gt-tt rect:nth-child(2n) { animation-delay: 0.9s; }
 @keyframes g-tt { 0%, 100% { fill: rgba(var(--lumen-rgb), 0.15); } 50% { fill: rgba(var(--lumen-rgb), 0.6); } }
-.motion .gf-knob { animation: g-knob 6s var(--ease) infinite; }
-.motion .gf-net { animation: g-on 6s var(--ease) infinite; }
-.motion .gf-hce rect, .motion .gf-hce path { animation: g-hce 6s var(--ease) infinite; }
-@keyframes g-knob { 0%, 70% { transform: none; } 76%, 92% { transform: translateX(8px); } 100% { transform: none; } }
-@keyframes g-on { 0%, 70% { opacity: 1; } 76%, 92% { opacity: 0.25; } 100% { opacity: 1; } }
-@keyframes g-hce { 0%, 70% { stroke: var(--line-2); } 76%, 92% { stroke: var(--opp); } 100% { stroke: var(--line-2); } }
+.motion .gf-net { animation: g-inside 6s var(--ease) infinite; }
+@keyframes g-inside { 0% { transform: translateX(-90px); opacity: 0; } 12% { transform: translateX(-90px); opacity: 1; } 36%, 90% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
 
 .motion .gu-t { animation: g-type0 6s steps(26) infinite; }
 .motion .gu-t1 { animation-name: g-type1; } .motion .gu-t2 { animation-name: g-type2; }
