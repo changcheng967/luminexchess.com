@@ -226,5 +226,6 @@
         });
       }, { threshold: 0.45 }).observe(root);
     })
-    .catch(function () { root.hidden = true; });
+    .catch(function () { root.hidden = true; })
+    .then(Lux.wait());                                 // the figure takes its height only now, above a linked section
 })();

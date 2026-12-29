@@ -610,5 +610,6 @@
       new MutationObserver(function () { colours(); size(); })
         .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     })
-    .catch(function () { fig.hidden = true; });
+    .catch(function () { fig.hidden = true; })
+    .then(Lux.wait());                                 // the figure takes its height only now, above a linked section
 })();

@@ -96,7 +96,8 @@
       if (th && td) elo[th.textContent.trim()] = td.textContent.trim();
     });
     // rows of one data-group are the parts of one run: data-elo names its network where that is not its first part's, and
-    // data-beside the one trained next to it from the same start, which the line climbs by first
+    // data-beside the one finished beside it, which the line climbs by first, at the end of the first part or at the
+    // steps in data-beside-at
     var runs = [], PARTS = ["", "one part", "two parts", "three parts", "four parts", "five parts"];
     $$(".phases:not(.steps) tbody tr").forEach(function (tr) {
       var name = $("th", tr).textContent.trim(), steps = $("td[data-th=Steps]", tr).textContent.split(" to ");
@@ -108,10 +109,11 @@
       runs.push({ name: group || id, group: group, a: part.a, b: part.b, parts: [part], rows: [tr], shown: shown,
                   from: $("td[data-th='Drawn from']", tr).textContent.trim(),
                   passesText: passes,                                      // "9.0", or "about 14" where the data is counted from samples
-                  elo: elo[tr.getAttribute("data-elo") || id + "q"] || "", beside: elo[tr.getAttribute("data-beside")] || "" });
+                  elo: elo[tr.getAttribute("data-elo") || id + "q"] || "", beside: elo[tr.getAttribute("data-beside")] || "",
+                  besideAt: num(tr.getAttribute("data-beside-at")) || part.b });
     });
     if (!runs.length) return;
-    var W = 1000, H = 236, L = 18, R = 18, end = runs[runs.length - 1].b, base = 150, band = 34, small = false, lit = runs.length - 1;
+    var W = 1000, H = 256, L = 18, R = 18, end = runs[runs.length - 1].b, base = 170, band = 34, small = false, lit = runs.length - 1;
     function x(steps) { return L + (W - L - R) * steps / end; }
     function make(tag, attrs, cls, parent) {
       var n = document.createElementNS(SVGNS, tag);
@@ -121,23 +123,22 @@
       return n;
     }
     // the staircase: each network's SPRT against the one before, added up from gen768s_03q
-    var total = 0;
+    var total = 0, count = 0;
     runs.forEach(function (r) {
       r.climbs = [];
-      if (r.beside) r.climbs.push({ at: r.parts[0].b, elo: r.beside, first: true });
+      if (r.beside) r.climbs.push({ at: r.besideAt, elo: r.beside, first: true });
       if (r.elo) r.climbs.push({ at: r.b, elo: r.elo });
-      r.climbs.forEach(function (c) { c.gain = parseFloat(c.elo) || 0; total += c.gain; c.sum = total; });
+      r.climbs.forEach(function (c) { c.gain = parseFloat(c.elo) || 0; total += c.gain; c.sum = total; c.k = count++; });
     });
     function y(e) { return base - 22 - (base - 56) * e / total; }
     // drawn to the width it gets, so that its words keep their size on a phone, with shorter ones there and more
-    // height, since the gains stand above each other where the runs are narrow
+    // height, since the runs are narrow and the gains need room on both sides of the line
     function draw() {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       var wide = svg.clientWidth || 1000;
       small = wide < 640;
       W = Math.max(300, Math.min(1000, Math.round(wide))); L = R = small ? 4 : 18;
-      base = small ? 184 : 150; H = base + 86;
-      var brief = W < 960;
+      base = small ? 184 : 170; H = base + 86;
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
       var stair = "M" + x(0) + " " + y(0);
       runs.forEach(function (r) {
@@ -157,10 +158,10 @@
           }
         });
         make("text", { x: (x0 + x1) / 2, y: base + band + 22, "text-anchor": "middle" }, "lg-name", g).textContent =
-          r.name.replace("gen768t_0", brief ? "" : "run ").replace("gen768u_01", "V6").replace("V8 run 2", brief ? "2nd" : "V8 run 2");
+          r.name.replace("gen768t_0", i || W < 900 ? "" : "run ").replace("gen768u_01", "V6");
         r.climbs.forEach(function (c) {
-          // left of its step and above the line, or from the edge where there is no room. On a phone the first two of a kind go under it
-          var at = x(c.at), to = c.first ? (small ? [W, 13, "end"] : [at + 6, -5, "start"]) : at > 60 ? [at - 4, -9, "end"] : small && at < 30 ? [at + 5, 13, "start"] : [0, -9, "start"];
+          // left of its step and above the line, or from the edge where there is no room. On a phone every second one goes under the line
+          var at = x(c.at), to = small && c.k % 2 === 0 ? [at + 5, 13, "start"] : c.first ? [at + 6, -5, "start"] : at > 60 ? [at - 4, -9, "end"] : [0, -9, "start"];
           make("text", { x: to[0], y: y(c.sum) + to[1], "text-anchor": to[2] }, "lg-gain", g).textContent = c.elo.split(" ")[0];
         });
         make("rect", { x: x0, y: 0, width: x1 - x0, height: H }, "lg-hit", g);

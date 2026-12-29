@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/download/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=52"></script>
+  <script src="/assets/js/theme.js?v=53"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,10 +23,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=52">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=52">
-  <script src="/assets/js/site.js?v=52" defer></script>
-  <script src="/assets/js/term.js?v=52" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=53">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=53">
+  <script src="/assets/js/site.js?v=53" defer></script>
+  <script src="/assets/js/term.js?v=53" defer></script>
 </head>
 <body class="page-download">
   <!-- @sprite -->
@@ -175,7 +175,7 @@
             <p class="devbuild-now mono" data-dev hidden>Now <span data-dev-name></span>, <time data-dev-date></time></p>
           </div>
           <div class="devbuild-text">
-            <p>Every push to main that passes its checks publishes a build, which replaces the one before, so there is only ever one. It carries whatever network is on main: at present gen1024w_04q, which also learned what comes after a bad move, +20.96 +- 7.85 Elo over the one before it (<a href="https://bench.luminexchess.com/test/1156/">test 1156</a>). It is not a numbered release: for anything that needs a fixed version, take v6.7.0 above.</p>
+            <p>Every push to main that passes its checks publishes a build, which replaces the one before, so there is only ever one. It carries whatever network is on main: at present gen1024w_05q, the first that also learned from Luminex's own games, +13.26 +- 6.22 Elo over the one before it (<a href="https://bench.luminexchess.com/test/1271/">test 1271</a>). It is not a numbered release: for anything that needs a fixed version, take v6.7.0 above.</p>
             <p class="devbuild-fine">Built as the release is: one binary a platform by clang 23, the network inside and attached as a file of its own. The program names itself <code>Luminex dev-YYYYMMDD-</code> and the first eight characters of its commit.</p>
           </div>
           <ul class="dev-files" aria-label="The development build, a file a system">

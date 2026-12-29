@@ -14,6 +14,54 @@
  },
  "tests": [
   {
+   "test": 1285,
+   "title": "Six positions in a cache line of the hash table, at Hash 2, as crowded there as 256 MB in the rating lists' long games",
+   "href": "https://bench.luminexchess.com/test/1285/",
+   "ref": "search",
+   "games": 3234,
+   "elo": 12.25,
+   "ci": 5.92,
+   "text": "+12.25 +- 5.92",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1284,
+   "title": "Six positions in a cache line of the hash table in place of three, so twice as many in the same memory",
+   "href": "https://bench.luminexchess.com/test/1284/",
+   "ref": "search",
+   "games": 4698,
+   "elo": 6.29,
+   "ci": 4.89,
+   "text": "+6.29 +- 4.89",
+   "status": "pass",
+   "label": "Passed as no regression (bounds -5 to 0)"
+  },
+  {
+   "test": 1272,
+   "title": "gen1024w_05q, V8's second run to its end after five million steps, against gen1024w_04q, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/267",
+   "ref": "#267",
+   "games": 2122,
+   "elo": 18.19,
+   "ci": 7.42,
+   "text": "+18.19 +- 7.42",
+   "status": "pass",
+   "label": "Passed, and on main"
+  },
+  {
+   "test": 1271,
+   "title": "gen1024w_05q, V8's second run to its end after five million steps, against gen1024w_04q",
+   "href": "https://github.com/changcheng967/Luminex/pull/267",
+   "ref": "#267",
+   "games": 2962,
+   "elo": 13.26,
+   "ci": 6.22,
+   "text": "+13.26 +- 6.22",
+   "status": "pass",
+   "label": "Passed, and on main"
+  },
+  {
    "test": 1249,
    "title": "Five small parts of the search out at once, among them the table of the first plies and the small ProbCut",
    "href": "https://bench.luminexchess.com/test/1249/",
@@ -119,7 +167,7 @@
    "ci": 5.85,
    "text": "+11.96 +- 5.85",
    "status": "pass",
-   "label": "Passed, and on main"
+   "label": "Passed, later replaced by gen1024w_05q"
   },
   {
    "test": 1156,
@@ -131,7 +179,7 @@
    "ci": 7.85,
    "text": "+20.96 +- 7.85",
    "status": "pass",
-   "label": "Passed, and on main"
+   "label": "Passed, later replaced by gen1024w_05q"
   },
   {
    "test": 1139,
