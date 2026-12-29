@@ -218,13 +218,15 @@
   }
   function layout(w, h, dpr) {
     view.w = w; view.h = h; view.dpr = dpr;
-    view.portrait = w < 900;
-    // the part of the window the drawing may use: beside the words on a wide window, above them on a narrow one
-    var top = 84, R;
-    if (view.portrait) R = { x: 16, y: 68, w: w - 32, h: Math.max(200, Math.min(h * 0.5, w) - 76) };
+    var low = h <= 480;                                  // a phone held sideways, as in home.css
+    view.portrait = w < 900 && !low;
+    // the part of the window the drawing may use: beside the words on a wide window, and on a narrow one above them,
+    // as far down as home.css puts the readout
+    var top = low ? 16 : 84, R;
+    if (view.portrait) R = { x: 16, y: 68, w: w - 32, h: Math.max(120, readout.offsetTop - 70) };
     else {
       var left = Math.max(w * 0.47, Math.min(w * 0.5, 700));
-      R = { x: left, y: top, w: w - left - Math.max(32, w * 0.04), h: h - top - 96 };
+      R = { x: left, y: top, w: w - left - Math.max(32, w * 0.04), h: h - top - (low ? 48 : 96) };
     }
     R.cx = R.x + R.w / 2; R.cy = R.y + R.h / 2;
     view.R = R;
@@ -416,7 +418,7 @@
     if (view.still) return;
     if (view.portrait) {
       var y0 = R.y + R.h - 6;
-      g = c.createLinearGradient(0, y0, 0, y0 + 40);
+      g = c.createLinearGradient(0, y0, 0, y0 + Math.min(40, R.h * 0.15));      // dark before the frame's lower edge
     } else {
       g = c.createLinearGradient(R.x * (0.5 + 0.12 * onWall), 0, R.x - 12 + w * 0.06 * onWall, 0);
     }
