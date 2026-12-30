@@ -365,8 +365,9 @@ def list_link(href, text):
 def part_ccrl(r):
     """CCRL 40/15's part of the card "On independent lists": what that list says about the release.
 
-    Every figure is the list's own, from its page for the version: the rating and its interval, the games
-    and their results, how many engines it met and their ratings, and the day games were last added. Our
+    Every figure is the list's own, from its page for the version: the rating and its interval, its place
+    on the main list (every engine by its best version) once it has one, the games and their results, how
+    many engines it met and their ratings, and the day games were last added. Our
     own gauntlet of the same version, fitted to this list's scale (the hand-written field "gauntlet"), is
     named beside it. While the interval is wider than EARLY the text says the reading is early.
     """
@@ -379,8 +380,11 @@ def part_ccrl(r):
     results = "%s, %s and %s" % (count(r["wins"], "win", "wins"), count(r["draws"], "draw", "draws"), count(r["losses"], "loss", "losses"))
     met = WORDS[r["opponents"]] if r["opponents"] < len(WORDS) else "{:,}".format(r["opponents"])
     games = "%s games%s, against %s engines rated %d to %d" % ("{:,}".format(r["games"]), " so far" if early else "", met, r["lowest"], r["highest"])
+    lead, more = results[0].upper() + results[1:], games
+    if r.get("rank"):
+        lead, more = "#%d of %s engines on the list" % (r["rank"], "{:,}".format(r["of"])), "%s: %s" % (games, results)
     sub = ("Its testers' games against other engines on one thread, the clock scaled on each tester's machine to match an "
-           "Intel i7-4770K. Its list of %s." % re.sub(r" \d{4}$", "", r["updated"]))
+           "Intel i7-4770K. Its list of %s%s." % (re.sub(r" \d{4}$", "", r["updated"]), " ranks every engine by its best version" if r.get("rank") else ""))
     g = r.get("gauntlet")
     if g:
         sub += " Gauntlet %d put the same release at %d +- %d on this list's scale." % (g["id"], g["rating"], g["error"])
@@ -396,8 +400,8 @@ def part_ccrl(r):
             '    <li class="cci-cell">',
             '      <p class="cci-tc mono">40 moves in 15 minutes</p>',
             '      <p class="cci-num num"><span class="cci-elo">%d</span><span class="cci-pm">%s</span></p>' % (r["elo"], pm),
-            '      <p class="cci-rank mono">%s</p>' % (results[0].upper() + results[1:]),
-            '      <p class="cci-more mono">%s</p>' % games,
+            '      <p class="cci-rank mono">%s</p>' % lead,
+            '      <p class="cci-more mono">%s</p>' % more,
             '    </li>',
             '  </ol>',
             '  <p class="cci-foot">%s %s</p>' % (list_link(r["href"], "Luminex on " + name), list_link(r["listHref"], "The whole %s list" % name)),

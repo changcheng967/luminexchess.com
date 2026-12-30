@@ -31,14 +31,16 @@
     return Math.max(1, h);
   }
   var t = Math.trunc;
+  // what an increment lets the clock keep for a lag nobody could foresee: half a second, one increment or ten overheads,
+  // whichever is the most, but at most ten increments
+  function reserve(inc) { return Math.min(10 * inc, Math.max(500, inc, 10 * OVERHEAD)); }
   function budget(clock, inc, move) {
     var ideal, max, target;
-    // the clock above a floor of ten increments. It counts as less than nothing only when under a second is left
-    var above = Math.max(clock - OVERHEAD - 10 * inc, Math.min(0, clock - OVERHEAD - 1000));
+    var above = clock - OVERHEAD - reserve(inc);         // less than nothing below the reserve, so that the clock climbs back
     if (inc > 0) {                                       // the solved schedule
       var horizon = Math.max(1000, 4200 - 120 * move);
       target = t(above * 100 / horizon) + t(inc * 9 / 10);
-      var hard = t(above / 2) + t(inc * 9 / 10);
+      var hard = Math.min(t(above / 2) + t(inc * 9 / 10), clock - OVERHEAD - t(reserve(inc) / 2));
       ideal = Math.min(t(target * 116 / 100), hard);
       max = Math.min(hard, Math.max(ideal * 2, inc + 50));
     } else {                                             // no increment: the value-weighted horizon
@@ -185,7 +187,7 @@
     if (out.plan) out.plan.textContent = secs(p.ideal);
     if (out.stop) out.stop.textContent = secs(stop);
     if (out.hard) out.hard.textContent = secs(p.max);
-    if (out.rule) out.rule.textContent = inc > 0 ? "the solved schedule: the clock above ten increments, over a horizon that starts at 42 moves and shrinks by 1.2 with each move, never below 10, plus 0.9 of the increment"
+    if (out.rule) out.rule.textContent = inc > 0 ? "the solved schedule: the clock above a reserve of " + secs(reserve(inc)) + ", over a horizon that starts at 42 moves and shrinks by 1.2 with each move, never below 10, plus 0.9 of the increment"
                                                  : "no increment: the clock above a 1 s reserve, over the moves still expected, each weighted by what time is worth there";
     heldBtns.forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-held") === held ? "true" : "false"); });
     presetBtns.forEach(function (b) {

@@ -1,6 +1,6 @@
 {
  "note": "The SPRT record shown on luminexchess.com. Edit this file, then run: python -I tools/stamp.py site",
- "asOf": "29 December 2026",
+ "asOf": "30 December 2026",
  "leftOff": [
   59,
   348,
@@ -14,10 +14,82 @@
  },
  "tests": [
   {
+   "test": 1365,
+   "title": "Keep half a second of the clock in place of ten increments, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/273",
+   "ref": "#273",
+   "games": 7466,
+   "elo": 5.58,
+   "ci": 3.66,
+   "text": "+5.58 +- 3.66",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1362,
+   "title": "Extend singular moves deep on the principal variation and narrow the root's first window, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/271",
+   "ref": "#271",
+   "games": 3028,
+   "elo": 12.05,
+   "ci": 5.71,
+   "text": "+12.05 +- 5.71",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1360,
+   "title": "Extend singular moves deep on the principal variation and narrow the root's first window",
+   "href": "https://github.com/changcheng967/Luminex/pull/271",
+   "ref": "#271",
+   "games": 6122,
+   "elo": 6.98,
+   "ci": 4.29,
+   "text": "+6.98 +- 4.29",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1315,
+   "title": "Keep half a second of the clock in place of ten increments",
+   "href": "https://github.com/changcheng967/Luminex/pull/273",
+   "ref": "#273",
+   "games": 10506,
+   "elo": 4.2,
+   "ci": 2.99,
+   "text": "+4.20 +- 2.99",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1313,
+   "title": "Six positions in a cache line of the hash table, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/268",
+   "ref": "#268",
+   "games": 12784,
+   "elo": 1.52,
+   "ci": 2.89,
+   "text": "+1.52 +- 2.89",
+   "status": "pass",
+   "label": "Passed as no regression (bounds -5 to 0)"
+  },
+  {
+   "test": 1308,
+   "title": "Keep half a second of the clock in place of ten increments, the first form, which kept less at long increments",
+   "href": "https://bench.luminexchess.com/test/1308/",
+   "ref": "search",
+   "games": 1280,
+   "elo": 3.26,
+   "ci": 8.66,
+   "text": "+3.26 +- 8.66",
+   "status": "stop",
+   "label": "Stopped, unresolved. Test 1315 took its place"
+  },
+  {
    "test": 1285,
    "title": "Six positions in a cache line of the hash table, at Hash 2, as crowded there as 256 MB in the rating lists' long games",
-   "href": "https://bench.luminexchess.com/test/1285/",
-   "ref": "search",
+   "href": "https://github.com/changcheng967/Luminex/pull/268",
+   "ref": "#268",
    "games": 3234,
    "elo": 12.25,
    "ci": 5.92,
@@ -28,8 +100,8 @@
   {
    "test": 1284,
    "title": "Six positions in a cache line of the hash table in place of three, so twice as many in the same memory",
-   "href": "https://bench.luminexchess.com/test/1284/",
-   "ref": "search",
+   "href": "https://github.com/changcheng967/Luminex/pull/268",
+   "ref": "#268",
    "games": 4698,
    "elo": 6.29,
    "ci": 4.89,

@@ -167,6 +167,7 @@ body:has(.hdr:not(.is-away)) .thead { top: 56px; }      /* step below the header
 .spec dt { display: contents; font: 500 1.125rem/1.3 var(--sans); }
 .spec-n { font: 400 0.75rem/1.95 var(--mono); color: var(--faint); }
 .spec dd { grid-column: 2; font-size: 0.97rem; color: var(--muted); }
+.spec-origins + .spec-origins { margin-top: 12px; }
 @media (max-width: 760px) { .spec { grid-template-columns: minmax(0, 1fr); } }
 
 .search-scene { overflow: visible; }

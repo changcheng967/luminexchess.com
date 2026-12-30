@@ -49,8 +49,9 @@ What --gauntlet N changes
 
 What --ccrl [VERSION] changes
     - site/assets/data/ccrl.json: what CCRL 40/15, an independent rating list, says about one version
-      (default: the release the home page names): the rating with its interval, the games and their
-      results, how many engines it met and their ratings, and the day games were last added. It
+      (default: the release the home page names): the rating with its interval, its place on the main
+      list once it stands there (every engine by its best version), the games and their results, how
+      many engines it met and their ratings, and the day games were last added. It
       keeps the hand-written field "gauntlet" (our own gauntlet of the same release fitted to this
       list's scale, as {"id", "rating", "error"}) while the version stays the same. tools/stamp.py
       draws CCRL's part of the card "On independent lists" from it. The list adds games now and
@@ -90,10 +91,11 @@ CCI_RAW = "https://raw.githubusercontent.com/computer-chess-index/cci/main/engin
 CCI_LIST = "https://github.com/computer-chess-index/cci/blob/main/lists/CCIRatings.csv"
 CCI_LIST_RAW = "https://raw.githubusercontent.com/computer-chess-index/cci/main/lists/CCIRatings.csv"
 # CCRL 40/15 keeps a page for each engine it rates, under the name its testers give it ("Luminex 6.7.0 64-bit").
-# On its list of 11 December 2026 v6.7.0 (30 games) stood on the complete list, while the list of best
-# versions still showed 5.15.0, so the site links the complete list.
+# A new version stands on the complete list first (v6.7.0 with 30 games on 11 December 2026) and reaches the main
+# list later (with 270 on 29 December). The site links the main list once the version has its place there.
 CCRL_PAGE = "https://computerchess.org.uk/4040/cgi/engine_details.cgi?print=Details&each_game=0&eng=%s"
-CCRL_LIST = "https://computerchess.org.uk/4040/rating_list_all.html"
+CCRL_LIST = "https://computerchess.org.uk/4040/rating_list_all.html"      # every version
+CCRL_MAIN = "https://computerchess.org.uk/4040/"                          # every engine once, by its best version
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 N = "{:,}".format
 KINDS = ("sprt", "fixed", "gauntlet", "tune", "datagen")
@@ -313,33 +315,46 @@ def ccrl_count(s):
     return int(s.replace("'", "").replace(",", ""))
 
 
-def read_ccrl(page, version):
+def ccrl_place(listing, name, elo):
+    """The place on CCRL's main list, which ranks every engine by its best version, and how many engines it ranks.
+    Nothing where the version is not on it, or stands there with another rating than on its own page."""
+    rows = re.findall(r'<td rowspan=2 class="number">(?:<b>)?(\d+)[^<]*(?:</b>)?</td><td rowspan=2 class="name">(.*?)</td>'
+                      r'<td rowspan=2 class="number_left">(?:<b>)?(\d+)', listing, flags=re.S)
+    for place, cell, rating in rows:
+        if text_of(cell).strip() == name and int(rating) == elo:
+            return {"rank": int(place), "of": len(rows)}
+    return {}
+
+
+def read_ccrl(page, version, listing=""):
     """What CCRL 40/15's page for one version says, as ccrl.json keeps it, or None.
 
     The page (engine_details.cgi, one engine) has the rating and its interval beside the engine's name,
-    a row for each opponent with that engine's rating, the games and their results under the table, and
-    the day games were last added to the list. None when the page names no such engine (the list has not
-    played that version) or has changed shape.
+    with a rank between them once the version stands on the main list, a row for each opponent with that
+    engine's rating, the games and their results under the table, and the day games were last added to the
+    list. None when the page names no such engine (the list has not played that version) or has changed shape.
+    listing is the main list, for the place there.
     """
     name = ccrl_name(version)
     text = text_of(page)
     # the page writes the lower bound with U+2212 for its minus
-    head = re.search(r"%s \((\d+) \+(\d+) [-%s](\d+) \)" % (re.escape(name), chr(0x2212)), text)
+    head = re.search(r"%s (?:#\S+\s+)?\((\d+) \+(\d+) [-%s](\d+) \)" % (re.escape(name), chr(0x2212)), text)
     total = re.search(r"([\d',]+) games: ([\d',]+) wins, ([\d',]+) losses, ([\d',]+) draws \([\d.]+%\), score: ([\d.]+)%", text)
     added = re.search(r"Last games added on (\w+ \d{1,2}, \d{4})", text)
     rated = [int(r) for r in re.findall(r'<tr class="r[eo]">.*?<td class="rating">(?:<[^>]+>)*(\d+)', page, flags=re.S)]
     if not (head and total and added and rated):
         return None
     games, wins, losses, draws = (ccrl_count(total.group(i)) for i in (1, 2, 3, 4))
+    place = ccrl_place(listing, name, int(head.group(1)))
     return {
         "note": "What CCRL 40/15 says about the release: its part of the card \"On independent lists\" in \"Where it stands\" "
                 "on the home page. Written by tools/bench_update.py --ccrl. Run tools/stamp.py site afterwards.",
         "list": "CCRL 40/15", "engine": name,
         "href": CCRL_PAGE % urllib.parse.quote(name) + "#" + re.sub(r"[ .]", "_", name),
-        "listHref": CCRL_LIST,
+        "listHref": CCRL_MAIN if place else CCRL_LIST,
         "updated": datetime.datetime.strptime(added.group(1), "%B %d, %Y").strftime("%d %B %Y").lstrip("0"),
         "version": version,
-        "elo": int(head.group(1)), "plus": int(head.group(2)), "minus": int(head.group(3)),
+        "elo": int(head.group(1)), "plus": int(head.group(2)), "minus": int(head.group(3)), **place,
         "games": games, "wins": wins, "draws": draws, "losses": losses, "score": float(total.group(5)),
         "opponents": len(rated), "lowest": min(rated), "highest": max(rated),
     }
@@ -347,8 +362,9 @@ def read_ccrl(page, version):
 
 def ccrl_line(c):
     pm = "+- %d" % c["plus"] if c["plus"] == c["minus"] else "+%d -%d" % (c["plus"], c["minus"])
-    return "CCRL 40/15, games to %s: v%s at %d %s from %s games (+%d =%d -%d, %.1f%%) against %d engines rated %d to %d" % (
-        c["updated"], c["version"], c["elo"], pm, N(c["games"]), c["wins"], c["draws"], c["losses"], c["score"],
+    place = ", place %d of %d" % (c["rank"], c["of"]) if c.get("rank") else ""
+    return "CCRL 40/15, games to %s: v%s at %d %s%s from %s games (+%d =%d -%d, %.1f%%) against %d engines rated %d to %d" % (
+        c["updated"], c["version"], c["elo"], pm, place, N(c["games"]), c["wins"], c["draws"], c["losses"], c["score"],
         c["opponents"], c["lowest"], c["highest"])
 
 
@@ -374,8 +390,10 @@ def release_version():
 
 def cci_list_places(listing, version, cells):
     """Where the version stands on CCI's complete list (one row an engine, its newest version, rated on the
-    machine the list is kept on): its place at each time control among the engines rated there. Only when
-    the list's row is this version and carries the same ratings as the cells, so place and figure agree."""
+    machine the list is kept on): its place at each time control among the engines rated there, by the list's
+    own rating. The list is written once a day and the engine's page every few hours, so the two can be a point
+    apart. Only when the list's row is this version and its ratings lie inside the cells' intervals: on another
+    machine the same version stands about a hundred points away."""
     import csv
     import io as _io
     try:
@@ -388,10 +406,10 @@ def cci_list_places(listing, version, cells):
     out = {}
     for x in cells:
         v = (mine.get(x["tc"]) or "").strip()
-        if not v.lstrip("-").isdigit() or int(v) != x["elo"]:
+        if not v.lstrip("-").isdigit() or abs(int(v) - x["elo"]) > x["range"]:
             return {}
         rated = [int(r[x["tc"]]) for r in rows if (r.get(x["tc"]) or "").strip().lstrip("-").isdigit()]
-        out[x["tc"]] = (1 + sum(1 for e in rated if e > x["elo"]), len(rated))
+        out[x["tc"]] = (1 + sum(1 for e in rated if e > int(v)), len(rated))
     return out
 
 
@@ -493,10 +511,13 @@ def main():
 
     def ccrl_now(version):
         """CCRL 40/15's page as ccrl.json would keep it, or None if the page did not come back or names no such engine."""
-        saved = os.path.join(a.src, "ccrl.html") if a.src else ""
-        page = (open(saved, encoding="utf-8", errors="replace").read() if saved and os.path.exists(saved)
-                else ("" if a.src else fetch(CCRL_PAGE % urllib.parse.quote(ccrl_name(version)), a.via)))
-        return read_ccrl(page, version) if page else None
+        def got(saved, url):
+            path = os.path.join(a.src, saved) if a.src else ""
+            if path and os.path.exists(path):
+                return open(path, encoding="utf-8", errors="replace").read()
+            return "" if a.src else fetch(url, a.via)
+        page = got("ccrl.html", CCRL_PAGE % urllib.parse.quote(ccrl_name(version)))
+        return read_ccrl(page, version, got("ccrl_main.html", CCRL_MAIN)) if page else None
 
     ccrl_path = os.path.join(ROOT, "assets", "data", "ccrl.json")
     if a.ccrl is not None:

@@ -351,7 +351,9 @@ files) is worked out from the same logs, by the positions that each reading of a
 The section on quiet moves works with the constants of `src/params.h` (`LESSON_RATE` and what
 follows it, `QUIET_LOSS` and its bars, `NODE_START`), copied into `odds.js`. When a tune moves
 them on main, copy them again, and read `teach_by_search` and the use of `QUIET_LOSS` in
-`src/search.cpp` for a change of the rules.
+`src/search.cpp` for a change of the rules. The clock's simulator (`clock.js`) is that file's
+`set_time_budget` once more, so a change of the schedule goes into `budget` and `reserve` there
+and into the clock section's text. Compare it with a second transcription on a few thousand clocks.
 
 ### CCRL 40/15
 
@@ -364,8 +366,9 @@ and their results, how many engines it met and their ratings, and the day games 
 added. While the interval is wider than 60 it calls the figure an early reading. One field of
 `ccrl.json` is written by hand and kept while the version stays the same: `gauntlet`, the
 gauntlet of ours that rated the same release fitted to this list's scale (for v6.7.0 gauntlet
-8, 3544 +- 11), which the card names beside the list's figure. On that first list v6.7.0 stood
-on the complete list but not yet among the best versions, so the card links the complete list.
+8, 3544 +- 11), which the card names beside the list's figure. Since the list of 29 December 2026
+v6.7.0 stands on the main list too, which ranks every engine by its best version, so the card
+names its place there and links that list. Before, it linked the complete list of all versions.
 It is the one place the site quotes CCRL's own rating of a release (the gauntlets are fitted to
 CCRL's ratings of their opponents).
 
@@ -378,8 +381,9 @@ independent lists" in "Where it stands" along. The figure quotes the list's own 
 release, on the machine that has played
 the most: at each time control the rating, its range, the games, the change over the version
 the list rated before (from the page's own table), and the place on its complete list
-(`lists/CCIRatings.csv`, one row an engine) among the engines rated there, given only when that
-list's row carries the same ratings. While any range is wider than 60 it calls them early
+(`lists/CCIRatings.csv`, one row an engine) among the engines rated there. That list is written
+once a day and the page every few hours, so the place is by the list's own rating and given only
+when that rating lies inside the page's range. While any range is wider than 60 it calls them early
 readings (`EARLY` in `tools/stamp.py`). Before the list has played the release it is a sentence
 that says so. It is the one place the site quotes CCI.
 

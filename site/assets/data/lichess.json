@@ -2,17 +2,17 @@
  "note": "Luminex's Lichess account as the home page's card shows it before it reads Lichess live (assets/js/lichess.js). Written by tools/lichess.py. Run tools/stamp.py site afterwards.",
  "href": "https://lichess.org/@/luminexbot",
  "name": "luminexbot",
- "read": "2026-12-29T13:48:02Z",
- "readText": "29 December 2026, 13:48 UTC",
+ "read": "2026-12-30T15:29:45Z",
+ "readText": "30 December 2026, 15:29 UTC",
  "created": "2026-04-25",
  "perfs": [
   {
    "key": "bullet",
    "name": "Bullet",
-   "rating": 3027,
-   "rd": 46,
-   "prog": -6,
-   "games": 495,
+   "rating": 3029,
+   "rd": 45,
+   "prog": 1,
+   "games": 503,
    "prov": false,
    "history": [
     [
@@ -170,6 +170,14 @@
     [
      "2026-12-27",
      3027
+    ],
+    [
+     "2026-12-29",
+     3029
+    ],
+    [
+     "2026-12-30",
+     3029
     ]
    ],
    "href": "https://lichess.org/@/luminexbot/perf/bullet"
@@ -177,10 +185,10 @@
   {
    "key": "blitz",
    "name": "Blitz",
-   "rating": 2962,
+   "rating": 2985,
    "rd": 45,
-   "prog": 7,
-   "games": 1914,
+   "prog": 15,
+   "games": 1934,
    "prov": false,
    "history": [
     [
@@ -361,7 +369,11 @@
     ],
     [
      "2026-12-29",
-     2962
+     2974
+    ],
+    [
+     "2026-12-30",
+     2985
     ]
    ],
    "href": "https://lichess.org/@/luminexbot/perf/blitz"
@@ -369,10 +381,10 @@
   {
    "key": "rapid",
    "name": "Rapid",
-   "rating": 2967,
+   "rating": 2975,
    "rd": 45,
    "prog": 8,
-   "games": 184,
+   "games": 191,
    "prov": false,
    "history": [
     [
@@ -522,6 +534,14 @@
     [
      "2026-12-28",
      2967
+    ],
+    [
+     "2026-12-29",
+     2974
+    ],
+    [
+     "2026-12-30",
+     2975
     ]
    ],
    "href": "https://lichess.org/@/luminexbot/perf/rapid"
@@ -548,12 +568,12 @@
   }
  ],
  "count": {
-  "all": 2841,
-  "win": 606,
-  "draw": 2137,
+  "all": 2877,
+  "win": 611,
+  "draw": 2168,
   "loss": 98
  },
- "since": 1798550752343,
+ "since": 1798641831860,
  "fields": [
   "id",
   "created",
@@ -571,29 +591,29 @@
   "opening"
  ],
  "last": {
-  "id": "6AQw45jI",
-  "fen": "5b2/3R3R/5pk1/p3r2p/6pP/6P1/6K1/8 w - - 42 1",
-  "lm": "c5f8",
+  "id": "4ZeL5k6F",
+  "fen": "8/8/2K5/8/6n1/8/8/k7 w - - 0 1",
+  "lm": "a2a1",
   "status": "draw",
   "winner": "",
-  "speed": "blitz",
-  "clock": "3+2",
+  "speed": "rapid",
+  "clock": "10+0",
   "rated": true,
   "side": "w",
   "white": {
    "name": "luminexbot",
    "title": "BOT",
-   "rating": 2962,
+   "rating": 2975,
    "diff": 0
   },
   "black": {
-   "name": "Lili-ai",
+   "name": "ashasevidence",
    "title": "BOT",
-   "rating": 2982,
-   "diff": 0
+   "rating": 2980,
+   "diff": 1
   },
-  "end": 1798551365,
-  "opening": "Ruy Lopez: Morphy Defense"
+  "end": 1798642790,
+  "opening": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation"
  },
  "games": [
   ["C8KoRoYh",1783435715,"b","1+0","b","L",1,"maia9","BOT",1786,3000,-700,"mate","Indian Defense"],
@@ -3436,6 +3456,42 @@
   ["BZvp7rhd",1798547942,"z","3+2","w","D",1,"MrFloppenz","BOT",2972,2962,0,"draw","Italian Game: Classical Variation"],
   ["o8L4n1TJ",1798548430,"z","3+2","w","D",1,"MrFloppenz","BOT",2972,2962,0,"draw","Queen's Gambit Declined: Ragozin Defense"],
   ["GyAUtBGg",1798549366,"z","3+2","b","D",1,"Lili-ai","BOT",2982,2962,0,"draw","Italian Game: Giuoco Pianissimo, Normal"],
-  ["6AQw45jI",1798550752,"z","3+2","w","D",1,"Lili-ai","BOT",2982,2962,0,"draw","Ruy Lopez: Morphy Defense"]
+  ["6AQw45jI",1798550752,"z","3+2","w","D",1,"Lili-ai","BOT",2982,2962,0,"draw","Ruy Lopez: Morphy Defense"],
+  ["5Omyc2eb",1798551628,"z","3+2","b","D",1,"Lili-ai","BOT",2983,2962,1,"draw","Italian Game: Giuoco Pianissimo, Normal"],
+  ["oPO4YgK2",1798552659,"z","3+2","b","D",1,"Lili-ai","BOT",2982,2963,0,"draw","Italian Game: Giuoco Pianissimo, Normal"],
+  ["FPvDd0if",1798553550,"z","3+2","b","D",1,"BSTAF2","BOT",2988,2963,1,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["LpnX7bpY",1798554209,"z","3+2","w","D",1,"Lili-ai","BOT",2980,2964,0,"draw","Sicilian Defense: Modern Variations, Main Line"],
+  ["WAq0n3zZ",1798555086,"z","3+2","b","D",1,"BSTAF2","BOT",2985,2964,null,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["O7lSfNCR",1798555931,"z","3+2","w","D",1,"BSTAF2","BOT",2985,2964,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["66aWfP1i",1798557645,"z","3+2","w","W",1,"CheckmateV2","BOT",2964,2964,6,"mate","Petrov's Defense"],
+  ["2EUiGthZ",1798557947,"z","3+2","w","D",1,"BSTAF2","BOT",2984,2964,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["zt7B3ARt",1798559202,"z","3+2","b","D",1,"Lili-ai","BOT",2979,2970,0,"draw","Italian Game: Giuoco Piano"],
+  ["MmDpxQBt",1798560864,"z","3+2","w","D",1,"Lili-ai","BOT",2976,2970,0,"draw","Sicilian Defense: Modern Variations, Main Line"],
+  ["Hzss4MYV",1798561507,"z","3+2","b","D",1,"Lili-ai","BOT",2976,2970,0,"draw","Italian Game: Giuoco Piano"],
+  ["lH2ZHGZu",1798562234,"z","3+2","b","D",1,"Lili-ai","BOT",2975,2970,1,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["csO2jmM3",1798563489,"z","3+2","b","D",1,"Lili-ai","BOT",2974,2971,0,"draw","Italian Game: Classical Variation"],
+  ["ePIpGMql",1798564831,"z","3+2","w","D",1,"Lili-ai","BOT",2978,2971,0,"draw","Sicilian Defense: Modern Variations, Main Line"],
+  ["JGxpu5lC",1798565783,"r","15+10","b","W",1,"CheckmateV2","BOT",3000,2967,7,"mate","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["bfXfPtHJ",1798570641,"b","1+1","b","D",1,"MiccoEngine","BOT",3027,3027,1,"draw","Ruy Lopez: Berlin Defense, Anti-Berlin Variation"],
+  ["snZcFAU1",1798576008,"z","3+0","b","D",1,"BB_Iceland_Bot","BOT",3003,2971,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["FJ2cdIiz",1798578700,"r","10+0","w","D",1,"Imperturbatus","BOT",2989,2974,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["7lABqqpT",1798582769,"z","3+2","w","W",1,"BotlessChess","BOT",3000,2971,3,"mate","Ruy Lopez: Berlin Defense"],
+  ["IDAGOZdk",1798583702,"b","1+1","w","D",1,"MoruMori","BOT",3057,3028,0,"draw","Queen's Gambit Declined: Three Knights Variation"],
+  ["JFH2dlY1",1798583901,"b","1+1","b","D",1,"MoruMori","BOT",3053,3028,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["QHUIyRQm",1798585281,"r","10+2","w","D",1,"Imperturbatus","BOT",2987,2974,0,"draw","Catalan Opening"],
+  ["RsHxthrU",1798588217,"b","1+1","w","D",1,"MoruMori","BOT",3039,3028,0,"draw","Queen's Gambit Declined: Ragozin Defense"],
+  ["bFHYTPWr",1798588398,"b","1+1","b","D",1,"MoruMori","BOT",3039,3028,1,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["MfYwKCQf",1798604683,"b","1+1","w","D",1,"gkonig_BOT","BOT",3051,3029,0,"draw","Queen's Gambit Declined: Ragozin Defense"],
+  ["m2hJWrDj",1798605818,"r","15+10","w","D",1,"CheckmateV2","BOT",2994,2974,0,"draw","Queen's Gambit Declined: Exchange Variation"],
+  ["RMoTJZ09",1798609167,"r","15+10","b","D",1,"CheckmateV2","BOT",2994,2974,1,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["nFAMgpJF",1798617064,"r","15+10","b","D",1,"CheckmateX1","BOT",3002,2975,0,"draw","Queen's Gambit Declined: Ragozin Defense"],
+  ["f3hpZfgF",1798623010,"b","2+1","b","D",1,"CheckmateX1","BOT",3042,3029,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["5jZfXo7C",1798623361,"b","2+1","w","D",1,"CheckmateX1","BOT",3041,3029,0,"draw","Queen's Gambit Declined: Ragozin Defense"],
+  ["39Ymb2nR",1798626236,"z","5+2","w","W",1,"crazywolfy","BOT",3000,2974,4,"mate","Queen's Pawn Game"],
+  ["NWnKcoDD",1798627372,"z","3+2","w","D",1,"Axoforce","BOT",3140,2978,1,"draw","Queen's Gambit Declined: Exchange Variation"],
+  ["Ue2H6v5V",1798628971,"z","3+2","b","D",1,"Axoforce","BOT",2981,2979,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["JtdJKqOI",1798629897,"z","3+2","w","D",1,"Grandmasters_1","BOT",2986,2979,0,"draw","Queen's Gambit Declined: Exchange Variation"],
+  ["mJmQumz9",1798630556,"z","3+2","w","W",1,"Grandmasters_1","BOT",2986,2979,6,"outoftime","Queen's Gambit Declined: Exchange Variation"],
+  ["4ZeL5k6F",1798641831,"r","10+0","w","D",1,"ashasevidence","BOT",2980,2975,0,"draw","Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation"]
  ]
 }
