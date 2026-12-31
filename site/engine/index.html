@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/engine/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=54"></script>
+  <script src="/assets/js/theme.js?v=55"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,18 +23,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=54">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=54">
-  <script src="/assets/js/site.js?v=54" defer></script>
-  <script src="/assets/js/board.js?v=54" defer></script>
-  <script src="/assets/js/cells.js?v=54" defer></script>
-  <script src="/assets/js/rows.js?v=54" defer></script>
-  <script src="/assets/js/inputs.js?v=54" defer></script>
-  <script src="/assets/js/odds.js?v=54" defer></script>
-  <script src="/assets/js/engine.js?v=54" defer></script>
-  <script src="/assets/js/clock.js?v=54" defer></script>
-  <script src="/assets/js/think.js?v=54" defer></script>
-  <script src="/assets/js/tree.js?v=54" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=55">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=55">
+  <script src="/assets/js/site.js?v=55" defer></script>
+  <script src="/assets/js/board.js?v=55" defer></script>
+  <script src="/assets/js/cells.js?v=55" defer></script>
+  <script src="/assets/js/rows.js?v=55" defer></script>
+  <script src="/assets/js/inputs.js?v=55" defer></script>
+  <script src="/assets/js/odds.js?v=55" defer></script>
+  <script src="/assets/js/engine.js?v=55" defer></script>
+  <script src="/assets/js/clock.js?v=55" defer></script>
+  <script src="/assets/js/think.js?v=55" defer></script>
+  <script src="/assets/js/tree.js?v=55" defer></script>
 </head>
 <body class="page-engine">
   <!-- @sprite -->
@@ -204,10 +204,10 @@
             <dd>Load it in Cute Chess, Arena, Banksia, En Croissant or any other UCI interface. MultiPV, pondering and win/draw/loss output are built in. Openings are the interface's part: v6.7.0 still reads Polyglot books, main no longer does. A position that cannot be played is refused on main, with the reason (<a href="https://github.com/changcheng967/Luminex/pull/269">#269</a>).</dd>
           </div>
         </dl>
-        <p class="note spec-origins">Many ideas come from other engines. <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a> gave the king-bucketed piece-squares and the small networks chosen by the men, the rules that skip and reduce moves and what the histories are told apart by, the singular test, null-move verification, ProbCut and razoring, and how the endgame tables rank the root's moves. <a href="https://github.com/mhouppin/stash-bot">Stash</a>, by Morgan Houppin, gave the stop rule's stability, and to v6.7.0 the features of its evaluation written by hand. Both are free under the GPL v3, as Luminex is, and the engine's <a href="https://github.com/changcheng967/Luminex/blob/main/NOTICE">NOTICE</a> file credits them.</p>
+        <p class="note spec-origins">Many ideas come from other engines. <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a> gave the king-bucketed piece-squares and the small networks chosen by the men, the rules that skip and reduce moves and what the histories are told apart by, the singular test, null-move verification, ProbCut and razoring, how the endgame tables rank the root's moves, and that a falling score asks for more time. <a href="https://github.com/mhouppin/stash-bot">Stash</a>, by Morgan Houppin, gave the stop rule's stability, and to v6.7.0 the features of its evaluation written by hand. Both are free under the GPL v3, as Luminex is, and the engine's <a href="https://github.com/changcheng967/Luminex/blob/main/NOTICE">NOTICE</a> file credits them.</p>
         <p class="note spec-origins">More ideas began in other chess engines, and most of them came by way of Stockfish or Stash. The correction history is Caissa's (Michal Witanowski, 2023), with keys from Sirius and Starzix, and reached Luminex through Stash. Koivisto (Finn Eggers) was the first with the cached sums of each king square and with stopping by node effort, and has a part in how threats order the quiet moves. The table of quiet moves by the pawn structure began in Seer. That a cutoff teaches a depth more where the eval had not foreseen it is from Stormphrax, Viridithas and Alexandria. Three rules are from Ethereal (Andrew Grant): the first quiet move that is skipped ends them all, ProbCut asks the captures search first, and a capture's history moves the limit of what it may lose. Proven mates of the hash table count at any depth, as in Glaurung (Tord Romstad). Tables of piece-squares by the men on the board were published by the Triumviratus engine. Relations between pieces are the threat inputs that Stockfish (crediting Monty, Yukari and PlentyChess) and others had first, their weights in bytes are known from Monty and PlentyChess, and relations between pawns follow Stockfish's PP_3Wide, which is from Pawnocchio (Jonathan Hallstrom).</p>
         <p class="note spec-origins">NNUE itself is Yu Nasu's, made for computer shogi, and the correction tables learn by a simplified Kalman filter (1960). One row for a whole local pattern is Michael Buro's idea, from his Othello program Logistello. The endgame tables are Ronald de Man's <a href="https://github.com/syzygy1/tb">Syzygy</a> tables, and the reader's steps from a table's entry to a position's value follow <a href="https://github.com/niklasf/python-chess">python-chess</a>, by Niklas Fiekas, and de Man's own probing code.</p>
-        <p class="note spec-origins">Made for Luminex: the network's rows for pawn shapes, the balance and passed pawns, the chance of a quiet move, how fast each table learns it and the table by its side's own pieces, what a quiet move may lose by exchange for its chance, the weights of the reductions, the root's late moves reduced by how far they fell short, the game's last moves read before a search, the clock's schedule and the time a pondering search counts, the index tables of the endgame reader and the model behind the printed scores. The engine's own list, with the authors of each search rule, is in <a href="https://github.com/changcheng967/Luminex/blob/main/docs/ENGINE.md#credits">docs/ENGINE.md</a>.</p>
+        <p class="note spec-origins">Made for Luminex: the network's rows for pawn shapes, the balance and passed pawns, the chance of a quiet move, how fast each table learns it and the table by its side's own pieces, what a quiet move may lose by exchange for its chance, the weights of the reductions, the root's late moves reduced by how far they fell short, the game's last moves read before a search, the clock's schedule, how much more time a fallen score gets and what a pondering search counts, the index tables of the endgame reader and the model behind the printed scores. The engine's own list, with the authors of each search rule, is in <a href="https://github.com/changcheng967/Luminex/blob/main/docs/ENGINE.md#credits">docs/ENGINE.md</a>.</p>
       </div>
     </section>
 
@@ -504,11 +504,27 @@
               </ul>
             </figure>
           </li>
+          <li class="card clock-step">
+            <p class="clock-n mono" aria-hidden="true">04</p>
+            <h3 class="h-m">Think longer when the score falls</h3>
+            <p>Then the limit follows what the printed score has done since the engine's own last move. On 7,549 positions from its own games, with Stockfish 19 as the judge, another doubling gained three to seven times as much after a fall as where the score stood still, and about nothing after a rise of 0.25. So a score that stands still takes three quarters of that limit, one that fell by 0.25 takes 2.35 times the limit, and none takes more than 4.5 times (<a href="https://github.com/changcheng967/Luminex/pull/275">#275</a>). That a falling score asks for more time is known from Stockfish. The shape and the numbers here come from Luminex's own games.</p>
+            <figure class="speed clock-fig" data-speed>
+              <figcaption class="clock-cap">How much of that limit a move takes, by its score against the last move's. A score of 1.00 wins half the games.</figcaption>
+              <ul class="bars">
+              <li class="bar"><span class="bar-label">0.25 higher</span><svg class="bar-track" viewBox="0 0 4.7 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="0.3" height="12"/></svg><span class="bar-value num">x0.3</span></li>
+              <li class="bar"><span class="bar-label">The same</span><svg class="bar-track" viewBox="0 0 4.7 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="0.75" height="12"/></svg><span class="bar-value num">x0.75</span></li>
+              <li class="bar"><span class="bar-label">0.10 lower</span><svg class="bar-track" viewBox="0 0 4.7 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="1.15" height="12"/></svg><span class="bar-value num">x1.15</span></li>
+              <li class="bar"><span class="bar-label">0.25 lower</span><svg class="bar-track" viewBox="0 0 4.7 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="2.35" height="12"/></svg><span class="bar-value num">x2.35</span></li>
+              <li class="bar"><span class="bar-label">0.40 lower</span><svg class="bar-track" viewBox="0 0 4.7 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="3.55" height="12"/></svg><span class="bar-value num">x3.55</span></li>
+              <li class="bar"><span class="bar-label">0.55 lower</span><svg class="bar-track" viewBox="0 0 4.7 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bar-fill" width="4.5" height="12"/></svg><span class="bar-value num">x4.5</span></li>
+              </ul>
+            </figure>
+          </li>
         </ol>
         <figure data-rise class="card clocksim" data-clocksim aria-labelledby="clocksim-title">
           <figcaption class="fig-head">
             <span class="fig-title" id="clocksim-title">Try the clock</span>
-            <span class="fig-sub">The engine's own time manager at its defaults, as search.cpp on main has it, on a game you set. In the model game each move spends its average share, the plan divided by 1.16, and the increment comes back. Move Overhead is 30 ms, and the clock shows no lag. Main subtracts a real one from the increment before it plans a move (<a href="https://github.com/changcheng967/Luminex/pull/258">#258</a>), and its reserve is at least ten of them.</span>
+            <span class="fig-sub">The engine's own time manager at its defaults, as search.cpp on main has it, on a game you set. In the model game each move spends the share the schedule was solved for, the plan divided by 1.16, and the increment comes back. Move Overhead is 30 ms, and the clock shows no lag. Main subtracts a real one from the increment before it plans a move (<a href="https://github.com/changcheng967/Luminex/pull/258">#258</a>), and its reserve is at least ten of them.</span>
           </figcaption>
           <div class="cs-cols">
             <div class="cs-controls">
@@ -517,7 +533,8 @@
               <label class="cs-field"><span class="cs-label">Increment</span><output class="cs-val mono" data-cs-out="inc">0.1 s</output><input type="range" min="0" max="14" step="1" value="3" data-cs="inc" aria-label="Increment"></label>
               <label class="cs-field"><span class="cs-label">The engine's move</span><output class="cs-val mono" data-cs-out="move">move 30</output><input type="range" min="1" max="120" step="1" value="30" data-cs="move" aria-label="The engine's move number"></label>
               <div class="cs-field cs-held" role="group" aria-label="How many iterations the best move has held"><span class="cs-label">The best move has held for</span><span class="cs-seg"><button type="button" data-held="0" aria-pressed="true">just changed</button><button type="button" data-held="1" aria-pressed="false">1</button><button type="button" data-held="2" aria-pressed="false">2</button><button type="button" data-held="3" aria-pressed="false">3</button><button type="button" data-held="4" aria-pressed="false">4</button><button type="button" data-held="5" aria-pressed="false">5</button><button type="button" data-held="6" aria-pressed="false">6+</button></span></div>
-              <label class="cs-check"><input type="checkbox" data-cs="decided" aria-label="The score is past 4 pawns either way"><span>The score is past 4 pawns either way</span></label>
+              <label class="cs-field"><span class="cs-label">The score since the last move</span><output class="cs-val mono" data-cs-out="fall">the same</output><input type="range" min="-30" max="60" step="5" value="0" data-cs="fall" aria-label="How far the printed score has fallen since the engine's last move"></label>
+              <label class="cs-check"><input type="checkbox" data-cs="decided" aria-label="The game is decided"><span>The game is decided</span></label>
             </div>
             <div class="cs-read">
               <dl class="cs-nums">
@@ -526,21 +543,21 @@
                 <div><dt>No iteration after</dt><dd class="num" data-cs-out="stop"></dd></div>
                 <div><dt>Never past</dt><dd class="num" data-cs-out="hard"></dd></div>
               </dl>
-              <svg class="cs-bar" data-cs-bar viewBox="0 0 600 96" aria-hidden="true" focusable="false"></svg>
+              <svg class="cs-bar" data-cs-bar aria-hidden="true" focusable="false"></svg>
               <p class="cs-rule" data-cs-out="rule"></p>
+              <svg class="cs-curve" data-cs-curve aria-hidden="true" focusable="false"></svg>
             </div>
           </div>
-          <svg class="cs-curve" data-cs-curve viewBox="0 0 600 170" aria-hidden="true" focusable="false"></svg>
           <p class="cs-note" data-cs-note aria-live="polite"></p>
-          <p class="cs-more">Three more rules move the stop during a real search: three quarters of it when the best move took more than 80% of the last iteration's nodes, and half as much again, up to the hard limit, when the score dropped by more than 30 centipawns or the last depth had to widen its window three times. An iteration that could not finish before the hard limit is not started, and a single legal reply is played at once. With moves to go, a third formula spreads the clock to the end of the block. This simulator shows the two controls without one.</p>
+          <p class="cs-more">Two more rules move the stop during a real search: three quarters of it when the best move took more than 80% of the last iteration's nodes, and half as much again when the last depth had to widen its window three times. The hard limit is six times the plan, or half of the clock above the reserve where that is less. An iteration that could not finish before it is not started, and a single legal reply is played at once. A game counts as decided past 4 pawns on the network's own scale, which prints as less than 2.00. With moves to go, a third formula spreads the clock to the end of the block. This simulator shows the two controls without one.</p>
         </figure>
         <dl class="totals clock-results">
           <div><dt>The schedule, at 10+0.1</dt><dd class="num is-lit"><span data-odo>+72.22</span></dd></div>
           <div><dt>The stop rule, at 10+0.1</dt><dd class="num"><span data-odo>+8.32</span></dd></div>
           <div><dt>Both, at 60+0.6</dt><dd class="num"><span data-odo>+37.46</span></dd></div>
-          <div><dt>Both, at 144+1.12</dt><dd class="num"><span data-odo>+28.75</span></dd></div>
+          <div><dt>After a fall, at 10+0.1</dt><dd class="num"><span data-odo>+9.95</span></dd></div>
         </dl>
-        <p class="note clock-note">Elo against the time manager it replaced, in self-play SPRTs with 95% intervals: +72.22 +- 16.84 (<a href="https://bench.luminexchess.com/test/51/">test 51</a>), +8.32 +- 5.29 (<a href="https://bench.luminexchess.com/test/52/">test 52</a>), +37.46 +- 11.00 (<a href="https://bench.luminexchess.com/test/55/">test 55</a>) and +28.75 +- 9.28 (<a href="https://bench.luminexchess.com/test/58/">test 58</a>). The smaller reserve added +4.20 +- 2.99 (<a href="https://bench.luminexchess.com/test/1315/">test 1315</a>) and +5.58 +- 3.66 at 40+0.4 (<a href="https://bench.luminexchess.com/test/1365/">test 1365</a>). Clocks without an increment and clocks with moves to go get the same treatment in closed form: the time above a reserve, divided by the expected number of moves left, each weighted by its value of time, for +5.60 +- 4.17 at 10+0 (<a href="https://bench.luminexchess.com/test/56/">test 56</a>) and +11.01 +- 6.21 at 40 moves in 10 seconds (<a href="https://bench.luminexchess.com/test/57/">test 57</a>). A third schedule, built from the raw measurements, put still more time early. It scored -4.74 +- 5.02 and was dropped (<a href="https://bench.luminexchess.com/test/53/">test 53</a>). The method and its numbers are in pull requests <a href="https://github.com/changcheng967/Luminex/pull/44">#44</a>, <a href="https://github.com/changcheng967/Luminex/pull/45">#45</a> and <a href="https://github.com/changcheng967/Luminex/pull/47">#47</a>.</p>
+        <p class="note clock-note">Elo against the time manager each replaced, in self-play SPRTs with 95% intervals: +72.22 +- 16.84 (<a href="https://bench.luminexchess.com/test/51/">test 51</a>), +8.32 +- 5.29 (<a href="https://bench.luminexchess.com/test/52/">test 52</a>), +37.46 +- 11.00 (<a href="https://bench.luminexchess.com/test/55/">test 55</a>) and +9.95 +- 5.15 (<a href="https://bench.luminexchess.com/test/1378/">test 1378</a>). The schedule and the stop rule together also gave +28.75 +- 9.28 at 144+1.12 (<a href="https://bench.luminexchess.com/test/58/">test 58</a>), and more time after a fall +8.46 +- 4.65 at 40+0.4 (<a href="https://bench.luminexchess.com/test/1379/">test 1379</a>). The smaller reserve added +4.20 +- 2.99 (<a href="https://bench.luminexchess.com/test/1315/">test 1315</a>) and +5.58 +- 3.66 at 40+0.4 (<a href="https://bench.luminexchess.com/test/1365/">test 1365</a>). Clocks without an increment and clocks with moves to go get the same treatment in closed form: the time above a reserve, divided by the expected number of moves left, each weighted by its value of time, for +5.60 +- 4.17 at 10+0 (<a href="https://bench.luminexchess.com/test/56/">test 56</a>) and +11.01 +- 6.21 at 40 moves in 10 seconds (<a href="https://bench.luminexchess.com/test/57/">test 57</a>). A third schedule, built from the raw measurements, put still more time early. It scored -4.74 +- 5.02 and was dropped (<a href="https://bench.luminexchess.com/test/53/">test 53</a>). The method and its numbers are in pull requests <a href="https://github.com/changcheng967/Luminex/pull/44">#44</a>, <a href="https://github.com/changcheng967/Luminex/pull/45">#45</a> and <a href="https://github.com/changcheng967/Luminex/pull/47">#47</a>.</p>
       </div>
       <div class="dissolve" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </section>

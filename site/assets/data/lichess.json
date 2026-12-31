@@ -2,17 +2,17 @@
  "note": "Luminex's Lichess account as the home page's card shows it before it reads Lichess live (assets/js/lichess.js). Written by tools/lichess.py. Run tools/stamp.py site afterwards.",
  "href": "https://lichess.org/@/luminexbot",
  "name": "luminexbot",
- "read": "2026-12-30T15:29:45Z",
- "readText": "30 December 2026, 15:29 UTC",
+ "read": "2026-12-31T00:53:42Z",
+ "readText": "31 December 2026, 00:53 UTC",
  "created": "2026-04-25",
  "perfs": [
   {
    "key": "bullet",
    "name": "Bullet",
-   "rating": 3029,
+   "rating": 3030,
    "rd": 45,
-   "prog": 1,
-   "games": 503,
+   "prog": 3,
+   "games": 504,
    "prov": false,
    "history": [
     [
@@ -177,7 +177,7 @@
     ],
     [
      "2026-12-30",
-     3029
+     3030
     ]
    ],
    "href": "https://lichess.org/@/luminexbot/perf/bullet"
@@ -187,8 +187,8 @@
    "name": "Blitz",
    "rating": 2985,
    "rd": 45,
-   "prog": 15,
-   "games": 1934,
+   "prog": 14,
+   "games": 1939,
    "prov": false,
    "history": [
     [
@@ -568,12 +568,12 @@
   }
  ],
  "count": {
-  "all": 2877,
-  "win": 611,
-  "draw": 2168,
+  "all": 2888,
+  "win": 612,
+  "draw": 2178,
   "loss": 98
  },
- "since": 1798641831860,
+ "since": 1798673373699,
  "fields": [
   "id",
   "created",
@@ -591,29 +591,29 @@
   "opening"
  ],
  "last": {
-  "id": "4ZeL5k6F",
-  "fen": "8/8/2K5/8/6n1/8/8/k7 w - - 0 1",
-  "lm": "a2a1",
+  "id": "74MEdl16",
+  "fen": "2B5/1p6/p1p5/P1Pp4/3Pk3/8/4K3/8 b - - 2 1",
+  "lm": "d7c8",
   "status": "draw",
   "winner": "",
-  "speed": "rapid",
-  "clock": "10+0",
+  "speed": "blitz",
+  "clock": "3+2",
   "rated": true,
   "side": "w",
   "white": {
    "name": "luminexbot",
    "title": "BOT",
-   "rating": 2975,
+   "rating": 2985,
    "diff": 0
   },
   "black": {
-   "name": "ashasevidence",
+   "name": "Firebrand1-0",
    "title": "BOT",
-   "rating": 2980,
+   "rating": 2993,
    "diff": 1
   },
-  "end": 1798642790,
-  "opening": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation"
+  "end": 1798674170,
+  "opening": "Ruy Lopez: Berlin Defense, Rio Gambit Accepted"
  },
  "games": [
   ["C8KoRoYh",1783435715,"b","1+0","b","L",1,"maia9","BOT",1786,3000,-700,"mate","Indian Defense"],
@@ -3492,6 +3492,17 @@
   ["Ue2H6v5V",1798628971,"z","3+2","b","D",1,"Axoforce","BOT",2981,2979,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
   ["JtdJKqOI",1798629897,"z","3+2","w","D",1,"Grandmasters_1","BOT",2986,2979,0,"draw","Queen's Gambit Declined: Exchange Variation"],
   ["mJmQumz9",1798630556,"z","3+2","w","W",1,"Grandmasters_1","BOT",2986,2979,6,"outoftime","Queen's Gambit Declined: Exchange Variation"],
-  ["4ZeL5k6F",1798641831,"r","10+0","w","D",1,"ashasevidence","BOT",2980,2975,0,"draw","Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation"]
+  ["4ZeL5k6F",1798641831,"r","10+0","w","D",1,"ashasevidence","BOT",2980,2975,0,"draw","Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation"],
+  ["ld6PCkgg",1798646405,"b","1+1","b","D",0,"StockDory","BOT",3029,3029,null,"draw","Queen's Pawn Game: Symmetrical Variation"],
+  ["Mlkcqcbf",1798647803,"b","1+1","w","D",0,"StockDory","BOT",3029,3029,null,"draw","Queen's Gambit Declined: Three Knights Variation"],
+  ["pC4tEuxM",1798648111,"z","3+2","b","D",1,"OwenBot","BOT",2990,2985,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["SSIvs6XG",1798649478,"z","3+2","w","D",1,"OwenBot","BOT",2990,2985,0,"draw","Sicilian Defense: Nyezhmetdinov-Rossolimo Attack"],
+  ["BPBEUmGx",1798650552,"z","3+2","b","D",1,"OwenBot","BOT",2990,2985,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["1aaeT0KV",1798652572,"z","3+2","b","D",1,"OwenBot","BOT",2986,2985,null,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["ltFouSxs",1798653393,"b","1+0","b","D",1,"Aloktrix","BOT",3067,3029,1,"draw","Indian Defense: Accelerated London System"],
+  ["fuMRbrzs",1798656201,"z","5+2","w","D",0,"ivo2030","BOT",3000,2985,null,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["PYIjGSO7",1798671167,"r","10+0","b","W",0,"ivo2030","BOT",3000,2975,null,"mate","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"],
+  ["WBQF2FyZ",1798672644,"z","3+2","w","D",1,"Firebrand1-0","BOT",2993,2985,0,"draw","Queen's Gambit Declined: Ragozin Defense"],
+  ["74MEdl16",1798673373,"z","3+2","w","D",1,"Firebrand1-0","BOT",2993,2985,0,"draw","Ruy Lopez: Berlin Defense, Rio Gambit Accepted"]
  ]
 }

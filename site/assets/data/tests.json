@@ -1,6 +1,6 @@
 {
  "note": "The SPRT record shown on luminexchess.com. Edit this file, then run: python -I tools/stamp.py site",
- "asOf": "30 December 2026",
+ "asOf": "31 December 2026",
  "leftOff": [
   59,
   348,
@@ -13,6 +13,66 @@
   "max": 120
  },
  "tests": [
+  {
+   "test": 1379,
+   "title": "Think longer when the score fell since the last move, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/275",
+   "ref": "#275",
+   "games": 4478,
+   "elo": 8.46,
+   "ci": 4.65,
+   "text": "+8.46 +- 4.65",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1378,
+   "title": "Think longer when the score fell since the last move",
+   "href": "https://github.com/changcheng967/Luminex/pull/275",
+   "ref": "#275",
+   "games": 3878,
+   "elo": 9.95,
+   "ci": 5.15,
+   "text": "+9.95 +- 5.15",
+   "status": "pass",
+   "label": "Passed"
+  },
+  {
+   "test": 1376,
+   "title": "Think longer when the score fell since the last move, the first form, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/275",
+   "ref": "#275",
+   "games": 302,
+   "elo": 1.15,
+   "ci": 17.18,
+   "text": "+1.15 +- 17.18",
+   "status": "stop",
+   "label": "Stopped, unresolved. Test 1379 took its place"
+  },
+  {
+   "test": 1373,
+   "title": "Think longer when the score fell since the last move, the first form",
+   "href": "https://github.com/changcheng967/Luminex/pull/275",
+   "ref": "#275",
+   "games": 4190,
+   "elo": 9.46,
+   "ci": 4.99,
+   "text": "+9.46 +- 4.99",
+   "status": "pass",
+   "label": "Passed, and tested again as test 1378 with four false falls repaired"
+  },
+  {
+   "test": 1367,
+   "title": "One score that orders the quiet moves and says which to skip, and a new rule for decided games, in place of two borrowed rules",
+   "href": "https://bench.luminexchess.com/test/1367/",
+   "ref": "search",
+   "games": 18880,
+   "elo": -0.7,
+   "ci": 2.41,
+   "text": "-0.70 +- 2.41",
+   "status": "stop",
+   "label": "Stopped, unresolved"
+  },
   {
    "test": 1365,
    "title": "Keep half a second of the clock in place of ten increments, at 40+0.4",

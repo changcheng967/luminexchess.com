@@ -110,21 +110,26 @@ def main():
         kinds[r["k"]] = kinds.get(r["k"], 0) + r["n"]
     print("wrote %s: %d runs, %s games (%s)" % (os.path.relpath(path), len(runs), format(total, ","),
                                                 ", ".join("%s %s" % (k, format(v, ",")) for k, v in sorted(kinds.items()))))
-    # the same count wherever the pages give it: the home page's ride (its last scale and step) and the
-    # totals on the home and tests pages, so the wall and every number about it come from one moment
-
-    N = format(total, ",")
-    for rel, pats in (("index.html", [(r"(data-wall-games>)[\d,]+(<)", 2), (r'(<dt>OpenBench games</dt><dd class="num[^"]*"><span data-odo>)[^<]+(</span>)', 1)]),
-                      ("tests/index.html", [(r'(<dt>OpenBench games</dt><dd class="num[^"]*"><span data-odo>)[^<]+(</span>)', 1)])):
+    # the same count wherever the pages give it: the home page's ride (its last scale and step), the totals
+    # on the home and tests pages and the parts of the total in the sentence under them, so the wall and every
+    # number about it come from one moment
+    parts = {}
+    for r in runs:
+        k = "x" if r["s"] == "x" else r["k"]        # a deleted run is no longer on the bench's list, whatever it was
+        parts[k] = parts.get(k, 0) + r["n"]
+    total_at = r'(<dt>OpenBench games</dt><dd class="num[^"]*"><span data-odo>)[^<]+(</span>)'
+    said = [("The SPRTs played ", "s"), ("the tuning runs ", "t"), ("the matches ", "m"), ("the gauntlets ", "g"), ("the training-data runs ", "d"), ("Another ", "x")]
+    for rel, pats in (("index.html", [(r"(data-wall-games>)[\d,]+(<)", 2, total), (total_at, 1, total)]),
+                      ("tests/index.html", [(total_at, 1, total)] + [(r'(<p class="statline">[^<]*?%s)[\d,]*\d()' % words, 1, parts.get(k, 0)) for words, k in said])):
         p = os.path.join(ROOT, rel)
         text = open(p, encoding="utf-8").read()
-        for pat, want in pats:
-            text, n = re.subn(pat, lambda m: m.group(1) + N + m.group(2), text)
+        for pat, want, games in pats:
+            text, n = re.subn(pat, lambda m: m.group(1) + format(games, ",") + m.group(2), text)
             if n != want:
-                sys.exit("%s: expected %d place(s) for %s, found %d" % (rel, want, pat[:40], n))
+                sys.exit("%s: expected %d place(s) for %s, found %d" % (rel, want, pat[:60], n))
         with open(p, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-    print("the pages now give %s games" % N)
+    print("the pages now give %s games" % format(total, ","))
 
 
 if __name__ == "__main__":

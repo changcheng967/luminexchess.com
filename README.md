@@ -186,8 +186,9 @@ a range "2 to 4" and a negative number "-1.4".
   local Chrome for the card).
 - `tools/wall.py` writes `site/assets/data/wall.json`: every run on the bench with its wins,
   draws and losses, read-only from the bench server's database through `ssh oracle`, for the
-  wall of games (the home page's ride and the tests page). Run it with `bench_update.py --write`
-  so the wall's cells and the count of games beside it come from the same moment.
+  wall of games (the home page's ride and the tests page). Run it after `bench_update.py --write`:
+  it puts its own count of games, and the parts of that count in the sentence under the totals,
+  into the pages, so that all of them come from the moment of the wall's cells and add up.
 - `tools/lichess.py` takes the copy of the bot account luminexbot that the home page's Lichess
   card carries, `site/assets/data/lichess.json`: its ratings with their histories (worked out from
   the games, since Lichess's own rating history has been empty for the account since 18 December
@@ -352,8 +353,9 @@ The section on quiet moves works with the constants of `src/params.h` (`LESSON_R
 follows it, `QUIET_LOSS` and its bars, `NODE_START`), copied into `odds.js`. When a tune moves
 them on main, copy them again, and read `teach_by_search` and the use of `QUIET_LOSS` in
 `src/search.cpp` for a change of the rules. The clock's simulator (`clock.js`) is that file's
-`set_time_budget` once more, so a change of the schedule goes into `budget` and `reserve` there
-and into the clock section's text. Compare it with a second transcription on a few thousand clocks.
+`set_time_budget`, `time_after_fall` and stop rule once more, so a change of the clock goes into
+`budget`, `reserve`, `afterFall` and `soft` there and into the clock section's steps and text.
+Compare it with a second transcription on a few thousand clocks.
 
 ### CCRL 40/15
 
