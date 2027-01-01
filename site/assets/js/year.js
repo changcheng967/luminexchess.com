@@ -348,9 +348,9 @@
       else if (s[1] === "r") read(dateOf(l.day) + ", a release", "Version", s[2].slice(1), "a king", "On GitHub", "https://github.com/changcheng967/Luminex/releases/tag/" + s[2]);
       else read(dateOf(l.day) + (s[6] ? ", a network" : ", a test that passed"), s[5], signed(s[3]), "+- " + s[4].toFixed(2) + " Elo, a " + l.piece, "Test " + s[2], "https://bench.luminexchess.com/test/" + s[2] + "/");
     }
-    function readMonth(m, day) {                         // the month's own heading, and the newest rating of that day
+    function readMonth(m, day) {                         // the month's own heading, and the newest rating of that day: from the start on the month's first, which the heading may be about
       var r = null;
-      rated.forEach(function (x) { if (x[0] <= day) r = x; });
+      rated.forEach(function (x) { if (x[0] <= day || monthOf(x[0]) === m && (!r || monthOf(r[0]) < m)) r = x; });
       read(MONTHS[m], $('[data-month="' + (m + 1) + '"] h3 span').textContent, r ? (r[2] ? "" : "about ") + r[1] : "not rated yet",
            r ? (r[2] ? "+- " + r[2] + ", " : "") + "rated on " + dateOf(r[0]) : "");
     }
