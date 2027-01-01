@@ -38,6 +38,10 @@
   var choice = stored();
   root.setAttribute("data-theme", choice || "night");
 
+  // in January 2027 the home page greets with the old year's fireworks (home.css), and in February that is gone by itself
+  var today = new Date();
+  if (today.getFullYear() === 2027 && today.getMonth() === 0) root.setAttribute("data-season", "new-year");
+
   // the visitor's own system, named before the first paint so the download card for it is marked from the
   // start (site.js does the same test later for scripts that need it, as Lux.os)
   (function () {

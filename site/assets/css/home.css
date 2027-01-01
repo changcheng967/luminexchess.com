@@ -23,6 +23,9 @@
   24% { opacity: 0.18; filter: none; }
   100% { opacity: 1; filter: drop-shadow(0 0 0.3em rgba(var(--lumen-rgb), var(--lit-glow))); }
 }
+/* in January the new year stands in the release's place (theme.js names the season before the first paint) */
+.hero-year, [data-season="new-year"] .hero-year + .hero-pill { display: none; }
+[data-season="new-year"] .hero-year { display: inline-flex; }
 .hero-lede { max-width: 48ch; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .proof { display: flex; flex-wrap: wrap; gap: 20px 48px; width: 100%; margin-top: 4px; padding-top: 24px; border-top: 1px solid var(--line); }

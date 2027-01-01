@@ -17,6 +17,7 @@ is on screen (the card carries a copy of everything it shows, taken at the last 
 | `/tests/` | `site/tests/index.html` | The record of every SPRT, and what is not in it |
 | `/engine/` | `site/engine/index.html` | A search growing in light behind the title, real searches replayed live, the six parts (each a moving glyph), the search explained step by step, the chance of a quiet move to teach by hand, speed, the clock with a simulator of the engine's own time manager, the network with its inputs, its relations and the rows of its own design lit on a board whose pawns can be moved, one of its numbers added up in one byte, its generations, and training, its runs drawn as a lineage |
 | `/download/` | `site/download/index.html` | Every build of the release, the development build with a link to each of its files, how to run and build it, questions |
+| `/2026/` | `site/2026/index.html` | The engine's first year: every release and every passed test as a firework over the year's commits, the days, the climb on CCRL's list, and a thank you in 64 bits |
 | any missing page | `site/404.html` | A lone knight |
 
 Addresses from the time the site was one page still work: `/#strength`, `/#testing`,
@@ -25,8 +26,8 @@ Addresses from the time the site was one page still work: `/#strength`, `/#testi
 
 ## How it is put together
 
-- `site/assets/css/site.css` is shared by every page, and `home.css` and `pages.css` add the
-  home page and the other pages. The colours are the logo's: deep navy, cool ink, and one
+- `site/assets/css/site.css` is shared by every page, `home.css` and `pages.css` add the
+  home page and the other pages, and `year.css` the year 2026. The colours are the logo's: deep navy, cool ink, and one
   light, cyan running into violet, that means Luminex or a win. Amber is the opponent. By
   day the same site is printed on cool paper and the light becomes a deep teal ink.
 - `site/assets/js/theme.js` runs in `<head>`: it marks the document `js` and, unless the
@@ -49,7 +50,7 @@ Addresses from the time the site was one page still work: `/#strength`, `/#testi
   (a recorded session replayed at the engine's pace). `home.js` (the ride's sections: the ladder
   drawn from the gauntlet's rows, the four steps running the strip's newest tests, the chronicle),
   `viewer.js` (with the games page's field of every game), `tests.js` (with the river of every
-  test), `engine.js` and `notfound.js` belong to one page each. `lichess.js` is the home
+  test), `engine.js`, `year.js` and `notfound.js` belong to one page each. `lichess.js` is the home
   page's Lichess card: while it is on screen it reads the bot account from Lichess's public
   API (ratings, the games since the copy, and the game in progress, streamed move by move)
   over the copy the page carries, one request at a time, and reads nothing when the card is
@@ -378,8 +379,9 @@ gauntlet of ours that rated the same release fitted to this list's scale (for v6
 8, 3544 +- 11), which the card names beside the list's figure. Since the list of 29 December 2026
 v6.7.0 stands on the main list too, which ranks every engine by its best version, so the card
 names its place there and links that list. Before, it linked the complete list of all versions.
-It is the one place the site quotes CCRL's own rating of a release (the gauntlets are fitted to
-CCRL's ratings of their opponents).
+Besides the page of the year 2026, which keeps the list of 1 January 2027, it is the one place the
+site quotes CCRL's own rating of a release (the gauntlets are fitted to CCRL's ratings of their
+opponents).
 
 ### CCI
 
@@ -404,6 +406,19 @@ bots, and the card says they do not compare with CCRL's. The card watches and ne
 Nothing on the site plays against the engine. Lichess answers a HeadlessChrome agent's game
 list with 404, so automated page checks answer lichess.org from the copy, and a live game is
 checked with an ordinary agent.
+
+### The year 2026
+
+`/2026/` looks back on a year that is over, so nothing on it is updated. Its data,
+`site/assets/data/2026.json`, was written once on 1 January 2027: every release (GitHub's
+list), every SPRT that ended in 2026 with the day of its last result (the bench's database) and
+the figures of the record, the commits on the engine's main by the author's own day, and the
+ratings of the home page's chart with the first one of April 2026 before them (v4.5.0's README).
+The page keeps CCRL's list of 1 January 2027 as it was. Across the sky `year.js` gives each month
+the room that its shots need (`ROOM`), and the show its seconds (`SECONDS`). The link preview,
+`og-2026.png`, is a picture of the page itself a moment after midnight. In January 2027 the home
+page greets with the year in the release's place: `theme.js` names the season by the visitor's
+date, so in February the release is back without an update.
 
 ### Where things are
 
