@@ -1,4 +1,4 @@
-/* luminexchess.com: the network's inputs, lit by the pieces, and the relations between them (the engine page).
+/* luminexchess.com: the network's inputs, lit by the pieces, and the attacks between them (the engine page).
 
    White's half of the first layer, indexed as the engine indexes it (nnue.cpp,
    halfka_idx): the board is mirrored so White's king stands on the e to h files,
@@ -6,8 +6,9 @@
    piece lights one input: its plane (own or the opponent's pawn, knight, bishop,
    rook, queen, king) times 64, plus its square. Stepping through a real game shows
    how few inputs a move changes, and that a king move into another block changes
-   them all. V8's rows of its own design (rows.js) stand below, and with "Move the
-   pawns" on, a pawn can be picked up and put on another square, or taken off. */
+   them all. The network's rows of its own design (rows.js) stand below, those for
+   touching pawns on the board too, and with "Move the pawns" on, a pawn can be
+   picked up and put on another square, or taken off. */
 (function () {
   "use strict";
 
@@ -35,7 +36,7 @@
   var game = null, ply = -1, states = [], now = null, edited = false, timer = 0, playing = false;
   var relOn = true, statsEl = fig.querySelector("[data-in-stats]");
   var own = { el: fig.querySelector("[data-own]"), shapes: fig.querySelector("[data-own-shapes]"),
-              balance: fig.querySelector("[data-own-balance]"), passed: fig.querySelector("[data-own-passed]"),
+              touch: fig.querySelector("[data-own-touch]"), balance: fig.querySelector("[data-own-balance]"), passed: fig.querySelector("[data-own-passed]"),
               read: fig.querySelector("[data-own-read]"), edit: fig.querySelector('[data-in="edit"]'), cards: [], pinned: -1,
               rows: null, cursor: 52, held: -1, drag: null };           // cursor: e2, the keyboard's first square
   var tailEls = Lux.$$("[data-tails] li", fig);
@@ -57,21 +58,20 @@
     }
     return { bucket: bucket, flip: flip, ksq: ksq, list: list, set: list.reduce(function (o, f) { o[f.idx] = f; return o; }, {}) };
   }
-  // the relations in White's half (docs/NNUE.md, V8-GEN1024W, groups 2 and 3): a piece attacking a
-  // piece of either colour, rays stopping at the first piece. Never a king as the one attacked, never
-  // White's own king as the attacker. A pawn on a pawn is a pawn pair, and a mutual attack is one input
-  function relations(pos) {
+  // the attacks in White's half (docs/NNUE.md, V9-GEN1024Y, group 2): a piece attacking a piece of either
+  // colour, rays stopping at the first piece. Never a king as the one attacked, never White's own king as
+  // the attacker, never a pawn on a pawn, which the tiles of rows.js have. A mutual attack is one input
+  function attacks(pos) {
     var seen = {}, list = [];
     for (var s = 0; s < 64; s++) {
       var p = pos[s];
       if (!p || p === "wK") continue;
       CH.attacks(pos, s).forEach(function (t) {
         var q = pos[t];
-        if (!q || q.charAt(1) === "K") return;
-        var pair = p.charAt(1) === "P" && q.charAt(1) === "P";
-        var key = (pair ? "p" : "a") + Math.min(s, t) + "-" + Math.max(s, t);
+        if (!q || q.charAt(1) === "K" || (p.charAt(1) === "P" && q.charAt(1) === "P")) return;
+        var key = "a" + Math.min(s, t) + "-" + Math.max(s, t);
         if (seen[key]) { seen[key].mutual = true; if (p.charAt(0) === "w") seen[key].by = "w"; return; }
-        seen[key] = { a: s, b: t, key: key, pair: pair, by: p.charAt(0), mutual: false };
+        seen[key] = { a: s, b: t, key: key, by: p.charAt(0), mutual: false };
         list.push(seen[key]);
       });
     }
@@ -84,7 +84,7 @@
   }
   function stateOf(fen) {
     var pos = CH.parseFen(fen);
-    return { fen: fen, pos: pos, f: features(pos), rels: relations(pos), tail: tailOf(pos), rows: own.rows ? own.rows.of(pos) : null };
+    return { fen: fen, pos: pos, f: features(pos), rels: attacks(pos), tiles: Lux.rows ? Lux.rows.tiles(pos) : [], tail: tailOf(pos), rows: own.rows ? own.rows.of(pos) : null };
   }
   function placement(pos) {
     var out = [];
@@ -209,31 +209,33 @@
     var c = changed(prev, cur);
     return moveLabel(k) + ": " + (c.on + c.off) + " piece-squares change (" + c.on + " on, " + c.off + " off). The first layer adds " + c.on + (c.on === 1 ? " row" : " rows") + " of weights and subtracts " + c.off + ".";
   }
-  // what a step did to the relations
+  // what a step did to the attacks
   function relNote(prev, cur) {
-    if (!prev) return " " + cur.rels.length + " relations are lit on the board.";
+    if (!prev) return " " + cur.rels.length + " attacks are lit on the board.";
     var was = {}, is = {};
     prev.rels.forEach(function (r) { was[r.key] = true; });
     cur.rels.forEach(function (r) { is[r.key] = true; });
     var plus = cur.rels.filter(function (r) { return !was[r.key]; }).length, minus = prev.rels.filter(function (r) { return !is[r.key]; }).length;
-    return " Relations: " + cur.rels.length + " lit, " + plus + " new and " + minus + " gone.";
+    return " Attacks: " + cur.rels.length + " lit, " + plus + " new and " + minus + " gone.";
   }
-  // which of V8's own rows changed. A row is the same wherever it stands, so what counts is whether it was lit before
+  // which of the network's own rows changed. A row is the same wherever it stands, so what counts is whether it was lit before
   function ownDiff(prev, cur) {
     if (!prev || !prev.rows || !cur.rows) return null;
     var a = prev.rows, b = cur.rows;
     function fresh(now, was) { return now.filter(function (r) { return was.indexOf(r) < 0; }).length; }
     var sa = a.shapes.map(function (s) { return s.row; }), sb = b.shapes.map(function (s) { return s.row; });
     var pa = a.passed.map(function (p) { return p.row; }), pb = b.passed.map(function (p) { return p.row; });
-    return { shapes: fresh(sb, sa), balance: a.balance.row !== b.balance.row, passed: fresh(pb, pa) + fresh(pa, pb) };
+    var ta = prev.tiles.map(function (t) { return t.row; }), tb = cur.tiles.map(function (t) { return t.row; });
+    return { touch: fresh(tb, ta) + fresh(ta, tb), shapes: fresh(sb, sa), balance: a.balance.row !== b.balance.row, passed: fresh(pb, pa) + fresh(pa, pb) };
   }
   function ownNote(prev, cur) {
     var d = ownDiff(prev, cur), parts = [];
     if (!d) return "";
+    if (d.touch) parts.push(plural(d.touch, "row") + " of touching pawns");
     if (d.shapes) parts.push(d.shapes + " of the 6 pawn shapes");
     if (d.balance) parts.push("the balance");
     if (d.passed) parts.push(plural(d.passed, "row") + " of passed pawns");
-    return parts.length ? " Of its own rows " + listed(parts) + (parts.length > 1 || d.shapes > 1 || d.passed > 1 ? " change." : " changes.") : " Its own rows stay as they are.";
+    return parts.length ? " Of its own rows " + listed(parts) + (parts.length > 1 || d.touch > 1 || d.shapes > 1 || d.passed > 1 ? " change." : " changes.") : " Its own rows stay as they are.";
   }
   function readout() {
     if (edited) return own.said;
@@ -243,19 +245,20 @@
   /* ---------- the board, the tail and the own rows ---------- */
   function top8(q) { return (q & 7) + 8 * (7 - (q >> 3)); }
   function showBoard() {
-    var items = relOn ? now.rels.map(function (r) {
-      return { a: r.a, b: r.b, key: r.key, cls: "rel " + (r.pair ? "rel-pp" : r.by === "w" ? "rel-w" : "rel-b") + (r.mutual ? " rel-mut" : "") };
-    }) : [];
+    var items = relOn ? now.tiles.map(function (t) {
+      return { a: t.low, b: t.high, kind: "tile", key: "t" + t.row, cls: "rel-tile" };
+    }).concat(now.rels.map(function (r) {
+      return { a: r.a, b: r.b, key: r.key, cls: "rel " + (r.by === "w" ? "rel-w" : "rel-b") + (r.mutual ? " rel-mut" : "") };
+    })) : [];
     if (now.rows) now.rows.passed.forEach(function (p) {
       items.push({ a: top8(p.sq), b: top8(p.last), kind: "arrow", w: 0.12, key: "x" + p.sq, cls: "rel-pass " + (p.white ? "is-w" : "is-b") });
     });
     board.light(items);
   }
   function showStats() {
-    var pairs = now.rels.filter(function (r) { return r.pair; }).length;
     tailEls.forEach(function (li, i) { li.classList.toggle("is-on", i === now.tail.b); });
-    if (statsEl) statsEl.textContent = N(now.f.list.length) + " of 24,576 piece-squares, " + N(now.rels.length) + " of 55,960 relations (" +
-      plural(now.rels.length - pairs, "attack") + ", " + plural(pairs, "pawn pair") + "), " +
+    if (statsEl) statsEl.textContent = N(now.f.list.length) + " of 24,576 piece-squares, " + N(now.rels.length) + " of 54,472 attacks, " +
+      (now.tiles.length || "none") + " of 1,575 rows for touching pawns, " +
       (now.rows ? "6 of 39,117 pawn shapes, 1 of 16,279 balances, " + (now.rows.passed.length || "none") + " of 10,368 passed pawns, " : "") +
       "tail " + (now.tail.b + 1) + " of 8 for " + now.tail.men + " men";
   }
@@ -313,6 +316,12 @@
   }
   // the cards in the board's order, a to c first, whichever way White's view runs
   function cardShape(i) { return now.rows.shapes.slice().sort(function (a, b) { return a.files[0] - b.files[0]; })[i]; }
+  function touchText() {
+    if (!now.tiles.length) return "No pawn protects or attacks another, so none of these rows is lit.";
+    return "Pawns touch in " + plural(now.tiles.length, "place") + ": the two by two square" + (now.tiles.length > 1 ? "s " : " ") + listed(now.tiles.map(function (t) {
+      return CH.squareName(t.low) + " to " + CH.squareName(t.high) + " (row " + N(t.row) + ")";
+    })) + ".";
+  }
   function restart(el, on) { el.classList.remove("is-new"); if (on && motion) { void el.offsetWidth; el.classList.add("is-new"); } }
   function sidePieces(side) {
     var c = now.rows.balance.count, words = ["no", "a", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
@@ -361,6 +370,7 @@
       c.li.className = "shape" + (s.known ? " is-known" : "");
       restart(c.li, !!was && was.indexOf(s.row) < 0);
     });
+    if (own.touch) { own.touch.textContent = touchText(); restart(own.touch, !!d && !!d.touch); }
     if (own.balance) { own.balance.textContent = balanceText(); restart(own.balance, !!d && d.balance); }
     if (own.passed) { own.passed.textContent = passedText(); restart(own.passed, !!d && !!d.passed); }
     if (own.pinned >= 0) choose(own.pinned);
@@ -381,6 +391,7 @@
     showBoard();
     showStats();
     showOwn(prev);
+    fig.dispatchEvent(new CustomEvent("lux:board", { detail: { state: now, label: posEl ? posEl.textContent : "" } }));   // for sum.js
     requestAnimationFrame(draw);
   }
   function go(k, animate) {

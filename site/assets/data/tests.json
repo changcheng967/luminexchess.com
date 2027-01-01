@@ -1,6 +1,6 @@
 {
  "note": "The SPRT record shown on luminexchess.com. Edit this file, then run: python -I tools/stamp.py site",
- "asOf": "31 December 2026",
+ "asOf": "1 January 2027",
  "leftOff": [
   59,
   348,
@@ -13,6 +13,126 @@
   "max": 120
  },
  "tests": [
+  {
+   "test": 1442,
+   "title": "Eight settings of the search that games of long searches had chosen",
+   "href": "https://bench.luminexchess.com/test/1442/",
+   "ref": "search",
+   "games": 36712,
+   "elo": 0.27,
+   "ci": 1.74,
+   "text": "+0.27 +- 1.74",
+   "status": "fail",
+   "label": "Failed"
+  },
+  {
+   "test": 1440,
+   "title": "Futility for all quiet moves of a node at once, and four small rules from other engines out",
+   "href": "https://bench.luminexchess.com/test/1440/",
+   "ref": "search",
+   "games": 34648,
+   "elo": -2.25,
+   "ci": 1.78,
+   "text": "-2.25 +- 1.78",
+   "status": "fail",
+   "label": "Failed the no-regression bounds (-5 to 0)"
+  },
+  {
+   "test": 1430,
+   "title": "Two of test 1419's three removals, the table by the pawn structure kept",
+   "href": "https://bench.luminexchess.com/test/1430/",
+   "ref": "search",
+   "games": 3200,
+   "elo": -9.12,
+   "ci": 5.88,
+   "text": "-9.12 +- 5.88",
+   "status": "stop",
+   "label": "Stopped, unresolved"
+  },
+  {
+   "test": 1419,
+   "title": "Without ProbCut, the table of quiet moves by the pawn structure and four small rules from other engines, all in one",
+   "href": "https://bench.luminexchess.com/test/1419/",
+   "ref": "search",
+   "games": 6712,
+   "elo": -6.47,
+   "ci": 4.05,
+   "text": "-6.47 +- 4.05",
+   "status": "fail",
+   "label": "Failed the no-regression bounds (-5 to 0), so they stayed"
+  },
+  {
+   "test": 1404,
+   "title": "Without ProbCut",
+   "href": "https://bench.luminexchess.com/test/1404/",
+   "ref": "search",
+   "games": 8614,
+   "elo": 2.9,
+   "ci": 3.64,
+   "text": "+2.90 +- 3.64",
+   "status": "pass",
+   "label": "Passed as no regression (bounds -5 to 0). On the newer network it failed with two other removals as test 1419"
+  },
+  {
+   "test": 1397,
+   "title": "gen1024y_01q, the first V9 network, its first layer's sums in one byte each, against gen1024w_05q, at 40+0.4",
+   "href": "https://github.com/changcheng967/Luminex/pull/277",
+   "ref": "#277",
+   "games": 2716,
+   "elo": 14.08,
+   "ci": 6.34,
+   "text": "+14.08 +- 6.34",
+   "status": "pass",
+   "label": "Passed, and on main"
+  },
+  {
+   "test": 1396,
+   "title": "gen1024y_01q, the first V9 network, its first layer's sums in one byte each, against gen1024w_05q",
+   "href": "https://github.com/changcheng967/Luminex/pull/277",
+   "ref": "#277",
+   "games": 3476,
+   "elo": 11.7,
+   "ci": 5.72,
+   "text": "+11.70 +- 5.72",
+   "status": "pass",
+   "label": "Passed, and on main"
+  },
+  {
+   "test": 1393,
+   "title": "Thinking time by how long the best move has stood",
+   "href": "https://bench.luminexchess.com/test/1393/",
+   "ref": "search",
+   "games": 4356,
+   "elo": -6.7,
+   "ci": 4.99,
+   "text": "-6.70 +- 4.99",
+   "status": "fail",
+   "label": "Failed"
+  },
+  {
+   "test": 1392,
+   "title": "Four small rules from other engines out, and a new rule for decided games",
+   "href": "https://bench.luminexchess.com/test/1392/",
+   "ref": "search",
+   "games": 38736,
+   "elo": -0.32,
+   "ci": 1.69,
+   "text": "-0.32 +- 1.69",
+   "status": "pass",
+   "label": "Passed as no regression (bounds -5 to 0). On the newer network it failed with two other removals as test 1419"
+  },
+  {
+   "test": 1390,
+   "title": "Rules of Luminex's own in place of five from other engines",
+   "href": "https://bench.luminexchess.com/test/1390/",
+   "ref": "search",
+   "games": 2782,
+   "elo": -4.5,
+   "ci": 6.44,
+   "text": "-4.50 +- 6.44",
+   "status": "stop",
+   "label": "Stopped, unresolved. Test 1392 took its place"
+  },
   {
    "test": 1379,
    "title": "Think longer when the score fell since the last move, at 40+0.4",
@@ -179,7 +299,7 @@
    "ci": 7.42,
    "text": "+18.19 +- 7.42",
    "status": "pass",
-   "label": "Passed, and on main"
+   "label": "Passed, later replaced by gen1024y_01q"
   },
   {
    "test": 1271,
@@ -191,7 +311,7 @@
    "ci": 6.22,
    "text": "+13.26 +- 6.22",
    "status": "pass",
-   "label": "Passed, and on main"
+   "label": "Passed, later replaced by gen1024y_01q"
   },
   {
    "test": 1249,

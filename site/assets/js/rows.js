@@ -1,8 +1,10 @@
 /* luminexchess.com: the network's rows of its own design, worked out from a board exactly as the engine does
-   (nnue.cpp's shape_row, balance_row and passed_rows, docs/NNUE.md in the engine repository, V8-GEN1024W, groups 4
-   to 6). Everything is White's view: the board is mirrored when White's king stands on the a to d files.
+   (nnue.cpp's touch_row, shape_row, balance_row and passed_rows, docs/NNUE.md in the engine repository, V9-GEN1024Y,
+   groups 3 to 6). Everything is White's view: the board is mirrored when White's king stands on the a to d files.
 
-     shapes    six rows, one for every three neighbouring files: the exact pawns of both sides on them where the
+     tiles     a row for each two by two squares of ranks 2 to 7 on which a pawn defends or attacks another: the
+               exact pawns on the four squares
+     shapes   six rows, one for every three neighbouring files: the exact pawns of both sides on them where the
                network knows that shape, else a coarse row by what stands on each file
      balance   one row: both sides' pieces, their pawns on each half of the board and their passed pawns where the
                network knows that balance, else by the pieces and the numbers of pawns, else the last row
@@ -19,6 +21,34 @@
   var COARSE = 1296, PASSED = 10368;
   // what a coarse row reads on a file, in the engine's order
   var ON_FILE = ["no pawn", "White's pawns alone", "Black's pawns alone", "a pair locked head on", "pawns still to meet", "pawns all past each other"];
+
+  /* ---------- the tiles on which pawns touch ---------- */
+  // what stands on four squares counts in digits of 3, from the lower left one to the right and then up: 0 no pawn,
+  // 1 White's, 2 Black's. Two pawns touch on a diagonal unless they have passed each other, Black's below White's.
+  // KIND numbers the 45 contents in which two do
+  var KIND = [];
+  function touch(low, high) { return !!low && !!high && !(low === 2 && high === 1); }
+  for (var c = 0, kinds = 0; c < 81; c++) {
+    var lowLeft = c % 3, lowRight = Math.floor(c / 3) % 3, upLeft = Math.floor(c / 9) % 3, upRight = Math.floor(c / 27);
+    KIND[c] = touch(lowLeft, upRight) || touch(lowRight, upLeft) ? kinds++ : -1;
+  }
+  function tiles(pos) {
+    var flip = 0, out = [];
+    for (var i = 0; i < 64; i++) if (pos[i] === "wK" && (i & 7) < 4) flip = 7;
+    function man(f, r) {                                     // on the view's file f and rank r + 1, squares counted from a8 = 0
+      var p = pos[(f ^ flip) + 8 * (7 - r)];
+      return p === "wP" ? 1 : p === "bP" ? 2 : 0;
+    }
+    for (var r = 1; r < 6; r++) {
+      for (var f = 0; f < 7; f++) {
+        var kind = KIND[man(f, r) + 3 * man(f + 1, r) + 9 * man(f, r + 1) + 27 * man(f + 1, r + 1)];
+        if (kind < 0) continue;
+        var left = Math.min(f ^ flip, (f + 1) ^ flip);
+        out.push({ row: 45 * (7 * (r - 1) + f) + kind, low: left + 8 * (7 - r), high: left + 1 + 8 * (6 - r) });   // its corners, lower left and upper right
+      }
+    }
+    return out;
+  }
 
   /* ---------- the network's vocabulary ---------- */
   function values(b64) {                                     // gaps of seven bits a byte, the lowest first, added up
@@ -174,7 +204,7 @@
   };
 
   Lux.rows = {
-    ON_FILE: ON_FILE, SHAPES: 37821 + COARSE, BALANCES: 16279, PASSED: PASSED,
+    ON_FILE: ON_FILE, SHAPES: 37821 + COARSE, BALANCES: 16279, PASSED: PASSED, tiles: tiles, values: values,
     load: function (url) {
       return fetch(url, { credentials: "same-origin" })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })

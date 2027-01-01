@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/download/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=55"></script>
+  <script src="/assets/js/theme.js?v=56"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,10 +23,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=55">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=55">
-  <script src="/assets/js/site.js?v=55" defer></script>
-  <script src="/assets/js/term.js?v=55" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=56">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=56">
+  <script src="/assets/js/site.js?v=56" defer></script>
+  <script src="/assets/js/term.js?v=56" defer></script>
 </head>
 <body class="page-download">
   <!-- @sprite -->
@@ -175,14 +175,14 @@
             <p class="devbuild-now mono" data-dev hidden>Now <span data-dev-name></span>, <time data-dev-date></time></p>
           </div>
           <div class="devbuild-text">
-            <p>Every push to main that passes its checks publishes a build, which replaces the one before, so there is only ever one. It carries whatever network is on main: at present gen1024w_05q, the first that also learned from Luminex's own games, +13.26 +- 6.22 Elo over the one before it (<a href="https://bench.luminexchess.com/test/1271/">test 1271</a>). It is not a numbered release: for anything that needs a fixed version, take v6.7.0 above.</p>
+            <p>Every push to main that passes its checks publishes a build, which replaces the one before, so there is only ever one. It carries whatever network is on main: at present gen1024y_01q, which keeps the sums of its first layer in one byte each, +11.70 +- 5.72 Elo over the one before it (<a href="https://bench.luminexchess.com/test/1396/">test 1396</a>). It is not a numbered release: for anything that needs a fixed version, take v6.7.0 above.</p>
             <p class="devbuild-fine">Built as the release is: one binary a platform by clang 23, the network inside and attached as a file of its own. The program names itself <code>Luminex dev-YYYYMMDD-</code> and the first eight characters of its commit.</p>
           </div>
           <ul class="dev-files" aria-label="The development build, a file a system">
-            <li><a class="dev-file" data-os="windows" data-dev-asset="luminex-windows-x86-64.exe" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">Windows</span><span class="dev-needs">x86-64 with POPCNT</span><span class="dev-size mono" data-dev-size>175 MB</span></a></li>
-            <li><a class="dev-file" data-os="linux" data-dev-asset="luminex-linux-x86-64" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">Linux</span><span class="dev-needs">x86-64-v2, glibc 2.35 or newer</span><span class="dev-size mono" data-dev-size>176 MB</span></a></li>
-            <li><a class="dev-file" data-os="mac" data-dev-asset="luminex-macos-arm64" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">macOS</span><span class="dev-needs">Apple silicon, macOS 13.3 or newer</span><span class="dev-size mono" data-dev-size>176 MB</span></a></li>
-            <li><a class="dev-file" data-os="arm" data-dev-asset="luminex-linux-arm64" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">ARM Linux and Android</span><span class="dev-needs">any 64-bit one, nothing to install</span><span class="dev-size mono" data-dev-size>176 MB</span></a></li>
+            <li><a class="dev-file" data-os="windows" data-dev-asset="luminex-windows-x86-64.exe" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">Windows</span><span class="dev-needs">x86-64 with POPCNT</span><span class="dev-size mono" data-dev-size>104 MB</span></a></li>
+            <li><a class="dev-file" data-os="linux" data-dev-asset="luminex-linux-x86-64" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">Linux</span><span class="dev-needs">x86-64-v2, glibc 2.35 or newer</span><span class="dev-size mono" data-dev-size>104 MB</span></a></li>
+            <li><a class="dev-file" data-os="mac" data-dev-asset="luminex-macos-arm64" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">macOS</span><span class="dev-needs">Apple silicon, macOS 13.3 or newer</span><span class="dev-size mono" data-dev-size>104 MB</span></a></li>
+            <li><a class="dev-file" data-os="arm" data-dev-asset="luminex-linux-arm64" href="https://github.com/changcheng967/Luminex/releases"><span class="dev-os">ARM Linux and Android</span><span class="dev-needs">any 64-bit one, nothing to install</span><span class="dev-size mono" data-dev-size>104 MB</span></a></li>
           </ul>
           <a class="btn btn-ghost devbuild-go" href="https://github.com/changcheng967/Luminex/releases">
             <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
@@ -318,7 +318,7 @@ cmake --build build --config Release</code></pre>
       <div class="ftr-base">
         <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,718<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->28 December<!--/@g:day--> with the <!--@g:network-->gen1024w_04q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
         <p>Set in Schibsted Grotesk and Fragment Mono, both under the SIL Open Font License. The pieces and diagrams are drawn for this site.</p>
-        <p>© 2025 to 2026 Cheng Chang. The engine's copyright notices are in its <a href="https://github.com/changcheng967/Luminex/blob/main/NOTICE">NOTICE</a> file.</p>
+        <p>© 2025 to 2027 Cheng Chang. The engine's copyright notices are in its <a href="https://github.com/changcheng967/Luminex/blob/main/NOTICE">NOTICE</a> file.</p>
       </div>
     </div>
   </footer>

@@ -243,6 +243,11 @@
       if (it.kind === "arrow") {
         node = document.createElementNS(SVGNS, "path");
         node.setAttribute("d", arrowD(a, b, it.w || 0.15));
+      } else if (it.kind === "tile") {                       // the squares from one corner to the other
+        node = document.createElementNS(SVGNS, "rect");
+        node.setAttribute("x", Math.min(a.x, b.x) - 0.46); node.setAttribute("y", Math.min(a.y, b.y) - 0.46);
+        node.setAttribute("width", Math.abs(a.x - b.x) + 0.92); node.setAttribute("height", Math.abs(a.y - b.y) + 0.92);
+        node.setAttribute("rx", 0.14);
       } else {
         node = document.createElementNS(SVGNS, "line");
         node.setAttribute("x1", a.x); node.setAttribute("y1", a.y);

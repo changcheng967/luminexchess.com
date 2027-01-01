@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://luminexchess.com/tests/">
   <meta name="theme-color" content="#050a14">
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=55"></script>
+  <script src="/assets/js/theme.js?v=56"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/mark-64.png">
@@ -23,12 +23,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=55">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=55">
-  <script src="/assets/js/site.js?v=55" defer></script>
-  <script src="/assets/js/cells.js?v=55" defer></script>
-  <script src="/assets/js/wallview.js?v=55" defer></script>
-  <script src="/assets/js/tests.js?v=55" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=56">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=56">
+  <script src="/assets/js/site.js?v=56" defer></script>
+  <script src="/assets/js/cells.js?v=56" defer></script>
+  <script src="/assets/js/wallview.js?v=56" defer></script>
+  <script src="/assets/js/tests.js?v=56" defer></script>
 </head>
 <body class="page-tests">
   <!-- @sprite -->
@@ -111,11 +111,11 @@
         <h1 id="tests-title" class="h-xl">Measured, not guessed</h1>
         <p class="lede">Luminex runs its own OpenBench instance. A candidate change plays the current engine until a sequential probability ratio test can tell a gain from noise.</p>
         <dl class="totals totals-hero totals-3">
-          <div><dt>SPRTs run</dt><dd class="num"><span data-odo>277</span></dd></div>
-          <div><dt>Passed</dt><dd class="num is-lit"><span data-odo>151</span></dd></div>
-          <div><dt>OpenBench games</dt><dd class="num"><span data-odo>9,100,174</span></dd></div>
+          <div><dt>SPRTs run</dt><dd class="num"><span data-odo>287</span></dd></div>
+          <div><dt>Passed</dt><dd class="num is-lit"><span data-odo>155</span></dd></div>
+          <div><dt>OpenBench games</dt><dd class="num"><span data-odo>9,531,656</span></dd></div>
         </dl>
-        <p class="statline">OpenBench's list holds 986 runs, 2 of them not finished: 277 SPRTs, 620 fixed-length matches, 14 gauntlets, 72 SPSA tuning runs and 3 runs that play the engine against itself for training data. The SPRTs played 2,615,030 of the games, the tuning runs 2,776,768, the matches 3,270,146, the gauntlets 121,262 and the training-data runs 310,042. Another 6,926 were played in runs since deleted from the list.</p>
+        <p class="statline">OpenBench's list holds 1028 runs, 5 of them not finished: 289 SPRTs, 637 fixed-length matches, 14 gauntlets, 85 SPSA tuning runs and 3 runs that play the engine against itself for training data. The SPRTs played 2,771,710 of the games, the tuning runs 2,953,408, the matches 3,368,308, the gauntlets 121,262 and the training-data runs 310,042. Another 6,926 were played in runs since deleted from the list.</p>
         <figure class="wall-fig" data-wall data-src="/assets/data/wall.json">
           <canvas class="wall-canvas" aria-hidden="true"></canvas>
           <figcaption class="wall-cap">
@@ -133,18 +133,18 @@
         <header class="sec-head">
           <p class="kicker"><span class="kicker-n">1.</span> The record</p>
           <h2 id="record-title" class="h-l">Every test so far</h2>
-          <p class="lede">Elo against the engine each change would replace, with 95% confidence intervals, newest first, as of 31 December 2026</p>
+          <p class="lede">Elo against the engine each change would replace, with 95% confidence intervals, newest first, as of 1 January 2027</p>
         </header>
 
         <div class="record" data-record>
           <div class="record-bar">
             <div class="filters" role="group" aria-label="Show tests by outcome">
               <!-- @tests-filters -->
-              <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="num">274</span></button>
-              <button type="button" class="chip" data-filter="pass" aria-pressed="false">Passed <span class="num">151</span></button>
-              <button type="button" class="chip" data-filter="fail" aria-pressed="false">Failed <span class="num">64</span></button>
+              <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="num">284</span></button>
+              <button type="button" class="chip" data-filter="pass" aria-pressed="false">Passed <span class="num">155</span></button>
+              <button type="button" class="chip" data-filter="fail" aria-pressed="false">Failed <span class="num">68</span></button>
               <button type="button" class="chip" data-filter="merged" aria-pressed="false">Merged anyway <span class="num">6</span></button>
-              <button type="button" class="chip" data-filter="stop" aria-pressed="false">Stopped <span class="num">53</span></button>
+              <button type="button" class="chip" data-filter="stop" aria-pressed="false">Stopped <span class="num">55</span></button>
               <!-- /@tests-filters -->
             </div>
             <p class="record-count" data-record-count aria-live="polite"></p>
@@ -156,6 +156,196 @@
           </div>
           <ol class="trows" data-rows>
             <!-- @tests-rows -->
+            <li class="trow is-fail" id="t1442" data-status="fail">
+              <div class="trow-label">
+                <a class="trow-title" href="https://bench.luminexchess.com/test/1442/">Eight settings of the search that games of long searches had chosen</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/1442/">Test 1442</a>, search, 36,712 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="81.88" x2="89.27" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M85.57 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">+0.27 +- 1.74</p>
+              <p class="trow-status st-fail"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg><span>Failed</span></p>
+            </li>
+            <li class="trow is-fail" id="t1440" data-status="fail">
+              <div class="trow-label">
+                <a class="trow-title" href="https://bench.luminexchess.com/test/1440/">Futility for all quiet moves of a node at once, and four small rules from other engines out</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/1440/">Test 1440</a>, search, 34,648 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="76.44" x2="84" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M80.22 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">-2.25 +- 1.78</p>
+              <p class="trow-status st-fail"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg><span>Failed the no-regression bounds (-5 to 0)</span></p>
+            </li>
+            <li class="trow is-stop" id="t1430" data-status="stop">
+              <div class="trow-label">
+                <a class="trow-title" href="https://bench.luminexchess.com/test/1430/">Two of test 1419&#x27;s three removals, the table by the pawn structure kept</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/1430/">Test 1430</a>, search, 3,200 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="53.12" x2="78.11" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M65.62 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">-9.12 +- 5.88</p>
+              <p class="trow-status st-stop"><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg><span>Stopped, unresolved</span></p>
+            </li>
+            <li class="trow is-fail" id="t1419" data-status="fail">
+              <div class="trow-label">
+                <a class="trow-title" href="https://bench.luminexchess.com/test/1419/">Without ProbCut, the table of quiet moves by the pawn structure and four small rules from other engines, all in one</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/1419/">Test 1419</a>, search, 6,712 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="62.65" x2="79.86" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M71.25 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">-6.47 +- 4.05</p>
+              <p class="trow-status st-fail"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg><span>Failed the no-regression bounds (-5 to 0), so they stayed</span></p>
+            </li>
+            <li class="trow is-pass" id="t1404" data-status="pass">
+              <div class="trow-label">
+                <a class="trow-title" href="https://bench.luminexchess.com/test/1404/">Without ProbCut</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/1404/">Test 1404</a>, search, 8,614 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="83.43" x2="98.9" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M91.16 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">+2.90 +- 3.64</p>
+              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed as no regression (bounds -5 to 0). On the newer network it failed with two other removals as test 1419</span></p>
+            </li>
+            <li class="trow is-pass" id="t1397" data-status="pass">
+              <div class="trow-label">
+                <a class="trow-title" href="https://github.com/changcheng967/Luminex/pull/277">gen1024y_01q, the first V9 network, its first layer&#x27;s sums in one byte each, against gen1024w_05q, at 40+0.4</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/1397/">Test 1397</a>, #277, 2,716 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="101.45" x2="128.39" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M114.92 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">+14.08 +- 6.34</p>
+              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed, and on main</span></p>
+            </li>
+            <li class="trow is-pass" id="t1396" data-status="pass">
+              <div class="trow-label">
+                <a class="trow-title" href="https://github.com/changcheng967/Luminex/pull/277">gen1024y_01q, the first V9 network, its first layer&#x27;s sums in one byte each, against gen1024w_05q</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/1396/">Test 1396</a>, #277, 3,476 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="97.71" x2="122.02" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M109.86 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">+11.70 +- 5.72</p>
+              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed, and on main</span></p>
+            </li>
+            <li class="trow is-fail" id="t1393" data-status="fail">
+              <div class="trow-label">
+                <a class="trow-title" href="https://bench.luminexchess.com/test/1393/">Thinking time by how long the best move has stood</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/1393/">Test 1393</a>, search, 4,356 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="60.16" x2="81.37" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M70.76 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">-6.70 +- 4.99</p>
+              <p class="trow-status st-fail"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg><span>Failed</span></p>
+            </li>
+            <li class="trow is-pass" id="t1392" data-status="pass">
+              <div class="trow-label">
+                <a class="trow-title" href="https://bench.luminexchess.com/test/1392/">Four small rules from other engines out, and a new rule for decided games</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/1392/">Test 1392</a>, search, 38,736 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="80.73" x2="87.91" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M84.32 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">-0.32 +- 1.69</p>
+              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed as no regression (bounds -5 to 0). On the newer network it failed with two other removals as test 1419</span></p>
+            </li>
+            <li class="trow is-stop" id="t1390" data-status="stop">
+              <div class="trow-label">
+                <a class="trow-title" href="https://bench.luminexchess.com/test/1390/">Rules of Luminex&#x27;s own in place of five from other engines</a>
+                <p class="trow-meta"><a href="https://bench.luminexchess.com/test/1390/">Test 1390</a>, search, 2,782 games</p>
+              </div>
+              <svg class="trow-plot" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line class="tp-grid" x1="0" x2="0" y1="0" y2="28"/>
+                <line class="tp-grid is-zero" x1="85" x2="85" y1="0" y2="28"/>
+                <line class="tp-grid" x1="170" x2="170" y1="0" y2="28"/>
+                <line class="tp-grid" x1="255" x2="255" y1="0" y2="28"/>
+                <line class="tp-grid" x1="340" x2="340" y1="0" y2="28"/>
+                <g class="tp-mark">
+                  <line class="tp-ci" x1="61.75" x2="89.12" y1="14" y2="14"/>
+                  <path class="tp-dot" d="M75.44 14h.01"/>
+                </g>
+              </svg>
+              <p class="trow-value num">-4.50 +- 6.44</p>
+              <p class="trow-status st-stop"><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg><span>Stopped, unresolved. Test 1392 took its place</span></p>
+            </li>
             <li class="trow is-pass" id="t1379" data-status="pass">
               <div class="trow-label">
                 <a class="trow-title" href="https://github.com/changcheng967/Luminex/pull/275">Think longer when the score fell since the last move, at 40+0.4</a>
@@ -420,7 +610,7 @@
                 </g>
               </svg>
               <p class="trow-value num">+18.19 +- 7.42</p>
-              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed, and on main</span></p>
+              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed, later replaced by gen1024y_01q</span></p>
             </li>
             <li class="trow is-pass" id="t1271" data-status="pass">
               <div class="trow-label">
@@ -439,7 +629,7 @@
                 </g>
               </svg>
               <p class="trow-value num">+13.26 +- 6.22</p>
-              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed, and on main</span></p>
+              <p class="trow-status st-pass"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Passed, later replaced by gen1024y_01q</span></p>
             </li>
             <li class="trow is-fail" id="t1249" data-status="fail">
               <div class="trow-label">
@@ -5421,7 +5611,7 @@
       <div class="ftr-base">
         <p id="fn-elo"><span id="fn-elo-label">* Strength</span> is the development build's rating, from a gauntlet of <!--@g:games-->9,718<!--/@g:games--> games at <!--@g:tc-->10+0.1<!--/@g:tc--> against <!--@g:count-->twelve<!--/@g:count--> engines with <!--@g:list-->CCRL Blitz<!--/@g:list--> ratings, played by main of <!--@g:day-->28 December<!--/@g:day--> with the <!--@g:network-->gen1024w_04q<!--/@g:network--> network. The release, v6.7.0, was rated 3662 +- 8 by gauntlet 8. Neither is a rating-list figure.</p>
         <p>Set in Schibsted Grotesk and Fragment Mono, both under the SIL Open Font License. The pieces and diagrams are drawn for this site.</p>
-        <p>© 2025 to 2026 Cheng Chang. The engine's copyright notices are in its <a href="https://github.com/changcheng967/Luminex/blob/main/NOTICE">NOTICE</a> file.</p>
+        <p>© 2025 to 2027 Cheng Chang. The engine's copyright notices are in its <a href="https://github.com/changcheng967/Luminex/blob/main/NOTICE">NOTICE</a> file.</p>
       </div>
     </div>
   </footer>

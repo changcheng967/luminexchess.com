@@ -15,7 +15,7 @@ is on screen (the card carries a copy of everything it shows, taken at the last 
 | `/` | `site/index.html` | The ride (a real position pulled back to every game the bench has played), the strength (the newest gauntlet, the release against the one before it, the independent lists CCRL 40/15 and the Computer Chess Index, and the bot luminexbot live on Lichess), the method, three scenes from inside the engine, the chronicle with the rating chart, downloads |
 | `/games/` | `site/games/index.html` | The game viewer: five of Luminex's wins against Stockfish 19 in gauntlet 15, with both engines' scores |
 | `/tests/` | `site/tests/index.html` | The record of every SPRT, and what is not in it |
-| `/engine/` | `site/engine/index.html` | A search growing in light behind the title, real searches replayed live, the six parts (each a moving glyph), the search explained step by step, the chance of a quiet move to teach by hand, speed, the clock with a simulator of the engine's own time manager, the network with its inputs, its relations and V8's rows lit on a board whose pawns can be moved, its generations, and training, its runs drawn as a lineage |
+| `/engine/` | `site/engine/index.html` | A search growing in light behind the title, real searches replayed live, the six parts (each a moving glyph), the search explained step by step, the chance of a quiet move to teach by hand, speed, the clock with a simulator of the engine's own time manager, the network with its inputs, its relations and the rows of its own design lit on a board whose pawns can be moved, one of its numbers added up in one byte, its generations, and training, its runs drawn as a lineage |
 | `/download/` | `site/download/index.html` | Every build of the release, the development build with a link to each of its files, how to run and build it, questions |
 | any missing page | `site/404.html` | A lone knight |
 
@@ -40,9 +40,10 @@ Addresses from the time the site was one page still work: `/#strength`, `/#testi
   colours, the wall of every run in boards of 64) and the chess the figures need
   (`Lux.chess`: a FEN's squares, what a piece attacks). `ride.js` is the home page's ride,
   `knight.js` the living logo, `wallview.js` the tests page's wall, `inputs.js` the engine
-  page's network inputs, their relations and the board whose pawns can be moved, `rows.js` V8's
-  rows for pawn shapes, the balance and passed pawns, worked out as the engine does it,
-  `odds.js` the chance of a quiet move, the search's own learning rule with its constants,
+  page's network inputs, their relations and the board whose pawns can be moved, `rows.js` the
+  network's rows for touching pawns, pawn shapes, the balance and passed pawns, worked out as the
+  engine does it, `sum.js` the dial that adds up one of the network's numbers in one byte, piece
+  by piece, `odds.js` the chance of a quiet move, the search's own learning rule with its constants,
   `think.js` the replayed searches, `tree.js` the search growing behind the title, `clock.js`
   the clock simulator, `term.js` the download page's terminal
   (a recorded session replayed at the engine's pace). `home.js` (the ride's sections: the ladder
@@ -200,7 +201,10 @@ a range "2 to 4" and a negative number "-1.4".
 - `tools/rows.py NETWORK.nnue` writes `site/assets/data/rows.json`, the pawn shapes and balances
   that have a row of their own in main's network, read from the network file and packed (38 KB
   to download). `rows.js` was compared with an independent reading of the same file in plain
-  Python on 6,000 positions, and every row was the same.
+  Python on 6,000 positions, and every row was the same. It also writes `sums.json`, the weights
+  of six of the network's numbers for the first game of `games.json`, which `sum.js` adds up, so
+  run it again when that game changes. It counts how many of White's 1,024 sums leave their
+  window on the way in the game's first position, which the text beside the dial says.
 - `tools/select_games.py` and `tools/export_games.py` choose and write the games in
   `site/assets/data/` (`games.json` and the PGN), and their docstrings name the archive the
   current games come from. Since 28 December 2026 they are five of Luminex's 25 wins against
@@ -334,14 +338,17 @@ carries, with its test. Since 22 November 2026, at the owner's wish, the trainin
 history. So do the sentence about positions shown on the home page and the `since` sentence in
 `gauntlet.json`.
 
-A network of V8's design brings its own vocabulary, so run `tools/rows.py` on its file. If the
-numbers of rows change, they stand in `rows.js`, `inputs.js` and the engine page. A new design
-also changes the six layers, the parts list, the generation cards and the inputs figure.
+A network of V9's design brings its own vocabulary and weights, so run `tools/rows.py` on its
+file. If the numbers of rows change, they stand in `rows.js`, `inputs.js` and the engine page. A
+new design also changes the six layers, the parts list, the generation cards and the inputs
+figure.
 
-The table of runs feeds the chart above it (`engine.js`): rows with the same `data-group` are
-the parts of one run, `data-elo` names its network in the table of networks, and `data-beside`
-a network finished beside it, with the steps behind that one in `data-beside-at` where they are
-not the end of the run's first part. A pass is one reading of a run's files. The trainer keeps a
+The tables of runs feed the chart above them (`engine.js`). Each table is a line of runs that
+counts its steps from 0. The line that main's network comes from stands first, the one before it
+under it, folded, and the chart draws them from left to right, the older one first. Rows with the
+same `data-group` are the parts of one run, `data-elo` names its network in the table of networks,
+and `data-beside` a network finished beside it, with the steps behind that one in `data-beside-at`
+where they are not the end of the run's first part. A pass is one reading of a run's files. The trainer keeps a
 little more than a third of the games' positions since gen1024w_04, so its passes are the
 positions read, which its feeder's log gives ("of N stay"), over those in the files, and no longer
 the positions shown over them. How many positions Leela's older files hold (122 billion in thirty

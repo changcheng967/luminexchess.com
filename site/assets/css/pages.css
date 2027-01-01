@@ -385,7 +385,7 @@ body:has(.hdr:not(.is-away)) .thead { top: 56px; }      /* step below the header
 .phases-fold > summary::after { content: ""; flex: none; width: 13px; height: 13px; background: linear-gradient(var(--muted), var(--muted)) 50% 50% / 13px 1.5px no-repeat, linear-gradient(var(--muted), var(--muted)) 50% 50% / 1.5px 13px no-repeat; transition: transform 0.25s var(--ease); }
 .phases-fold[open] > summary::after { transform: rotate(45deg); }
 .phases-fold > summary:hover { color: var(--accent); }
-.phases-fold[open] > .phases-table { margin-top: 24px; }
+.phases > .phases-table, .phases-fold[open] > .phases-table { margin-top: 24px; }
 .phases-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .phases-table th, .phases-table td { padding: 16px 24px 16px 0; text-align: left; vertical-align: baseline; border-top: 1px solid var(--line-2); }
 .phases-table tr > :last-child { padding-right: 0; }
@@ -547,11 +547,11 @@ html:not(.js) .wall-fig .wall-key { display: none; }
 .inputs-axes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 10px; font-size: 0.72rem; color: var(--faint); }
 .inputs-read { min-height: 3em; max-width: 92ch; font: 400 0.86rem/1.5 var(--mono); color: var(--ink-2); }
 .inputs:not(.is-live) .inputs-grid { display: none; }
-/* V5's relations, as threads of light between the pieces, and the tail the position reads */
+/* the attacks, as threads of light between the pieces, the squares on which pawns touch, and the tail the position reads */
 .rel { stroke-width: 0.075; stroke-linecap: round; opacity: 0.9; }
 .rel-w { stroke: var(--lumen); filter: drop-shadow(0 0 2px rgba(var(--lumen-rgb), 0.85)); }
 .rel-b { stroke: var(--opp); filter: drop-shadow(0 0 2px rgba(var(--opp-rgb), 0.8)); }
-.rel-pp { stroke: var(--violet); stroke-width: 0.13; stroke-dasharray: 0.015 0.11; filter: drop-shadow(0 0 2px rgba(var(--violet-rgb), 0.85)); }
+.rel-tile { fill: rgba(var(--violet-rgb), 0.16); stroke: rgba(var(--violet-rgb), 0.9); stroke-width: 0.04; }
 .rel-mut { stroke-width: 0.12; }
 .inputs-controls .vc-toggle { width: auto; padding: 0 16px; font: 500 0.78rem/1 var(--mono); letter-spacing: 0.02em; }
 .vc-toggle[aria-pressed="true"] { color: var(--accent); box-shadow: inset 0 0 0 1px rgba(var(--lumen-rgb), 0.6), 0 0 20px -6px rgba(var(--lumen-rgb), 0.7); }
@@ -568,7 +568,7 @@ html:not(.js) .wall-fig .wall-key { display: none; }
   .inputs-grid { grid-template-columns: minmax(0, 1fr); }
   .inputs-left { max-width: 420px; }
 }
-/* V8's rows of its own design (rows.js): the pawns on every three neighbouring files, the balance, passed pawns */
+/* the rows of its own design (rows.js): touching pawns, the pawns on every three neighbouring files, the balance, passed pawns */
 .rel-pass { opacity: 0.55; }
 .rel-pass.is-w { fill: var(--lumen); } .rel-pass.is-b { fill: var(--opp); }
 .own { display: grid; gap: 20px; padding-top: clamp(20px, 2.6vw, 28px); box-shadow: inset 0 1px 0 var(--line); }
@@ -592,7 +592,11 @@ html:not(.js) .wall-fig .wall-key { display: none; }
 .own-rows { display: grid; gap: 10px 20px; margin: 0; }
 .own-rows > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 4px 16px; font-size: 0.9rem; line-height: 1.5; }
 .own-rows dt { font-weight: 600; color: var(--ink); }
+/* their room in the book position, so that nothing below moves when the vocabulary arrives */
 .own-rows dd { margin: 0; min-height: 3em; color: var(--ink-2); }
+.own-rows [data-own-balance] { min-height: 4.5em; }
+@media (max-width: 960px) { .own-rows [data-own-balance] { min-height: 6em; } }
+@media (max-width: 800px) { .own-rows [data-own-touch] { min-height: 4.5em; } .own-rows [data-own-balance] { min-height: 7.5em; } }
 .inputs:not(.is-live) .own { display: none; }
 .own-rows .is-new { animation: own-new 1.1s var(--ease); }
 @keyframes own-new { 0% { color: var(--accent); } 100% { color: var(--ink-2); } }
@@ -610,7 +614,74 @@ html:not(.js) .wall-fig .wall-key { display: none; }
   .shape-btn { gap: 6px 10px; padding: 10px; }
   .inputs-read, .own-read { min-height: 9em; }
   .own-rows > div { grid-template-columns: minmax(0, 1fr); }
+  .own-rows [data-own-touch] { min-height: 6em; }
+  .own-rows [data-own-balance] { min-height: 9em; }
 }
+@media (max-width: 440px) { .own-rows [data-own-balance] { min-height: 12em; } }
+@media (max-width: 350px) {
+  .shape-btn { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }   /* the words under the shape, where they have room */
+  .shape-grid { grid-row: auto; }
+  .own-rows [data-own-touch] { min-height: 7.5em; }
+  .own-rows [data-own-balance] { min-height: 15em; }
+}
+/* one number of the first layer, added up in one byte (sum.js): a dial of 256 steps, and what each piece adds */
+.sum { display: grid; gap: clamp(20px, 2.6vw, 28px); padding-top: clamp(20px, 2.6vw, 28px); box-shadow: inset 0 1px 0 var(--line); }
+.inputs:not(.is-live) .sum { display: none; }
+.sum-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+.sum-dial { display: block; width: 100%; height: auto; aspect-ratio: 1; overflow: visible; }
+.sum-dial path { fill: none; }
+.sd-silent { stroke: var(--line-2); stroke-width: 5; }
+.sd-heard { stroke: rgba(var(--lumen-rgb), 0.5); stroke-width: 9; }
+.sd-full { stroke: var(--lumen); stroke-width: 9; }
+.sd-tick { stroke: var(--line-2); stroke-width: 1; }
+.sd-seam { stroke: var(--violet); stroke-width: 3; stroke-linecap: round; }
+.sd-num { font: 500 11px/1 var(--mono); fill: var(--faint); }
+.sd-read { font: 700 40px/1 var(--display); fill: var(--ink); }
+.sd-hand { transform: rotate(var(--turn, 0deg)); transform-origin: 140px 140px; transition: transform 0.5s var(--ease); }
+.is-adding .sd-hand { transition-duration: 0.13s; transition-timing-function: linear; }
+:root:not(.motion) .sd-hand { transition: none; }
+.sd-hand line { stroke: var(--ink); stroke-width: 2; }
+.sd-hand circle { fill: var(--ink); stroke: var(--bg-2); stroke-width: 3; }
+/* outside the window the byte is read as another sum */
+.sum.is-out .sd-seam { stroke-width: 6; }
+.sum.is-out .sd-read, .sum.is-out .sd-hand circle { fill: var(--violet); }
+.sum.is-out .sd-hand line { stroke: var(--violet); }
+.sum-side { display: grid; gap: 18px; min-width: 0; }
+.sum-pick { display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px; }
+.sum-pick button { min-height: 36px; padding: 0 12px; border-radius: 999px; font: 500 0.74rem/1 var(--mono); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-2); transition: color 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.sum-pick button:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--muted); }
+.sum-pick button[aria-pressed="true"] { color: var(--on-lumen); background: var(--lumen); box-shadow: 0 0 22px -6px rgba(var(--lumen-rgb), 0.8); }
+.sum-men { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.sum-men li { display: grid; justify-items: center; gap: 4px; padding: 6px 0 7px; border-radius: var(--r-s); box-shadow: inset 0 0 0 1px var(--line); font: 500 0.7rem/1 var(--mono); color: var(--faint); opacity: 0.45; transition: opacity 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease); }
+.sum-men span { min-height: 1em; }                                   /* the room of a number before the data is here */
+.sum-men svg { width: 24px; height: 24px; fill: currentColor; color: var(--bg-2); }
+.sum-men .is-w svg { fill: var(--lumen); }
+.sum-men .is-b svg { fill: var(--opp); }
+.sum-men .is-in { color: var(--ink-2); background: var(--bg-3); opacity: 1; }
+.sum-men .is-last { box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+.sum-men .is-empty { visibility: hidden; }
+.sum-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sum-controls .vc { width: 44px; height: 44px; }
+.sum-controls .vc-play { width: 48px; height: 48px; }
+.sum-controls input { flex: 1 1 140px; min-width: 0; height: 28px; margin: 0 6px; accent-color: var(--lumen); }
+.sum-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.sum-nums > div { display: flex; flex-direction: column; justify-content: space-between; }
+.sum-nums dt { font: 500 0.7rem/1.3 var(--mono); color: var(--faint); }
+.sum-nums dd { min-height: 1.1em; margin: 6px 0 0; font: 700 clamp(1.25rem, 2.3vw, 1.85rem)/1.05 var(--display); color: var(--ink); }
+.sum.is-out [data-sum-out="sum"] { color: var(--violet); }
+.sum-say { min-height: 4.5em; font-size: 0.95rem; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 860px) {
+  .sum-grid { grid-template-columns: minmax(0, 1fr); }
+  .sum-dial { width: min(100%, 280px); margin-inline: auto; }
+}
+@media (max-width: 620px) {
+  .sum-pick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sum-pick button { padding: 0; }
+  .sum-men { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .sum-controls input { flex-basis: calc(100% - 72px); }              /* the moves under it, in a row of their own */
+  .sum-say { min-height: 9em; }
+}
+@media (max-width: 380px) { .sum-say { min-height: 12em; } }
 /* the wall's key shows the wall's own colours */
 .wall-key .k-pass { background: var(--cell-win); }
 .wall-key .k-rest { background: var(--cell-draw); }
